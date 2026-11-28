@@ -857,13 +857,16 @@ function dadosWidget(){
     ls.push({d:iso(m,x.dia),t:x.tipo,n:x.rot,s:siglaDe(x.tipo==='p'?(L.sc?x.rot.replace(/ \([^)]*\)$/,''):L.nome):x.dev),c:cr,ct:corSobre(cr),k:x.tipo+'|'+(x.tipo==='r'?x.dev:x.lj),v:x.pend,x:x.tipo==='r'?'d|'+x.dev:'b|'+x.lj+'|'+m})});
   lems().forEach(l=>{if(l.pago||!l.data||l.data>iso(M0+1,31))return;ls.push({d:l.data,t:'a',n:l.desc||l.para||'Lembrete',s:'•',c:LEM_COR,ct:'#14121C',k:'a|'+l.id,v:l.valor||0,x:'a|'+l.id})});
   ls.sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0);const gr=new Map(),its=[];// atrasados: uma linha por pessoa ou conta
-  ls.forEach(x=>{if(x.d>=h0){its.push(x);return}const g=gr.get(x.k);if(g){g.v=r2(g.v+x.v);g.q++}else{gr.set(x.k,x);x.q=1;its.push(x)}});
+  // v1.26.2: da segunda desta semana em diante vai tudo solto, com a chave (k): o widget junta os atrasados pela data do celular
+  // (o app pode ficar dias sem abrir) e a "Sua semana" mostra cada conta no dia em que vence
+  const hj=new Date(),seg=isoDe(new Date(hj.getFullYear(),hj.getMonth(),hj.getDate()-(hj.getDay()+6)%7));
+  ls.forEach(x=>{if(x.d>=seg){its.push(x);return}const g=gr.get(x.k);if(g){g.v=r2(g.v+x.v);g.q++}else{gr.set(x.k,x);x.q=1;its.push(x)}});
   const meses=[M0,M0+1].map(M=>{const r=livreDoMes(M),ck=checklistMes(M),p=db.eu?ck.filter(x=>x.tipo==='p'):[],ps=new Map();
     ck.forEach(x=>{if(x.tipo!=='r'||x.pend<0.005)return;const g=ps.get(x.dev)||{n:x.dev,s:siglaDe(x.dev),v:0,d:''};g.v=r2(g.v+x.pend);ps.set(x.dev,g)});
     its.forEach(x=>{if(x.t!=='r')return;const g=ps.get(x.n);if(g&&(!g.d||x.d<g.d))g.d=x.d});
     const pl=[...ps.values()].sort((x,y)=>(y.d&&y.d<h0?1:0)-(x.d&&x.d<h0?1:0)||y.v-x.v);
     return{m:mk(M),nome:MESES_LONGOS[M%12].toLowerCase(),renda:!!r.renda,livre:c(r.livre),contas:c(r.contas),metas:c(r.metas),entra:c(r.en),pagas:p.filter(x=>x.feito).length,total:p.length,receber:c(pl.reduce((s,x)=>s+x.v,0)),pessoas:pl.slice(0,4).map(x=>({...x,v:c(x.v)}))}});
-  return{cor,estado:'ok',meses,itens:its.slice(0,40).map(({k,...x})=>({...x,v:c(x.v)}))}}
+  return{cor,estado:'ok',meses,itens:its.slice(0,60).map(x=>({...x,v:c(x.v)}))}}
 function atualizarWidget(){const W=typeof plugin==='function'&&plugin('Widget');if(!W||emExemplo())return;try{W.atualizar({dados:JSON.stringify(dadosWidget())}).catch(()=>{})}catch(e){}}
 // Toque no widget: abre o lugar certo, depois do bloqueio. Com uma janela ou algo digitado, só traz o app para a frente
 function abrirDoWidget(x){if(!x)return;quandoDestravado(()=>{if(ocupada()||document.querySelector('.bv,.tourfx,#modal,#sobre,#folhaDiv'))return;const[k,v,m]=String(x).split('|');
@@ -3695,9 +3698,10 @@ function formLembrete(l,dataPadrao){
 
 // ---- Guia e novidades: boas-vindas, tour com destaque, missões e novidades de cada versão ----
 // Estado em LS_ 'cobrancas_guia' (deste celular): {vistas:[ids], novLida:'1.6', bv:true}
-const VERSAO_APP='1.26.1';
+const VERSAO_APP='1.26.2';
 // No Guia aparece só a 1ª (a versão atual); as anteriores ficam só como registro (o histórico completo está nas Releases e em versoes/)
 const NOVIDADES=[
+  ['1.26.2','28 nov 2026','Widget em dia',['Mesmo sem abrir o app por alguns dias, o widget mostra os atrasados como no Início: uma linha por pessoa ou conta, com o total.','Em "Sua semana", cada conta fica no dia em que vence, também as que já venceram.'],'aparencia'],
   ['1.26.1','25 nov 2026','Sete widgets',['Widgets novos na tela inicial: livre no mês, próximos pagamentos, quem te deve, completo, atalhos, compacto e sua semana.','Quatro cores e o botão "Colocar" em Ajustes › Aparência. Cada parte do widget abre o lugar certo do app.','Com o bloqueio ligado, o widget não mostra valores nem nomes.'],'aparencia'],
   ['1.26','25 nov 2026','Apagar pessoa',['Cadastrou errado? No fim da ficha, "Apagar pessoa" tira as dívidas, os pagamentos e o placar dela. Dá para desfazer no Histórico.','Outra pessoa com o mesmo nome começa do zero: se sobrou histórico, o app pergunta se é a mesma.','Próximos pagamentos mostra quanto você já pagou da conta. "Pagou em dia" conta cada parcela uma vez só.'],'devedores'],
   ['1.25.4','23 nov 2026','Pagamento em parte, avisos e perguntas',['Pagamento em parte: o aviso e a prévia mostram só o que falta, e a conta fica legível na lista. Na cobrança, o botão do aviso é "Cobrar agora".','Próximos pagamentos com os atrasados, a Agenda e "sua parte da fatura". Com parcela antiga em aberto, o app avisa ao marcar o mês.','Um número só: Livre, Visão do mês, dia a dia, Destaques e Contas mostram o mesmo valor. O saldo da conta vale também para os próximos meses.','As perguntas agora são do próprio app. Com algo digitado, ele avisa antes de sair.','Cobrança com o vencimento de cada item. Textos mais nítidos, os mesmos nomes em todo lugar e 16 conquistas.','"Sou eu", em Contas: corrija o seu nome, escolha outra pessoa da lista ou cadastre outro nome.'],'inicio'],
