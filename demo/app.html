@@ -723,6 +723,8 @@ html[data-tema=escuro] .dot,html[data-tema=grafite] .dot,html[data-tema=black] .
 <input type="file" id="arqImport" accept="application/json,.json" style="display:none">
 <script>
 const LS_=(()=>{const m=new Map();return{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v))},removeItem:k=>{m.delete(k)}}})();
+// no celular a demo perde altura para o topo do site: o app começa com o tamanho de texto Pequeno (o mesmo do Ajustes)
+if(innerWidth<600)LS_.setItem('cobrancas_fonte','0.88');
 LS_.setItem('cobrancas_guia',JSON.stringify({bv:true,novLida:'99'}));
 const avisoDemo=()=>{try{toast('Disponível no app')}catch(e){}};
 window.open=()=>{avisoDemo();return null};
@@ -5053,8 +5055,10 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
   document.head.append(st); document.body.append(anel, bal);
   document.addEventListener('click', e => { if (!atual) return; const p = M.find(m => m[0] === atual)[5][passo]; const alvo = p && Q(p.sel); if (alvo && alvo.contains(e.target)) tocou = true }, true);
 
+  // com o "Tamanho do texto" do app (zoom na página), as medidas da tela vêm com zoom e as posições são aplicadas com zoom de novo
+  const zoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
   function mostrar(alvo, tx) {
-    const r = alvo.getBoundingClientRect(), pad = 4;
+    const z = zoom(), q = alvo.getBoundingClientRect(), r = { left: q.left / z, top: q.top / z, width: q.width / z, height: q.height / z, bottom: q.bottom / z }, innerHeight = window.innerHeight / z, pad = 4;
     Object.assign(anel.style, { display: 'block', left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
     const m = M.find(x => x[0] === atual), total = m[5].length;
     bal.innerHTML = `<div class="dg-t"><span>Missão: ${m[1]} · ${passo + 1} de ${total}</span><button type="button" data-dg-parar>Parar</button></div>${tx}`;
@@ -5070,8 +5074,8 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
       if (/(auto|scroll)/.test(cs.overflowX) && p.scrollWidth > p.clientWidth) { const a = alvo.getBoundingClientRect(), b = p.getBoundingClientRect(); p.scrollBy({ left: a.left - b.left - (b.width - a.width) / 2, behavior: 'smooth' }) }
     }
     if (alvo.closest('#modal')) return;
-    const r = alvo.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > innerHeight - 90) scrollBy({ top: r.top - innerHeight / 2 + Math.min(r.height, innerHeight * .4) / 2, behavior: 'smooth' });
+    const z = zoom(), q = alvo.getBoundingClientRect(), r = { top: q.top / z, bottom: q.bottom / z, height: q.height / z }, H = window.innerHeight / z;
+    if (r.top < 70 || r.bottom > H - 90) scrollBy({ top: (r.top - H / 2 + Math.min(r.height, H * .4) / 2) * z, behavior: 'smooth' });
   }
   function esconder() { anel.style.display = 'none'; bal.style.display = 'none' }
   function iniciar(id) {
