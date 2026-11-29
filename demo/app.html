@@ -4993,7 +4993,8 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
 // A pessoa faz de verdade: o app destaca onde tocar e explica; a missão termina quando o dado muda.
 // Tudo fica na memória da página (LS_): ao sair, volta ao exemplo.
 (() => {
-  const Q = s => { const l = [...document.querySelectorAll(s)].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 }); return l[0] || null };
+  // alvo visível; com vários seletores ("a, b"), vale a ordem escrita (ex.: a janela antes da tela de fundo)
+  const Q = s => { for (const p of s.split(',')) { const e = [...document.querySelectorAll(p.trim())].find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 }); if (e) return e } return null };
   const soma = f => db.dividas.filter(f).reduce((s, d) => s + (d.pagas || 0) * 1e6 + (d.parcial || 0), 0);
   const modal = re => { const h = document.querySelector('#modal h3'); return !!h && re.test(h.textContent) };
   const algoDigitado = () => [...document.querySelectorAll('#modal input')].some(i => i.type !== 'checkbox' && i.type !== 'radio' && i.value.trim());
@@ -5046,13 +5047,36 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
   const anel = document.createElement('div'), bal = document.createElement('div');
   anel.className = 'dg-anel'; bal.className = 'dg-bal';
   const st = document.createElement('style');
-  st.textContent = `.dg-anel{position:fixed;z-index:9998;pointer-events:none;border-radius:16px;border:3px solid #8A80EA;box-shadow:0 0 0 4px rgba(138,128,234,.25);animation:dgPulsa 1.2s ease-in-out infinite;transition:all .25s;display:none}
-@keyframes dgPulsa{50%{box-shadow:0 0 0 10px rgba(138,128,234,.12)}}
+  // como o tour do app: escurece a tela e deixa um buraco no alvo; fora do alvo e do balão, nada responde
+  st.textContent = `.dg-anel{position:fixed;z-index:9998;pointer-events:none;border-radius:16px;box-shadow:0 0 0 9999px rgba(6,8,16,.62);transition:all .25s;display:none}
+.dg-anel::after{content:'';position:absolute;inset:-3px;border-radius:18px;border:3px solid #8A80EA;animation:dgPulsa 1.2s ease-in-out infinite}
+@keyframes dgPulsa{0%,100%{box-shadow:0 0 0 2px rgba(138,128,234,.3)}50%{box-shadow:0 0 0 9px rgba(138,128,234,.12)}}
+.dg-veu{position:fixed;inset:0;z-index:9997;background:rgba(6,8,16,.62);display:none}
+.dg-bal.fim{top:50%!important;transform:translateY(-50%);text-align:center;padding:18px 16px;font-size:16px}
+.dg-bal.fim b{display:block;font-size:19px;margin-bottom:4px}
+.dg-bal .dg-ok{font:700 15px system-ui,sans-serif;margin-top:12px;background:#8A80EA;color:#fff;border:0;border-radius:12px;padding:10px 34px;text-decoration:none;cursor:pointer}
+.dg-bal.balanca{animation:dgBalanca .35s}
+@keyframes dgBalanca{25%{translate:-6px 0}75%{translate:6px 0}}
 .dg-bal{position:fixed;z-index:9999;left:12px;right:12px;background:#2b2560;color:#fff;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.4);display:none}
-.dg-bal .dg-t{font-size:12px;opacity:.75;margin-bottom:3px;display:flex;justify-content:space-between;gap:8px}
-.dg-bal button{font:inherit;font-size:12px;background:none;border:0;color:#cfc9ff;text-decoration:underline;cursor:pointer;padding:0}
-@media (prefers-reduced-motion:reduce){.dg-anel{animation:none}}`;
-  document.head.append(st); document.body.append(anel, bal);
+.dg-bal .dg-t{font-size:12px;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;gap:8px}.dg-bal .dg-t span{opacity:.75}
+.dg-bal [data-dg-parar]{font:600 12.5px system-ui,sans-serif;background:rgba(255,255,255,.12);border:0;color:#fff;cursor:pointer;padding:0 14px;min-height:34px;min-width:64px;border-radius:10px;margin:-6px -6px -6px 0;flex:none}
+@media (prefers-reduced-motion:reduce){.dg-anel::after,.dg-bal.balanca{animation:none}}`;
+  const veu = document.createElement('div'); veu.className = 'dg-veu';
+  document.head.append(st); document.body.append(veu, anel, bal);
+  // com uma janela aberta, o app marca o resto como inativo (inert) para o leitor de tela; o balão da missão precisa continuar tocável (achado no Note10+: o Ok não respondia)
+  const ativo = new MutationObserver(ms => ms.forEach(m => { if (m.target.inert) m.target.inert = false }));
+  [veu, anel, bal].forEach(e => ativo.observe(e, { attributes: true, attributeFilter: ['inert'] }));
+  let alvoVis = null, fim = null;
+  const travado = () => !!fim || (!!atual && !!alvoVis && alvoVis.isConnected);
+  // bloqueio: com a missão na tela, só o alvo e o balão recebem toque, clique e teclado
+  const bloqueia = e => {
+    if (!travado()) return;
+    const t = e.target; if (bal.contains(t) || (!fim && alvoVis.contains(t))) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    if (e.type === 'pointerdown' || e.type === 'touchstart' || e.type === 'mousedown') { bal.classList.remove('balanca'); void bal.offsetWidth; bal.classList.add('balanca') }
+  };
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick', 'contextmenu', 'focusin'].forEach(t => document.addEventListener(t, bloqueia, { capture: true, passive: false }));
+  document.addEventListener('keydown', e => { if (travado() && e.key === 'Tab' && !bal.contains(e.target) && !(alvoVis && alvoVis.contains(e.target))) { e.preventDefault(); e.stopPropagation() } }, true);
   document.addEventListener('click', e => { if (!atual) return; const p = M.find(m => m[0] === atual)[5][passo]; const alvo = p && Q(p.sel); if (alvo && alvo.contains(e.target)) tocou = true }, true);
 
   // com o "Tamanho do texto" do app (zoom na página), as medidas da tela vêm com zoom e as posições são aplicadas com zoom de novo
@@ -5061,8 +5085,9 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
     const z = zoom(), q = alvo.getBoundingClientRect(), r = { left: q.left / z, top: q.top / z, width: q.width / z, height: q.height / z, bottom: q.bottom / z }, innerHeight = window.innerHeight / z, pad = 4;
     Object.assign(anel.style, { display: 'block', left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
     const m = M.find(x => x[0] === atual), total = m[5].length;
-    bal.innerHTML = `<div class="dg-t"><span>Missão: ${m[1]} · ${passo + 1} de ${total}</span><button type="button" data-dg-parar>Parar</button></div>${tx}`;
-    bal.style.display = 'block';
+    const html = `<div class="dg-t"><span>Missão: ${m[1]} · ${passo + 1} de ${total}</span><button type="button" data-dg-parar>Parar</button></div>${tx}`;
+    if (bal.dataset.html !== html) { bal.innerHTML = html; bal.dataset.html = html }
+    bal.classList.remove('fim'); bal.style.display = 'block';
     const h = bal.offsetHeight, embaixo = r.bottom + 12 + h < innerHeight - 8, grande = r.height > innerHeight * .5;
     bal.style.top = (grande ? 8 : embaixo ? r.bottom + 12 : Math.max(r.top - h - 12, 8)) + 'px';
     bal.querySelector('[data-dg-parar]').onclick = () => parar();
@@ -5079,17 +5104,28 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
     const z = zoom(), q = alvo.getBoundingClientRect(), r = { top: q.top / z, bottom: q.bottom / z, height: q.height / z }, H = window.innerHeight / z;
     if (r.top < 70 || r.bottom > H - 90) scrollBy({ top: (r.top - H / 2 + Math.min(r.height, H * .4) / 2) * z, behavior: 'smooth' });
   }
-  function esconder() { anel.style.display = 'none'; bal.style.display = 'none' }
+  const centra = () => { if (!fim) return; const v = window.visualViewport, z = zoom(); bal.style.setProperty('top', ((v ? v.offsetTop + v.height / 2 : innerHeight / 2) / z) + 'px', 'important') };
+  if (window.visualViewport) visualViewport.addEventListener('resize', centra);
+  function esconder() { anel.style.display = 'none'; bal.style.display = 'none'; veu.style.display = 'none'; alvoVis = null; bal.dataset.html = '' }
   function iniciar(id) {
     const m = M.find(x => x[0] === id); if (!m) return;
+    fim = null; esconder();
     try { fecharModal() } catch (e) { }
     estado.devedor = null; estado.aba = m[3]; render(); scrollTo(0, 0);
     atual = id; passo = 0; tocou = false; base = m[4]();
   }
-  function parar() { atual = null; esconder() }
+  function parar() { atual = null; fim = null; esconder() }
+  // concluída: a tela continua travada até o "Ok"
   function cumprir() {
     const m = M.find(x => x[0] === atual); feitas.add(atual); atual = null; esconder();
-    try { toast('Missão cumprida: ' + m[1]) } catch (e) { }
+    fim = m[1];// a janela aberta (ex.: a simulação) fica atrás do véu e continua lá depois do Ok
+    // no celular, um campo em foco deixa o teclado aberto, e ele cobria o Ok (achado no Note10+): tira o foco
+    try { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur() } catch (e) { } veu.style.display = 'block';
+    bal.innerHTML = `<b>✓ Missão cumprida</b>${m[1]}<br><button type="button" class="dg-ok" data-dg-ok>Ok</button>`;
+    bal.classList.add('fim'); bal.style.display = 'block';
+    // no meio da parte visível da tela (com o teclado ainda fechando, a área visível é menor)
+    centra(); setTimeout(centra, 350); setTimeout(centra, 800);
+    const ok = bal.querySelector('[data-dg-ok]'); ok.onclick = () => { fim = null; esconder(); bal.classList.remove('fim') }; try { ok.focus() } catch (e) { }
   }
   let rolou = null;
   setInterval(() => {
@@ -5101,13 +5137,13 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
     let ok = false; try { ok = p.ate ? p.ate(base) : tocou } catch (e) { }
     if (ok && passo < m[5].length - 1) { passo++; tocou = false; rolou = null; return }
     const alvo = Q(p.sel);
-    if (!alvo) { esconder(); return }
+    if (!alvo) { esconder(); return }// alvo ainda não apareceu: não trava (ninguém fica preso)
     if (rolou !== alvo) { rolou = alvo; traz(alvo) }
-    mostrar(alvo, p.tx);
+    alvoVis = alvo; mostrar(alvo, p.tx);
   }, 250);
   window.DG = {
     lista: () => M.map(m => ({ id: m[0], t: m[1], s: m[2], ok: feitas.has(m[0]) })),
-    atual: () => atual, iniciar, parar,
+    atual: () => atual, iniciar, parar, travado, concluida: () => fim,
     passo: () => { if (!atual) return null; const p = M.find(m => m[0] === atual)[5][passo]; return { i: passo, sel: p.sel, visivel: bal.style.display === 'block' } },
     recomecar() { parar(); feitas.clear(); try { fecharModal() } catch (e) { } LS_.removeItem(CHAVE_OCULTO); db.eu = 'Rafael'; db = dadosExemplo(); salvar(); estado.devedor = null; estado.aba = 'inicio'; render(); scrollTo(0, 0) }
   };

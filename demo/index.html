@@ -34,6 +34,9 @@ iframe{border:0;width:100%;height:100%;display:block;background:#111}
 @media(max-width:899px){.aviso{display:none}.marca .nome{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media(max-width:340px){.voltar .longo{display:none}}/* 320 px: o aviso quebrava em 4 linhas e o app ficava baixo */
 @media (prefers-reduced-motion:reduce){.fundo i,.trilho,.onda{animation:none}.onda{display:none}}
+/* missão travada: o que está fora do app escurece e não responde */
+body.travado::after{content:"";position:fixed;inset:0;z-index:15;background:rgba(6,8,16,.62)}
+body.travado iframe{position:relative;z-index:16}
 /* painel das missões, nas cores do site */
 .dg{width:340px;max-height:min(860px,100%);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--bd) transparent;margin-right:28px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:22px;padding:20px;box-shadow:var(--sombra);color:var(--tx)}
 .dg h2{font-size:20px;margin:0 0 4px}.dg p.s{margin:0 0 14px;color:var(--tx2);font-size:14px;line-height:1.4}
@@ -70,9 +73,11 @@ window.festeja=()=>{if(calmo)return;const f=document.querySelector('iframe').get
 <script>(()=>{const f=document.querySelector('iframe'),dg=document.getElementById('dg'),L=document.getElementById('dgL');
 const bar=document.createElement('button');bar.type='button';bar.className='dgbar';bar.id='dgBar';document.querySelector('header').insertBefore(bar,document.querySelector('header .voltar'));let nAnt=0;
 const abre=v=>dg.classList.toggle('aberto',v);bar.onclick=()=>abre(!dg.classList.contains('aberto'));document.getElementById('dgFe').onclick=()=>abre(false);
-let ult='';function des(){const w=f.contentWindow;if(!w||!w.DG)return;const l=w.DG.lista(),a=w.DG.atual(),n=l.filter(x=>x.ok).length,k=JSON.stringify([l,a]);if(k===ult)return;ult=k;
+let ult='';function des(){const w=f.contentWindow;if(!w||!w.DG)return;const tr=!!(w.DG.travado&&w.DG.travado());if(document.body.classList.contains('travado')!==tr){document.body.classList.toggle('travado',tr);if(tr)abre(false)}const l=w.DG.lista(),a=w.DG.atual(),n=l.filter(x=>x.ok).length,k=JSON.stringify([l,a]);if(k===ult)return;ult=k;
  L.innerHTML=l.map(x=>'<li class="'+(x.ok?'ok ':'')+(x.id===a?'on':'')+'"><button type="button" data-m="'+x.id+'"><span class="ck">'+(x.ok?'✓':'')+'</span><span><span class="t">'+x.t+'</span><span class="d">'+(x.id===a?'Em andamento: siga o balão no app':x.ok?'Feita':x.s)+'</span></span></button></li>').join('');
  if(n>nAnt&&window.festeja)festeja();nAnt=n;document.getElementById('dgN').textContent=n+' de '+l.length;document.getElementById('dgB').style.width=n/l.length*100+'%';
  bar.textContent=a?'🎯 Missão em andamento':'🎯 Missões '+n+'/'+l.length;bar.setAttribute('aria-label',a?'Missão em andamento: '+l.find(x=>x.id===a).t+'. Toque para ver as missões':'Missões: '+n+' de '+l.length+'. Toque para escolher');
  L.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{w.DG.iniciar(b.dataset.m);abre(false);des()})}
-document.getElementById('dgRe').onclick=()=>{const w=f.contentWindow;w&&w.DG&&w.DG.recomecar();ult='';des()};setInterval(des,400);})()</script></body></html>
+document.getElementById('dgRe').onclick=()=>{const w=f.contentWindow;w&&w.DG&&w.DG.recomecar();ult='';des()};setInterval(des,150);
+// com a missão travada, a página do site em volta também não responde (só o app, onde estão o alvo e o balão)
+['pointerdown','mousedown','touchstart','click','keydown'].forEach(t=>document.addEventListener(t,e=>{if(document.body.classList.contains('travado')&&e.target!==f){e.preventDefault();e.stopPropagation()}},{capture:true,passive:false}));})()</script></body></html>
