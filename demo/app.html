@@ -4987,5 +4987,125 @@ backupAutoDepois();
 compartilharBase64=async()=>{avisoDemo()};
 db.eu='Rafael';db=dadosExemplo();salvar();render();
 </script>
+<script>// Missões guiadas da demonstração do site (entra no app.html da demo pelo gerar-demo-site.js --guiada).
+// A pessoa faz de verdade: o app destaca onde tocar e explica; a missão termina quando o dado muda.
+// Tudo fica na memória da página (LS_): ao sair, volta ao exemplo.
+(() => {
+  const Q = s => { const l = [...document.querySelectorAll(s)].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 }); return l[0] || null };
+  const soma = f => db.dividas.filter(f).reduce((s, d) => s + (d.pagas || 0) * 1e6 + (d.parcial || 0), 0);
+  const modal = re => { const h = document.querySelector('#modal h3'); return !!h && re.test(h.textContent) };
+  const algoDigitado = () => [...document.querySelectorAll('#modal input')].some(i => i.type !== 'checkbox' && i.type !== 'radio' && i.value.trim());
+  const naTela = a => () => estado.aba === a;
+  // [id, título, para quê, tela inicial, base(), passos, feito(base)]
+  // passo: {sel, tx, ate?(base)} ; sem "ate", avança quando a pessoa toca dentro do destaque
+  const M = [
+    ['livre', 'Veja quanto fica livre no mês', 'O número principal do app', 'inicio', () => 0,
+      [{ sel: '#vnRes', tx: 'Este é o <b>Livre no mês</b>: o que entra menos as contas e as metas. Toque nele.' }],
+      () => estado.aba === 'mes'],
+    ['divida', 'Cadastre uma dívida', 'Uma compra parcelada, sua ou de alguém', 'inicio', () => db.dividas.length,
+      [{ sel: '#fab', tx: 'Toque no <b>+</b> para cadastrar uma dívida.', ate: naTela('nova') },
+       { sel: '#fDevChips', tx: 'De quem é? Toque em <b>Eu</b> ou escolha uma pessoa.' },
+       { sel: '#fLoja', tx: 'Em qual banco ou cartão? Toque num deles.' },
+       { sel: '#fVal', tx: 'Digite o <b>valor da parcela</b>, por exemplo 150.', ate: () => !!(document.getElementById('fVal') || {}).value },
+       { sel: '#fParc', tx: 'Quantas <b>parcelas faltam</b>? Por exemplo 6.', ate: () => !!(document.getElementById('fParc') || {}).value },
+       { sel: '#salvar', tx: 'Pronto: toque em <b>Salvar</b>.' }],
+      b => db.dividas.length > b],
+    ['recebi', 'Registre que alguém te pagou', 'O atalho Recebi', 'inicio', () => soma(d => !ehEu(d.devedor)),
+      [{ sel: '[data-atalho=recebi]', tx: 'Alguém te pagou? Toque em <b>Recebi</b>.', ate: () => !!document.getElementById('modal') },
+       { sel: '#modal .mcaixa', tx: 'Escolha <b>quem pagou</b> e confirme. O app marca as parcelas do mês dela.', ate: () => false }],
+      b => soma(d => !ehEu(d.devedor)) > b],
+    ['paguei', 'Marque uma conta sua como paga', 'O atalho Paguei', 'inicio', () => soma(d => ehEu(d.devedor)),
+      [{ sel: '[data-atalho=paguei]', tx: 'Pagou uma fatura? Toque em <b>Paguei</b>.', ate: () => !!document.getElementById('modal') },
+       { sel: '#modal .mcaixa', tx: 'Escolha <b>o que você pagou</b> e confirme. O app dá baixa nas suas parcelas.', ate: () => false }],
+      b => soma(d => ehEu(d.devedor)) > b],
+    ['simular', 'Simule uma compra', '"E se eu comprar?"', 'inicio', () => 0,
+      [{ sel: '[data-atalho=simular]', tx: 'Pensando em comprar algo? Toque em <b>E se eu comprar?</b>', ate: () => !!document.getElementById('modal') },
+       { sel: '#modal .mcaixa', tx: 'Digite o <b>valor</b> e as <b>parcelas</b>: o app mostra como ficam os próximos meses.', ate: () => false }],
+      () => modal(/comprar/i) && algoDigitado()],
+    ['ganho', 'Anote um ganho', 'Uma venda, um serviço, um bico', 'inicio', () => ganhosLista().length,
+      [{ sel: '[data-vnac=ganhos]', tx: 'Recebeu por um trabalho? Toque em <b>Ganhos</b>.', ate: naTela('ganhos') },
+       { sel: '#gNovo', tx: 'Toque aqui para anotar um ganho.', ate: () => !!document.getElementById('modal') },
+       { sel: '#modal .mcaixa', tx: 'Digite <b>quanto entrou</b> e confirme.', ate: () => false }],
+      b => ganhosLista().length > b],
+    ['lembrete', 'Crie um lembrete na Agenda', 'Um Pix ou pagamento fora do cartão', 'inicio', () => (db.agenda || []).length,
+      [{ sel: '[data-vnac=agenda]', tx: 'Contas fora do cartão ficam na <b>Agenda</b>. Toque aqui.', ate: naTela('agenda') },
+       { sel: '#fab', tx: 'Toque no <b>+</b> para criar um lembrete.' },
+       { sel: '#modal .mcaixa, #tela', tx: 'Diga <b>o que pagar</b> e a <b>data</b>, e salve.', ate: () => false }],
+      b => (db.agenda || []).length > b],
+    ['cobrar', 'Cobre alguém', 'A mensagem pronta, com o Pix', 'devedores', () => 0,
+      [{ sel: '#listaDev .row', tx: 'Estas são as pessoas que te devem. Toque em uma.', ate: () => !!estado.devedor },
+       { sel: '#cobrar', tx: 'Toque em <b>Cobrar</b>: o app monta a mensagem com o valor e o Pix.' }],
+      () => modal(/cobr/i)],
+    ['olho', 'Esconda os valores', 'Para abrir o app perto de outras pessoas', 'inicio', () => 0,
+      [{ sel: '#vnOlho', tx: 'Tem gente por perto? Toque no <b>olho</b> e os valores somem do app todo.' }],
+      () => lsTem(CHAVE_OCULTO)]];
+
+  let atual = null, passo = 0, base = 0, tocou = false; const feitas = new Set();
+  const anel = document.createElement('div'), bal = document.createElement('div');
+  anel.className = 'dg-anel'; bal.className = 'dg-bal';
+  const st = document.createElement('style');
+  st.textContent = `.dg-anel{position:fixed;z-index:9998;pointer-events:none;border-radius:16px;border:3px solid #8A80EA;box-shadow:0 0 0 4px rgba(138,128,234,.25);animation:dgPulsa 1.2s ease-in-out infinite;transition:all .25s;display:none}
+@keyframes dgPulsa{50%{box-shadow:0 0 0 10px rgba(138,128,234,.12)}}
+.dg-bal{position:fixed;z-index:9999;left:12px;right:12px;background:#2b2560;color:#fff;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.4);display:none}
+.dg-bal .dg-t{font-size:12px;opacity:.75;margin-bottom:3px;display:flex;justify-content:space-between;gap:8px}
+.dg-bal button{font:inherit;font-size:12px;background:none;border:0;color:#cfc9ff;text-decoration:underline;cursor:pointer;padding:0}
+@media (prefers-reduced-motion:reduce){.dg-anel{animation:none}}`;
+  document.head.append(st); document.body.append(anel, bal);
+  document.addEventListener('click', e => { if (!atual) return; const p = M.find(m => m[0] === atual)[5][passo]; const alvo = p && Q(p.sel); if (alvo && alvo.contains(e.target)) tocou = true }, true);
+
+  function mostrar(alvo, tx) {
+    const r = alvo.getBoundingClientRect(), pad = 4;
+    Object.assign(anel.style, { display: 'block', left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+    const m = M.find(x => x[0] === atual), total = m[5].length;
+    bal.innerHTML = `<div class="dg-t"><span>Missão: ${m[1]} · ${passo + 1} de ${total}</span><button type="button" data-dg-parar>Parar</button></div>${tx}`;
+    bal.style.display = 'block';
+    const h = bal.offsetHeight, embaixo = r.bottom + 12 + h < innerHeight - 8, grande = r.height > innerHeight * .5;
+    bal.style.top = (grande ? 8 : embaixo ? r.bottom + 12 : Math.max(r.top - h - 12, 8)) + 'px';
+    bal.querySelector('[data-dg-parar]').onclick = () => parar();
+  }
+  // rola só dentro do app (o scrollIntoView rolaria também a página do site, fora do iframe)
+  function traz(alvo) {
+    for (let p = alvo.parentElement; p && p !== document.body; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (/(auto|scroll)/.test(cs.overflowX) && p.scrollWidth > p.clientWidth) { const a = alvo.getBoundingClientRect(), b = p.getBoundingClientRect(); p.scrollBy({ left: a.left - b.left - (b.width - a.width) / 2, behavior: 'smooth' }) }
+    }
+    if (alvo.closest('#modal')) return;
+    const r = alvo.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 90) scrollBy({ top: r.top - innerHeight / 2 + Math.min(r.height, innerHeight * .4) / 2, behavior: 'smooth' });
+  }
+  function esconder() { anel.style.display = 'none'; bal.style.display = 'none' }
+  function iniciar(id) {
+    const m = M.find(x => x[0] === id); if (!m) return;
+    try { fecharModal() } catch (e) { }
+    estado.devedor = null; estado.aba = m[3]; render(); scrollTo(0, 0);
+    atual = id; passo = 0; tocou = false; base = m[4]();
+  }
+  function parar() { atual = null; esconder() }
+  function cumprir() {
+    const m = M.find(x => x[0] === atual); feitas.add(atual); atual = null; esconder();
+    try { toast('Missão cumprida: ' + m[1]) } catch (e) { }
+  }
+  let rolou = null;
+  setInterval(() => {
+    if (!atual) return;
+    const m = M.find(x => x[0] === atual);
+    let f = false; try { f = m[6](base) } catch (e) { }
+    if (f) { cumprir(); return }
+    const p = m[5][passo]; if (!p) return;
+    let ok = false; try { ok = p.ate ? p.ate(base) : tocou } catch (e) { }
+    if (ok && passo < m[5].length - 1) { passo++; tocou = false; rolou = null; return }
+    const alvo = Q(p.sel);
+    if (!alvo) { esconder(); return }
+    if (rolou !== alvo) { rolou = alvo; traz(alvo) }
+    mostrar(alvo, p.tx);
+  }, 250);
+  window.DG = {
+    lista: () => M.map(m => ({ id: m[0], t: m[1], s: m[2], ok: feitas.has(m[0]) })),
+    atual: () => atual, iniciar, parar,
+    passo: () => { if (!atual) return null; const p = M.find(m => m[0] === atual)[5][passo]; return { i: passo, sel: p.sel, visivel: bal.style.display === 'block' } },
+    recomecar() { parar(); feitas.clear(); try { fecharModal() } catch (e) { } LS_.removeItem(CHAVE_OCULTO); db.eu = 'Rafael'; db = dadosExemplo(); salvar(); estado.devedor = null; estado.aba = 'inicio'; render(); scrollTo(0, 0) }
+  };
+})();
+</script>
 </body>
 </html>
