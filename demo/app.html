@@ -5074,6 +5074,8 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
       if (/(auto|scroll)/.test(cs.overflowX) && p.scrollWidth > p.clientWidth) { const a = alvo.getBoundingClientRect(), b = p.getBoundingClientRect(); p.scrollBy({ left: a.left - b.left - (b.width - a.width) / 2, behavior: 'smooth' }) }
     }
     if (alvo.closest('#modal')) return;
+    // alvo fixo na tela (o +, a barra de baixo): rolar não o traz, e o app esconde o + quando a página rola (achado no Note10+)
+    for (let p = alvo; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).position === 'fixed') return;
     const z = zoom(), q = alvo.getBoundingClientRect(), r = { top: q.top / z, bottom: q.bottom / z, height: q.height / z }, H = window.innerHeight / z;
     if (r.top < 70 || r.bottom > H - 90) scrollBy({ top: (r.top - H / 2 + Math.min(r.height, H * .4) / 2) * z, behavior: 'smooth' });
   }
