@@ -30,6 +30,8 @@ iframe{border:0;width:100%;height:100%;display:block;background:#111}
 .trilho a{color:var(--tx2);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 18px;white-space:nowrap;display:flex;align-items:center;gap:18px}.trilho a::after{content:"•";color:var(--verde)}.trilho a:hover{color:var(--tx)}
 @keyframes rola{to{transform:translateX(-50%)}}
 @media(max-width:899px){.pill,.play{display:none}header{padding:8px 12px;gap:10px}.marca{font-size:16px}.marca img{width:30px;height:30px}.aviso{font-size:12px;line-height:1.25;text-align:right;min-width:0}.voltar{padding:7px 11px;font-size:13px}.faixa{display:none}}
+@media(max-width:400px){.aviso .longo{display:none}.aviso{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:360px){.marca .nome{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}/* 320 px: o aviso quebrava em 4 linhas e o app ficava baixo */
 @media (prefers-reduced-motion:reduce){.fundo i,.trilho,.onda{animation:none}.onda{display:none}}
 /* painel das missões, nas cores do site */
 .dg{width:340px;max-height:min(860px,100%);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--bd) transparent;margin-right:28px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:22px;padding:20px;box-shadow:var(--sombra);color:var(--tx)}
@@ -50,7 +52,7 @@ iframe{border:0;width:100%;height:100%;display:block;background:#111}
 @media (prefers-reduced-motion:reduce){.dg{transition:none}}
 </style></head><body>
 <div class="fundo" aria-hidden="true"><i class="b1"></i><i class="b2"></i><div class="grade"></div></div>
-<header><a class="marca" href="../"><img src="../img/icone.png" alt="">Domicash</a><span class="pill">Demonstração</span><span class="aviso">Dados de exemplo. Nada é salvo.</span>
+<header><a class="marca" href="../"><img src="../img/icone.png" alt=""><span class="nome">Domicash</span></a><span class="pill">Demonstração</span><span class="aviso"><span class="longo">Dados de exemplo. </span>Nada é salvo.</span>
 <span class="play" style="opacity:.9">Em breve no Google Play</span><a class="voltar" href="../">← Voltar ao site</a></header>
 <main><aside class="dg" id="dg" aria-label="Missões"><h2>Missões</h2><p class="s">Escolha uma e faça no app: ele mostra onde tocar. O que você digitar some ao sair desta página.</p>
 <div class="pr"><i><b id="dgB" style="width:0"></b></i><span id="dgN"></span></div><ul id="dgL"></ul>
