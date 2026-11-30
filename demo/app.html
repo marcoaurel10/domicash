@@ -5007,7 +5007,8 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
       () => estado.aba === 'mes'],
     ['divida', 'Cadastre uma dívida', 'Uma compra parcelada, sua ou de alguém', 'inicio', () => db.dividas.length,
       [{ sel: '#fab', tx: 'Toque no <b>+</b> para cadastrar uma dívida.', ate: naTela('nova') },
-       { sel: '#fDevChips', tx: 'De quem é? Toque em <b>Eu</b> ou escolha uma pessoa.' },
+       // só o "Eu (Rafael)" fica tocável: o "Escolher outra pessoa" abria a roleta e quebrava o tour
+       { sel: '#fDevChips [data-pes]', tx: 'De quem é? Toque em <b>Eu (Rafael)</b>: a dívida fica no seu nome.', ate: () => ehEu((document.getElementById('fDev') || {}).value || '') },
        { sel: '#fLoja', tx: 'Em qual banco ou cartão? Toque num deles.' },
        // os campos de dinheiro do app enchem pelos centavos: "150" vira 1,50 (achado no Note10+)
        { sel: '#fVal', tx: 'Digite o <b>valor da parcela</b>. Os centavos entram junto: para R$ 150,00, digite 1 5 0 0 0.', ate: () => !!(document.getElementById('fVal') || {}).value },
@@ -5080,6 +5081,8 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
   };
   ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick', 'contextmenu', 'focusin'].forEach(t => document.addEventListener(t, bloqueia, { capture: true, passive: false }));
   document.addEventListener('keydown', e => { if (travado() && e.key === 'Tab' && !bal.contains(e.target) && !(alvoVis && alvoVis.contains(e.target))) { e.preventDefault(); e.stopPropagation() } }, true);
+  // parcelas: só números (no PC dava para digitar letras); roda antes do app, que lê o campo já limpo
+  document.addEventListener('input', e => { const t = e.target; if (t && (t.id === 'fParc' || t.id === 'sParc')) { const v = t.value.replace(/\D/g, ''); if (v !== t.value) t.value = v } }, true);
   document.addEventListener('click', e => { if (!atual) return; const p = M.find(m => m[0] === atual)[5][passo]; const alvo = p && Q(p.sel); if (alvo && alvo.contains(e.target)) tocou = true }, true);
 
   // com o "Tamanho do texto" do app (zoom na página), as medidas da tela vêm com zoom e as posições são aplicadas com zoom de novo
