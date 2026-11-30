@@ -5009,7 +5009,8 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
       [{ sel: '#fab', tx: 'Toque no <b>+</b> para cadastrar uma dívida.', ate: naTela('nova') },
        // só o "Eu (Rafael)" fica tocável: o "Escolher outra pessoa" abria a roleta e quebrava o tour
        { sel: '#fDevChips [data-pes]', tx: 'De quem é? Toque em <b>Eu (Rafael)</b>: a dívida fica no seu nome.', ate: () => ehEu((document.getElementById('fDev') || {}).value || '') },
-       { sel: '#fLoja', tx: 'Em qual banco ou cartão? Toque num deles.' },
+       // "nao": dentro do destaque, mas travado e apagado (o "+ Adicionar" abria outra janela e quebrava o tour)
+       { sel: '#fLoja', nao: '#fLojaAdd', tx: 'Em qual banco ou cartão? Toque num dos <b>cartões cadastrados</b>.', ate: () => !!document.querySelector('#fLoja [data-id].on') },
        // os campos de dinheiro do app enchem pelos centavos: "150" vira 1,50 (achado no Note10+)
        { sel: '#fVal', tx: 'Digite o <b>valor da parcela</b>. Os centavos entram junto: para R$ 150,00, digite 1 5 0 0 0.', ate: () => !!(document.getElementById('fVal') || {}).value },
        { sel: '#fParc', tx: 'Quantas <b>parcelas faltam</b>? Por exemplo 6.', ate: () => !!(document.getElementById('fParc') || {}).value },
@@ -5060,6 +5061,7 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
 .dg-bal.fim b{display:block;font-size:19px;margin-bottom:4px}
 .dg-bal .dg-ok{font:700 15px system-ui,sans-serif;margin-top:12px;background:#8A80EA;color:#fff;border:0;border-radius:12px;padding:10px 34px;text-decoration:none;cursor:pointer}
 .dg-bal.balanca{animation:dgBalanca .35s}
+.dg-nao{opacity:.3!important;filter:grayscale(1)}
 @keyframes dgBalanca{25%{translate:-6px 0}75%{translate:6px 0}}
 .dg-bal{position:fixed;z-index:9999;left:12px;right:12px;background:#2b2560;color:#fff;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.4);display:none}
 .dg-bal .dg-t{font-size:12px;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;gap:8px}.dg-bal .dg-t span{opacity:.75}
@@ -5071,11 +5073,13 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
   const ativo = new MutationObserver(ms => ms.forEach(m => { if (m.target.inert) m.target.inert = false }));
   [veu, anel, bal].forEach(e => ativo.observe(e, { attributes: true, attributeFilter: ['inert'] }));
   let alvoVis = null, fim = null;
+  const passoNao = () => { if (!atual) return null; const p = M.find(m => m[0] === atual)[5][passo]; return p && p.nao || null };
+  const marcaNao = () => { const n = passoNao(); document.querySelectorAll('.dg-nao').forEach(e => { if (!n || !e.matches(n)) e.classList.remove('dg-nao') }); if (n) document.querySelectorAll(n).forEach(e => e.classList.add('dg-nao')) };
   const travado = () => !!fim || (!!atual && !!alvoVis && alvoVis.isConnected);
   // bloqueio: com a missão na tela, só o alvo e o balão recebem toque, clique e teclado
   const bloqueia = e => {
     if (!travado()) return;
-    const t = e.target; if (bal.contains(t) || (!fim && alvoVis.contains(t))) return;
+    const t = e.target, nao = !fim && passoNao(); if (bal.contains(t) || (!fim && alvoVis.contains(t) && !(nao && t.closest && t.closest(nao)))) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     if (e.type === 'pointerdown' || e.type === 'touchstart' || e.type === 'mousedown') { bal.classList.remove('balanca'); void bal.offsetWidth; bal.classList.add('balanca') }
   };
@@ -5112,7 +5116,7 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
   }
   const centra = () => { if (!fim) return; const v = window.visualViewport, z = zoom(); bal.style.setProperty('top', ((v ? v.offsetTop + v.height / 2 : innerHeight / 2) / z) + 'px', 'important') };
   if (window.visualViewport) visualViewport.addEventListener('resize', centra);
-  function esconder() { anel.style.display = 'none'; bal.style.display = 'none'; veu.style.display = 'none'; alvoVis = null; bal.dataset.html = '' }
+  function esconder() { document.querySelectorAll('.dg-nao').forEach(e => e.classList.remove('dg-nao')); anel.style.display = 'none'; bal.style.display = 'none'; veu.style.display = 'none'; alvoVis = null; bal.dataset.html = '' }
   function iniciar(id) {
     const m = M.find(x => x[0] === id); if (!m) return;
     fim = null; esconder();
@@ -5145,7 +5149,7 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
     const alvo = Q(p.sel);
     if (!alvo) { esconder(); return }// alvo ainda não apareceu: não trava (ninguém fica preso)
     if (rolou !== alvo) { rolou = alvo; traz(alvo) }
-    alvoVis = alvo; mostrar(alvo, p.tx);
+    alvoVis = alvo; marcaNao(); mostrar(alvo, p.tx);
   }, 250);
   window.DG = {
     lista: () => M.map(m => ({ id: m[0], t: m[1], s: m[2], ok: feitas.has(m[0]) })),
