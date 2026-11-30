@@ -5146,6 +5146,9 @@ db.eu='Rafael';db=dadosExemplo();salvar();render();
     const p = m[5][passo]; if (!p) return;
     let ok = false; try { ok = p.ate ? p.ate(base) : tocou } catch (e) { }
     if (ok && passo < m[5].length - 1) { passo++; tocou = false; rolou = null; return }
+    // janela por cima da missão (data, roleta): o destaque vai para ela até OK ou Cancelar (antes travava, achado pelo usuário no "Recebi")
+    const sobre = Q('#sobre .mcaixa');
+    if (sobre) { if (rolou !== sobre) rolou = sobre; alvoVis = sobre; marcaNao(); mostrar(sobre, 'Escolha e toque em <b>OK</b>, ou em <b>Cancelar</b> para voltar.'); return }
     const alvo = Q(p.sel);
     if (!alvo) { esconder(); return }// alvo ainda não apareceu: não trava (ninguém fica preso)
     if (rolou !== alvo) { rolou = alvo; traz(alvo) }
