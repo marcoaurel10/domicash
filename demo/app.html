@@ -92,7 +92,11 @@ input:focus,select:focus{outline:2px solid var(--pri);border-color:transparent}
 .fdop{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);padding:14px 2px;font-size:16px;text-align:left}
 .fdop.bad{color:var(--bad);border-bottom:0;border-top:1px solid var(--bd);margin-top:14px}
 .dvl{gap:10px;cursor:pointer}.dvl .num{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.dvl .pgdv{padding:4px 9px;font-size:13px;white-space:nowrap}
+.dvl .pgdv{padding:4px 9px;font-size:13px;white-space:nowrap;color:var(--pri-tx);border-color:var(--pri);background:var(--pri-l);font-weight:600}
+/* v1.26.3: parcela do mês já paga: a linha fica no lugar, apagada, com o selo no lugar do botão (continua tocável) */
+/* cor em vez de transparência: o texto apagado continua com contraste (teste-regras) */
+.dvl.paga>.dot{opacity:.35}.dvl.paga .grow .t,.dvl.paga .num>.t{color:var(--tx2);font-weight:500}.dvl.paga .num>.t{text-decoration:line-through;text-decoration-thickness:1.5px}
+.dvl .selopg{font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-l);border-radius:99px;padding:3px 9px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.fdfolha{transition:none}}
 .corrot{font-size:14px;margin:2px 0 6px;min-height:20px}
 .tons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;justify-items:center;max-width:280px}
@@ -2908,16 +2912,20 @@ function telaDevedor(nome){
     h+=`<button class="btn sec" id="compartilhar"${attrPro('resumo')} style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0">${ic('share',19)} Compartilhar resumo${cadPro()}</button>`;
   }
   h+=`<div class="h2l"><h2>Dívidas (${todas.length})</h2>${botaoOrdem('dividas')}</div>`;
-  // v1.23: uma linha por dívida (valor e "Pagou" à direita); tocar na dívida abre a gaveta com Editar, Encerrar e Apagar
+  // v1.23: uma linha por dívida (valor e "Dar baixa" à direita); tocar na dívida abre a gaveta com Editar, Encerrar e Apagar
+  // v1.26.3: paga no mês (o de cima em Contas; nas pessoas, o atual) → linha apagada com "✓ Paga em dez" no lugar do botão (pedido do usuário, 04/12)
+  const Mpg=ehEu(nome)?(estado.mesP??mesAtual()):mesAtual();
   h+=`<div id="listaDiv">`+todas.map(d=>{const L=loja(d.lojaId),at=ehAtiva(d),ab=emAberto(d),p=partes(d),atz=atrasoDivida(d);
+    const paga=at&&!d.parcial&&vMes(d,Mpg)<0.005&&(db.pagamentos||[]).some(x=>x.d===d.id&&x.m===Mpg);
     let info,dir='',sub='';
-    if(d.recorrente){const nAb=Math.max(0,mesAtual()-d.inicio+1);info=nAb?(atz?`<span style="color:var(--bad)">${nAb} ${nAb>1?'meses':'mês'} em aberto</span>`:(x=>`vence ${pad2(x.getDate())}/${pad2(x.getMonth()+1)}`)(dataVenc(d.lojaId,d.inicio))):`todo mês`;dir=num(ab||d.valor);sub=ab?'em aberto':'por mês'}
-    else if(at){info=`${parcelaTxt(d)} · até ${mesTxt(d.inicio+d.parcelas-1,true)}`;dir=num(d.parcial?r2(d.valor-d.parcial):d.valor);sub='por mês'}
+    if(d.recorrente){const nAb=Math.max(0,mesAtual()-d.inicio+1);info=paga?(x=>`próxima ${pad2(x.getDate())}/${pad2(x.getMonth()+1)}`)(dataVenc(d.lojaId,d.inicio)):nAb?(atz?`<span style="color:var(--bad)">${nAb} ${nAb>1?'meses':'mês'} em aberto</span>`:(x=>`vence ${pad2(x.getDate())}/${pad2(x.getMonth()+1)}`)(dataVenc(d.lojaId,d.inicio))):`todo mês`;dir=num(ab||d.valor);sub=ab?'em aberto':'por mês'}
+    else if(at){info=paga?`${parcelaTxt(d)} · próxima em ${mesTxt(d.inicio,true)}`:`${parcelaTxt(d)} · até ${mesTxt(d.inicio+d.parcelas-1,true)}`;dir=num(d.parcial?r2(d.valor-d.parcial):d.valor);sub='por mês'}
     else info=d.encerrada?'mensalidade encerrada':'quitada';
     if(atz)info+=` · <b style="color:var(--bad)">atrasada ${atz.dias}d</b>`;
     if(ordRec&&d.criado)info+=` · adicionada ${new Date(d.criado).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'})}`;
-    return`<div class="row dvl${at&&d.parcial?' cparc':''}" data-div="${d.id}" role="button" tabindex="0" style="align-items:center${at?'':';opacity:.88'}"><i class="dot" style="background:${L.cor};width:11px;height:11px;flex:none"></i><div class="grow" style="min-width:0"><div class="t">${esc(p.nome)}${d.recorrente?'<span class="tag">mensal</span>':''}</div><div class="s">${esc(L.nome)} · ${info}</div></div>
-  <div class="num"><div class="t">${dir}</div>${at?`<button class="mini ok pgdv" data-pagar="${d.id}">${ic('check',14)} ${ehEu(d.devedor)?'Paguei':'Pagou'}</button>`:`<div class="s">${sub}</div>`}</div>
+    const mpg=MESES_LONGOS[Mpg%12].slice(0,3).toLowerCase();
+    return`<div class="row dvl${at&&d.parcial?' cparc':''}${paga?' paga':''}" data-div="${d.id}" role="button" tabindex="0" style="align-items:center${at?'':';opacity:.88'}"><i class="dot" style="background:${L.cor};width:11px;height:11px;flex:none"></i><div class="grow" style="min-width:0"><div class="t">${esc(p.nome)}${d.recorrente?'<span class="tag">mensal</span>':''}</div><div class="s">${esc(L.nome)} · ${info}</div></div>
+  <div class="num"><div class="t">${dir}</div>${paga?`<span class="selopg">✓ ${ehEu(d.devedor)?'Paga em':'Pagou'} ${mpg}</span>`:at?`<button class="mini pgdv" data-pagar="${d.id}">Dar baixa</button>`:`<div class="s">${sub}</div>`}</div>
   ${at&&d.parcial?`<div class="dvp">${avisoParcial(d)}</div>`:''}</div>`}).join('')+`</div>`;
   return h+historicoHTML(nome)+(ehEu(nome)?'':`<div style="display:flex;justify-content:center;margin:28px 0 10px"><button class="mini bad" id="apagarDev" style="padding:10px 16px">${ic('trash',16)} Apagar pessoa</button></div>`);
 }
@@ -3188,7 +3196,7 @@ function previaHTML(out,porDivida){
 }
 function avisoParcial(d){return d.parcial?`<div class="faixaam">${mesTxt(d.inicio,true)}: pagou ${num(d.parcial)} de ${num(d.valor)} · <b>faltam ${num(r2(d.valor-d.parcial))}</b></div>`:''}
 
-// 1) "Pagou" numa dívida: por parcelas ou por valor
+// 1) "Dar baixa" numa dívida: por parcelas ou por valor
 function pagarParcelas(d,modoIni){
   const rec=d.recorrente,max=rec?36:d.parcelas,un=rec?['mês','meses']:['parcela','parcelas'];let modo=modoIni||'parc';
   const quem=ehEu(d.devedor)?'Quanto você pagou?':`Quanto ${esc(d.devedor)} pagou?`;
@@ -3700,9 +3708,10 @@ function formLembrete(l,dataPadrao){
 
 // ---- Guia e novidades: boas-vindas, tour com destaque, missões e novidades de cada versão ----
 // Estado em LS_ 'cobrancas_guia' (deste celular): {vistas:[ids], novLida:'1.6', bv:true}
-const VERSAO_APP='1.26.2';
+const VERSAO_APP='1.26.3';
 // No Guia aparece só a 1ª (a versão atual); as anteriores ficam só como registro (o histórico completo está nas Releases e em versoes/)
 const NOVIDADES=[
+  ['1.26.3','4 dez 2026','Contas pagas à vista',['Em Contas, a conta com a parcela do mês já paga fica em cinza, com "✓ Paga em" e o mês, e diz quando vem a próxima. Ela continua no lugar e abre ao tocar.','O botão ao lado do valor agora se chama "Dar baixa": registra o pagamento, como antes.'],'pessoal'],
   ['1.26.2','28 nov 2026','Widget em dia',['Mesmo sem abrir o app por alguns dias, o widget mostra os atrasados como no Início: uma linha por pessoa ou conta, com o total.','Em "Sua semana", cada conta fica no dia em que vence, também as que já venceram.'],'aparencia'],
   ['1.26.1','25 nov 2026','Sete widgets',['Widgets novos na tela inicial: livre no mês, próximos pagamentos, quem te deve, completo, atalhos, compacto e sua semana.','Quatro cores e o botão "Colocar" em Ajustes › Aparência. Cada parte do widget abre o lugar certo do app.','Com o bloqueio ligado, o widget não mostra valores nem nomes.'],'aparencia'],
   ['1.26','25 nov 2026','Apagar pessoa',['Cadastrou errado? No fim da ficha, "Apagar pessoa" tira as dívidas, os pagamentos e o placar dela. Dá para desfazer no Histórico.','Outra pessoa com o mesmo nome começa do zero: se sobrou histórico, o app pergunta se é a mesma.','Próximos pagamentos mostra quanto você já pagou da conta. "Pagou em dia" conta cada parcela uma vez só.'],'devedores'],
@@ -3854,7 +3863,7 @@ const TELAS_AJUDA={
     ['O que é "entrou"?','É a soma das suas rendas fixas (salário, aposentadoria), das rendas do ano daquele mês (13º, férias) e dos ganhos que você anotou em "+ Ganho". Toque no lápis para ver Minha renda.'],
     ['Sou autônomo. Como uso?','Toque em "+ Ganho" sempre que receber algo: uma venda, um serviço, um bico. Crie tags (ex.: Venda, Freela) para anotar em 2 toques. O extrato fica em Meus ganhos.'],
     ['O que sai da sobra?','As suas contas do mês, o que vai para as metas (separado ou a separar) e os lembretes da Agenda com valor. É o mesmo número do "Livre" do Início. As metas ficam no menu, em Contas › Minhas metas.'],
-    ['Como edito ou apago uma conta?','Toque na conta: abre uma gaveta com Registrar pagamento, Editar, Encerrar (nas mensais) e, no fim, Apagar. O "Paguei" ao lado do valor registra direto.']]],
+    ['Como edito ou apago uma conta?','Toque na conta: abre uma gaveta com Registrar pagamento, Editar, Encerrar (nas mensais) e, no fim, Apagar. O "Dar baixa" ao lado do valor registra o pagamento. Paga a parcela do mês, a conta fica apagada, com "✓ Paga em" e o mês, e mostra quando vem a próxima.']]],
   ganhos:['Meus ganhos','O extrato de tudo o que entrou no mês: os ganhos anotados, agrupados por dia, e as rendas fixas e do ano.',[
     ['O que é o 4× na lista?','Ganhos iguais no mesmo dia (mesma tag, valor e forma) aparecem numa linha só, com quantas vezes e o total. Toque para ver e editar cada um.'],
     ['Como corrijo um ganho?','Toque nele para editar ou apagar.'],
