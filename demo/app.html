@@ -5,7 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3C3489">
 <title>Domicash</title>
+<script>/* v1.28: na tela do pop-up da bolha só aparece o cartão */if(/DomicashPopup/.test(navigator.userAgent)||/[?&]popup=/.test(location.search))document.documentElement.classList.add('popup')</script>
 <style>
+/* v1.28: pop-up da bolha, que registra sem abrir o app */
+html.popup,html.popup body{background:transparent!important;min-height:0}
+html.popup body>*:not(#pp){display:none!important}
+#pp{position:fixed;inset:0;z-index:999;background:rgba(5,4,12,.55);-webkit-tap-highlight-color:transparent}
+#pp .ppc{position:absolute;width:min(330px,calc(100% - 24px));background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:12px 12px 10px;box-shadow:0 14px 44px rgba(0,0,0,.38);max-height:calc(100% - 24px);overflow:auto;animation:ppAb .14s ease-out}
+@keyframes ppAb{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#pp .ppm{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2);margin:0 2px 6px}
+#pp .ppm i{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,#7B70F0,#4436B8);color:#fff;font:800 11px/18px system-ui;text-align:center;font-style:normal}
+#pp .ppx{margin-left:auto;background:none;border:0;color:var(--tx2);font-size:18px;padding:2px 6px;line-height:1}
+#pp h3{margin:0 2px 2px;font-size:17px}
+#pp .pps{font-size:12.5px;color:var(--tx2);margin:0 2px 6px}
+#pp .ppl{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--bd)}
+#pp .ppl:last-of-type{border-bottom:0}
+#pp .ppl .t{font-size:14.5px;font-weight:500}#pp .ppl .s{font-size:12px;color:var(--tx2);margin-top:1px}
+#pp .ppl b{font-size:14.5px;white-space:nowrap}
+#pp .ppv{width:100%;font:700 22px system-ui;padding:9px 11px;border-radius:12px;border:1px solid var(--inbd);background:var(--inbg);color:var(--tx);outline:none}
+#pp .ppv:focus{border-color:var(--pri)}
+#pp .ppt{width:100%;margin-top:8px;font:15px system-ui;padding:9px 11px;border-radius:12px;border:1px solid var(--inbd);background:var(--inbg);color:var(--tx);outline:none}
+#pp .pplb{font-size:12px;color:var(--tx2);margin:10px 2px 4px}
+#pp .chips{gap:6px}
+#pp .ppcats{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin:0 -2px;padding:0 2px}
+#pp .ppcats::-webkit-scrollbar{display:none}
+#pp .ppcats .chip{flex:none;white-space:nowrap}
+#pp .pplist{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto;margin-top:6px;padding:8px;border:1px solid var(--bd);border-radius:12px;background:var(--inbg)}
+#pp .ppr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#pp .ppr .tt{font-size:12px;color:var(--tx2)}#pp .ppr .tt b{display:block;color:var(--tx);font-size:15px}
+#pp .ppok{border:0;border-radius:12px;padding:10px 18px;font:600 15px system-ui;background:var(--pri);color:#fff}
+#pp .ppok:disabled{opacity:.4}
+#pp .ppmais{display:block;width:100%;background:none;border:0;text-align:center;font-size:12.5px;color:var(--pri-tx);margin-top:8px;padding:4px}
+#pp .pperr{color:var(--bad);font-size:12.5px;margin:6px 2px 0;min-height:0}
+#pp .ppfeito{display:flex;align-items:center;gap:10px;padding:6px 2px}
+#pp .ppfeito .ok{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#073b2a;font:800 17px/30px system-ui;text-align:center;flex:none}
+
 /* v1.24 (visual novo): cores revistas. --inbg = fundo dos campos, --sh = sombra leve dos cartões, --acc = verde-menta do progresso */
 :root{--pri:#5B4FD6;--pri-d:#4436B8;--pri-l:#EEECFD;--pri-tx:#4B3FC4;--hdr:#3C3489;--hdr-bd:transparent;--hdrtx:#fff;--bg:#F4F3F8;--card:#fff;--surf:#fff;--inbg:#F2F1F7;--tx:#17161C;--tx2:#6E6C78;--bd:#ECEAF2;--inbd:#DCD9E6;--ok:#0F7E51;--ok-l:#E3F6EE;--ok-bd:#8FD9B8;--bad:#D23F58;--bad-l:#FDECEF;--bad-bd:#F3A6B3;--grid:#E2E0EA;--ctx:#3d3b48;--toast:#1d1b29;--acc:#2FD4A0;--sh:0 1px 2px rgba(25,18,70,.05),0 6px 18px rgba(25,18,70,.05);color-scheme:light}
 html[data-tema=escuro]{--pri:#7B70F0;--pri-d:#5B4FD6;--pri-l:#272345;--pri-tx:#CFCBFF;--hdr:#2A2463;--bg:#0F0E14;--card:#1A1922;--surf:#1A1922;--inbg:#14131B;--tx:#F3F2F8;--tx2:#A3A1B0;--bd:#2A2933;--inbd:#3A3946;--ok:#3FD69A;--ok-l:#123528;--ok-bd:#1E6B4C;--bad:#FF7A90;--bad-l:#3a1a22;--bad-bd:#7a2a3a;--grid:#34333f;--ctx:#d6d4e0;--toast:#2b2938;--sh:none;color-scheme:dark}
@@ -1344,7 +1378,7 @@ const RECURSOS_PRO={
   fatura:['split','Fatura dividida','Antes de vencer, quanto da fatura é seu e quanto é de cada pessoa, para cobrar todos.',1],
   multa:['percent','Multa e juros por atraso','Calcula o acréscimo combinado e inclui na cobrança, só para quem você escolher.',1],
   widget:['widget','Widgets na tela inicial','Sete, em quatro cores: livre no mês, próximos pagamentos, quem te deve, atalhos e mais.',1],
-  bolha:['bolha','Bolha flutuante','Uma bolha do Domicash por cima de qualquer app: o livre do mês e os atalhos Recebi, Paguei, Ganho e Nova dívida a um toque. Três estilos de menu.',1],
+  bolha:['bolha','Bolha flutuante','Uma bolha do Domicash por cima de qualquer app: o livre do mês e um pop-up para registrar Recebi, Paguei, Ganho, Nova dívida e E se eu comprar? sem abrir o app. Três estilos de menu.',1],
   drive:['cloud','Backup automático no Google Drive','Trocou de celular? Entra com a conta e está tudo lá.',1],
   cobrar:['chat','Cobrança completa','Cada parcela detalhada, o tom certo, sua chave Pix e cobrar várias pessoas em sequência. A cobrança simples é grátis.',1],
   resumo:['share','Compartilhar resumo','Imagem ou PDF com tudo o que a pessoa deve, para enviar a ela.',1],
@@ -3747,9 +3781,10 @@ function formLembrete(l,dataPadrao){
 
 // ---- Guia e novidades: boas-vindas, tour com destaque, missões e novidades de cada versão ----
 // Estado em LS_ 'cobrancas_guia' (deste celular): {vistas:[ids], novLida:'1.6', bv:true}
-const VERSAO_APP='1.27';
+const VERSAO_APP='1.28';
 // No Guia aparece só a 1ª (a versão atual); as anteriores ficam só como registro (o histórico completo está nas Releases e em versoes/)
 const NOVIDADES=[
+  ['1.28','8 dez 2026','Bolha: registre sem abrir o app',['Na bolha flutuante (Pro), Paguei, Recebi, Ganho, Nova dívida e E se eu comprar? abrem um pop-up pequeno por cima do app em que você está. Registrou, ficou salvo no Domicash, sem abrir o app.','Na Nova dívida do pop-up dá para escolher a categoria: o app sugere pela descrição e mostra as que você mais usa. No E se eu comprar?, "Cadastrar" já leva para a Nova dívida preenchida.','Depois de registrar, aparece o Desfazer por alguns segundos. Com o bloqueio do app ligado, os atalhos continuam abrindo o app, que pede a digital.'],'aparencia'],
   ['1.27','6 dez 2026','Bolha flutuante',['Uma bolha do Domicash por cima de qualquer app (Pro). Ao tocar, mostra o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash.','Três estilos de menu para escolher: Lista, Leque e Painel. Também o tamanho e o número de contas atrasadas na bolha.','Os valores aparecem escondidos até tocar em "Mostrar". Para tirar, arraste até o ✕. Em Ajustes › Aparência.'],'aparencia'],
   ['1.26.3','4 dez 2026','Contas pagas à vista',['Em Contas, a conta com a parcela do mês já paga fica em cinza, com "✓ Paga em" e o mês, e diz quando vem a próxima. Ela continua no lugar e abre ao tocar.','O botão ao lado do valor agora se chama "Dar baixa": registra o pagamento, como antes.'],'pessoal'],
   ['1.26.2','28 nov 2026','Widget em dia',['Mesmo sem abrir o app por alguns dias, o widget mostra os atrasados como no Início: uma linha por pessoa ou conta, com o total.','Em "Sua semana", cada conta fica no dia em que vence, também as que já venceram.'],'aparencia'],
@@ -3852,6 +3887,7 @@ const MISSOES=[
   ['trava','Personalizar e proteger','Proteja com digital ou PIN','Ninguém abre o app sem você',()=>travaLigada(),[PT('seguranca','#travaAtiva','Bloqueio','Ligue para o app pedir sua digital ao abrir e ao voltar depois de 1 minuto. Sem digital nem bloqueio de tela, o app usa uma senha própria de 6 números.')]],
   ['widget','Personalizar e proteger','Coloque um widget na tela inicial','Sete opções, sem abrir o app',()=>lsTem(CHAVE_CORW),[PT('aparencia','#cardWidget [data-wcolocar]','Colocar','Escolha um dos 7 e toque em "Colocar". Ou, na tela inicial do celular, toque e segure num espaço vazio › Widgets › Domicash.'),PT('aparencia','#corW','Cor','Verde, escuro, claro ou transparente. Com o bloqueio ligado, os valores e os nomes não aparecem.')]],
   ['bolha','Personalizar e proteger','Ligue a bolha flutuante','Atalhos por cima de qualquer app',()=>bolhaLigada()||lsTem(CHAVE_BOLHA),[PT('aparencia','#bolhaLigar','Bolha na tela','Toque para ligar. Na primeira vez, o Android pede para permitir "Sobrepor a outros apps". A bolha aparece quando você sai do Domicash.'),PT('aparencia','#bolhaEstilo','Estilo do menu','Lista, Leque ou Painel: como os atalhos se abrem ao tocar na bolha. Para tirar a bolha, arraste até o ✕.')]],
+  ['bolhapopup','Personalizar e proteger','Registre pela bolha sem abrir o app','Paguei, Recebi, Ganho e Nova dívida num pop-up',()=>lsTem('cobrancas_popup'),[PT('aparencia','#bolhaPopup','Registrar pela bolha','Fora do app, toque na bolha e escolha Paguei, Recebi, Ganho, Nova dívida ou E se eu comprar?. Um pop-up pequeno abre por cima do app em que você está: registre e pronto, sem abrir o Domicash.')]],
   ['tema','Personalizar e proteger','Escolha seu tema','Claro, escuro, black…',()=>lsTem(CHAVE_TEMA),[PT('aparencia','#temas','Tema','Escolha as cores do app.')]],
   ['texto','Personalizar e proteger','Ajuste o tamanho do texto','Letras maiores ou menores',()=>lsTem('cobrancas_fonte'),[PT('aparencia','#fonteRange','Tamanho do texto','Arraste para aumentar ou diminuir tudo no app: textos, botões e espaços.')]],
   ['grafico','Personalizar e proteger','Troque o estilo do gráfico','Pizza, cartões, barras…',()=>lsTem('cobrancas_grafico'),[PT('aparencia','[data-escolha-grafico]','Gráfico de categorias','Seis estilos para o "Para onde vai seu dinheiro".')]],
@@ -3862,7 +3898,7 @@ function novidadesNaoLidas(){return guiaEstado().novLida!==VERSAO_APP}
 const passosDe=ms=>ms.flatMap(m=>m[5].map(p=>({...p,mis:m[0]})));
 var _gAbertos={};
 // missões do Guia que são de funções Pro: aparecem com o selo PRO (o Guia é a vitrine de tudo, o tour mostra com dados de exemplo)
-const MIS_PRO={placar:'placar',resumo:'resumo',agenda:'agenda',lembpago:'agenda',simular:'simular',limite:'limcat',limcartao:'limcartao',grafico:'graficos',pixpronto:'pix',multa:'multa',fatura:'fatura',widget:'widget',bolha:'bolha',diacobrar:'diacobrar',queroantes:'metas',google:'drive'};
+const MIS_PRO={placar:'placar',resumo:'resumo',agenda:'agenda',lembpago:'agenda',simular:'simular',limite:'limcat',limcartao:'limcartao',grafico:'graficos',pixpronto:'pix',multa:'multa',fatura:'fatura',widget:'widget',bolha:'bolha',bolhapopup:'bolha',diacobrar:'diacobrar',queroantes:'metas',google:'drive'};
 function telaGuia(){
   const p=progressoGuia(),C=2*Math.PI*30;
   let h=`<div class="card"><div class="gprog"><svg viewBox="0 0 76 76" width="76" height="76" style="flex:none"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--bd)" stroke-width="8"/><circle cx="38" cy="38" r="30" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Math.max(2,p.pct/100*C)} ${C}" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--tx)">${p.pct}%</text></svg>
@@ -3967,6 +4003,8 @@ const TELAS_AJUDA={
   backup:['Backup','Cópias dos seus dados: automática no celular, pelo Google e manual.',[['Onde ficam os backups?','Em Documentos › Domicash (ou na pasta escolhida). Continuam lá mesmo se desinstalar o app. Com a conta do Google conectada, também no seu Google Drive.'],['Como guardar no Google Drive?','Entre com o Google em Ajustes › Meus dados. O app só usa uma pasta oculta dele no seu Drive e não vê seus outros arquivos. Em "Onde salvar" você escolhe Drive, Drive e celular, ou só o celular.'],['E se o Drive estiver cheio?','O backup é salvo no celular na hora e o app avisa. Nada se perde.']]],
   aparencia:['Aparência','Cores do app, cor do topo, widgets, bolha flutuante, tamanho do texto e estilo do gráfico.',[
     ['O que é a bolha flutuante?','Um botão redondo do Domicash que fica por cima de qualquer app. Ao tocar, abre o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash. Dá para escolher entre três estilos de menu: Lista, Leque e Painel.'],
+    ['Dá para registrar sem abrir o app?','Sim. Na bolha, Paguei, Recebi, Ganho, Nova dívida e E se eu comprar? abrem um pop-up pequeno por cima do app em que você está. Toque em "Registrar" e fica salvo no Domicash; o Desfazer aparece logo depois. Para outro valor, outra data ou outra pessoa, toque em "Mais opções no app". Com o bloqueio do app ligado, o atalho abre o app e pede a digital.'],
+    ['A Nova dívida do pop-up é de quem?','Sempre sua, parcelada, no banco que você tocar. A categoria vem sugerida pela descrição e dá para trocar. Para a dívida de outra pessoa, uma mensalidade ou "Sem cartão", use "Mais opções no app".'],
     ['Como tiro a bolha da tela?','Arraste a bolha até o ✕ que aparece embaixo, ou toque em "Desligar" na notificação dela. Para ligar de novo: Ajustes › Aparência › Bolha na tela.'],
     ['Por que o Android pede "Sobrepor a outros apps"?','É a permissão que deixa um app desenhar por cima dos outros. O Domicash usa só para a bolha, e você pode tirar quando quiser nas configurações do Android. A notificação fixa "Bolha do Domicash ligada" é exigida pelo Android enquanto a bolha está na tela.'],
     ['Quais widgets existem?','Livre no mês, Próximos pagamentos, Quem te deve, Completo, Atalhos, Compacto e Sua semana. Em Ajustes › Aparência, toque em "Colocar". Dá para ter mais de um e mudar o tamanho na tela inicial.'],
@@ -4416,7 +4454,7 @@ function telaAparencia(){
   <div class="bprev" aria-hidden="true">${prevBolha(es[0])}</div><div class="lbl" style="margin:0 0 4px">${es[2]}.</div>
   <div class="lbl" style="margin:12px 0 6px">Tamanho</div><div class="chips" id="bolhaTam">${TAM_BOLHA.map(([v,n])=>`<button class="chip${+c.tam===v?' on':''}" data-btam="${v}" aria-pressed="${+c.tam===v}">${n}</button>`).join('')}</div>
   <label class="swl" style="margin-top:12px"><input type="checkbox" id="bolhaSelo"${c.selo!==false?' checked':''}> Número de contas atrasadas na bolha</label>
-  <div class="lbl" style="margin:10px 0 0">Os atalhos (Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda) abrem o Domicash na tela certa. Os valores aparecem escondidos até tocar em "Mostrar"; com o bloqueio ligado, nenhum valor sai do app. Com o app aberto, a bolha some.</div></div>`})()}
+  <div class="lbl" id="bolhaPopup" style="margin:10px 0 0">Recebi, Paguei, Ganho, Nova dívida e E se eu comprar? abrem um pop-up por cima do app em que você está: registre sem abrir o Domicash. Agenda e Abrir o Domicash abrem o app. Os valores aparecem escondidos até tocar em "Mostrar"; com o bloqueio ligado, nenhum valor sai do app. Com o app aberto, a bolha some.</div></div>`})()}
   <h2>Tamanho do texto</h2>
   <div style="display:flex;align-items:center;gap:12px;margin:14px 2px"><span style="font-size:13px;font-weight:700">A</span><input type="range" id="fonteRange" min="0" max="3" step="1" value="${FONTES.findIndex(x=>x[0]===f)}" style="flex:1;padding:0;border:0;accent-color:var(--pri)" aria-label="Tamanho do texto"><span style="font-size:22px;font-weight:700">A</span></div>
   <div class="chips">${FONTES.map(([v,n])=>`<button class="chip${v===f?' on':''}" data-fonte="${v}">${n}</button>`).join('')}</div>
@@ -5038,6 +5076,136 @@ function voltarAndroid(A){
     if(estado.aba!=='inicio'){ir('inicio');return}
     A.exitApp();
 }
+// ---- v1.28: pop-up da bolha. Recebi, Paguei, Ganho, Nova dívida e "E se eu comprar?" sem abrir o app ----
+// O Android abre o mesmo app numa tela transparente (PopupActivity); aqui só aparece o cartão.
+// Com o bloqueio ligado ou sem Pro, passa para o app inteiro (que pede o desbloqueio). No PC: ?popup=paguei
+const MODO_POPUP=document.documentElement.classList.contains('popup');
+let _pp={y:-1,esq:false},_ppT=null;
+function ppFechar(){clearTimeout(_ppT);const B=plugin('Bolha');if(B&&B.fecharPopup){B.fecharPopup().catch(()=>{});return}const p=document.getElementById('pp');if(p)p.innerHTML='<div class="ppc" style="left:12px;top:40px">(o pop-up fechou)</div>'}
+function ppNoApp(k){clearTimeout(_ppT);const B=plugin('Bolha');if(B&&B.abrirNoApp){B.abrirNoApp({acao:k}).catch(()=>{});return}const p=document.getElementById('pp');if(p)p.innerHTML=`<div class="ppc" style="left:12px;top:40px">(abriria o app: ${esc(k)})</div>`}
+// grava já e avisa widgets, bolha e lembretes (a tela do pop-up some logo depois)
+function ppGravar(){salvar();clearTimeout(_wTimer);atualizarWidget();clearTimeout(_agTimer);agendarLembretes().catch(()=>{})}
+async function iniciarPopup(){
+  let k=(/[?&]popup=(\w+)/.exec(location.search)||[])[1]||'';
+  const B=plugin('Bolha');if(B&&B.popupInfo){try{const r=await B.popupInfo();k=r.acao||k;_pp.y=r.y;_pp.esq=!!r.esq}catch(e){}}
+  db=carregar();
+  if(travaLigada()||!temPro()){ppNoApp(k);return}
+  ppMostrar(k)}
+window.popupDeNovo=()=>{if(MODO_POPUP)iniciarPopup()};
+function ppPor(){const c=document.querySelector('#pp .ppc');if(!c)return;const H=innerHeight,h=c.offsetHeight,y=_pp.y>0?_pp.y:H*.35;
+  c.style.top=Math.max(12,Math.min(H-h-12,y-56))+'px';if(_pp.esq){c.style.left='12px';c.style.right=''}else{c.style.right='12px';c.style.left=''}}
+addEventListener('resize',()=>{if(MODO_POPUP)ppPor()});
+function ppMostrar(k,pf){
+  let pp=document.getElementById('pp');if(!pp){pp=document.createElement('div');pp.id='pp';document.body.appendChild(pp)}
+  pp.onclick=e=>{if(e.target===pp)ppFechar()};pp._ini=pp._calc=null;
+  const M=db.eu?mesPadraoPessoal():mesPadraoGeral(),oc=valoresOcultos(),V=v=>oc?'••••':num(v);
+  const cab=(t,s)=>`<div class="ppm"><i>D</i>Domicash<button class="ppx" id="ppX" aria-label="Fechar">✕</button></div><h3>${t}</h3>${s?`<div class="pps">${s}</div>`:''}`;
+  let html='',lista=null,fazer=null;
+  if(k==='paguei'||k==='recebi'){
+    if(k==='paguei'){if(!db.eu){ppNoApp(k);return}
+      const its=checklistMes(M).filter(x=>x.tipo==='p'&&!x.feito&&x.pend>0.004).map(x=>({x,ant:antigasDe(x.ds,M)}));
+      lista=its.map(o=>({t:o.x.rot,s:`${o.x.dia?'dia '+o.x.dia+' · ':''}${o.x.ds.length} conta${o.x.ds.length>1?'s':''}${o.ant.v>0.004?` · <span style="color:var(--bad)">${V(o.ant.v)} de ${mesesTxt(o.ant.ms)}</span>`:''}`,v:r2(o.x.pend+o.ant.v)}));
+      html=cab('O que você pagou?',`Suas contas de ${mesTxt(M,true)}. Nas faturas, só a sua parte.`);
+      fazer=sel=>{const g=uid();let tot=0;sel.forEach(i=>its[i].x.ds.forEach(d=>{const v=r2(vMes(d,M)+antigasDe([d],M).v);tot+=v;registrarValor(d,v,g)}));
+        return{msg:`${sel.length} conta${sel.length>1?'s pagas':' paga'} · ${brl(tot)}`,desf:()=>desfazerPagamento(g,true)}};
+    }else{
+      const ps=nomes().filter(n=>!ehEu(n)).map(n=>[n,itensDoMes(n)]).filter(([,q])=>q).sort((a,b)=>a[1].mes-b[1].mes||b[1].total-a[1].total);
+      lista=ps.map(([n,q])=>({t:esc(n),s:`${q.itens.length} ${q.itens.length>1?'itens':'item'} em ${mesTxt(q.mes,true)}`,v:r2(q.total)}));
+      html=cab('Quem te pagou?','O mês mais antigo em aberto de cada pessoa.');
+      fazer=sel=>{const g=uid();let tot=0;sel.forEach(i=>{const q=ps[i][1];q.itens.forEach(d=>{const v=vMes(d,q.mes);tot+=v;registrarValor(d,v,g)})});
+        return{msg:`${sel.map(i=>ps[i][0]).join(' e ')}: ${brl(tot)} recebido`,desf:()=>desfazerPagamento(g,true)}};
+    }
+    html+=lista.length?lista.map((x,i)=>`<div class="ppl" data-i="${i}"><span class="ckb"></span><div class="grow"><div class="t">${x.t}</div><div class="s">${x.s}</div></div><b>${V(x.v)}</b></div>`).join('')+
+      `<div class="ppr"><div class="tt">Total<b id="ppTot">${oc?'R$ ••••':brl(0)}</b></div><button class="ppok" id="ppOk" disabled>Registrar</button></div>`
+      :`<div class="pps" style="margin:10px 2px">${k==='paguei'?'Nenhuma conta em aberto neste mês.':'Ninguém te deve no momento.'}</div>`;
+    html+=`<button class="ppmais" id="ppMais">Outro valor ou data? Mais opções no app ↗</button>`;
+  }else if(k==='ganho'){if(!db.eu){ppNoApp(k);return}
+    const tags=tagsGanho().slice(0,5),ts=tags.length>=3?tags:[...tags,...TAGS_EXEMPLO.filter(t=>!tags.includes(t))].slice(0,5);
+    html=cab('Ganho de hoje')+`<input class="ppv" id="ppV" inputmode="numeric" data-din placeholder="R$ 0,00" autocomplete="off">
+      <div class="pplb">De onde veio (opcional)</div><div class="chips" id="ppTags">${ts.map(t=>`<button type="button" class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <div class="pperr" id="ppErr"></div><div class="ppr"><div class="tt">Entra hoje, ${hojeISO().slice(8)}/${hojeISO().slice(5,7)}</div><button class="ppok" id="ppOk">Registrar</button></div>
+      <button class="ppmais" id="ppMais">Mais opções no app ↗</button>`;
+    fazer=()=>{const v=lerValor(document.getElementById('ppV').value.trim());if(!(v>0)){document.getElementById('ppErr').textContent='Informe o valor';return null}
+      const on=document.querySelector('#ppTags .chip.on'),t=on?on.dataset.t:null;
+      const novo={id:uid(),v:r2(v),dt:hojeISO(),tag:t,forma:null,obs:null,criado:Date.now()};
+      const reg=acao('ganho',`Ganho: ${brl(novo.v)}${t?' · '+t:''}`,{f:['ganhos','tagsGanho']},()=>{db.ganhos=[...ganhosLista(),novo];if(t)db.tagsGanho=[t,...tagsGanho().filter(x=>x!==t)]});
+      return{msg:`Ganho de ${brl(novo.v)} registrado${t?' · '+t:''}`,desf:()=>desfazAviso(reg.id)}};
+  }else if(k==='simular'){if(!db.eu){ppNoApp(k);return}
+    const PS=[1,2,3,4,5,6,10,12],ini=mesAtual()+1,sal=db.salario||0;
+    html=cab('E se eu comprar?',`Primeira parcela em ${mesTxt(ini,true)}.`)+`<input class="ppv" id="ppV" inputmode="numeric" data-din placeholder="Valor da parcela" autocomplete="off">
+      <div class="pplb">Parcelas</div><div class="chips" id="ppP">${PS.map(p=>`<button type="button" class="chip${p===3?' on':''}" data-p="${p}">${p}x</button>`).join('')}</div>
+      <div id="ppRes" style="margin-top:8px;font-size:13.5px"></div>
+      <div class="pperr" id="ppErr"></div><div class="ppr"><div class="tt" id="ppTt"></div><button class="ppok" id="ppOk">Cadastrar</button></div>
+      <button class="ppmais" id="ppMais">Ver mais meses no app ↗</button>`;
+    // a mesma conta do simulador do app: contas do mês antes e depois, em % do que entra (ou em reais, sem salário)
+    pp._calc=()=>{const v=lerValor(document.getElementById('ppV').value.trim()),n=+document.querySelector('#ppP .chip.on').dataset.p,R=document.getElementById('ppRes'),T=document.getElementById('ppTt');
+      if(!(v>0)){R.innerHTML='<div class="pps" style="margin:2px">Digite o valor da parcela para ver o impacto.</div>';T.innerHTML='';return}
+      const comG=!!sal&&mediaGanhos()>0,bs=m=>comG?Math.max(sal,entrouPrev(m)):sal;
+      const ls=[];for(let i=0;i<n;i++){const m=ini+i,a=contasDoMes(m).total;ls.push({m,a,d:a+v})}
+      const raz=x=>sal?x.d/bs(x.m):x.d,pior=ls.reduce((x,y)=>raz(y)>raz(x)?y:x);
+      const f=(x,m)=>oc?'••':sal?Math.round(x/bs(m)*100)+'%':num(x),cor=(x,m)=>!sal?'var(--tx)':x/bs(m)<.5?'var(--ok)':x/bs(m)<.8?'#BA7517':'var(--bad)';
+      R.innerHTML=`<div class="pps" style="margin:0 2px 4px">${sal?(comG?'% do que deve entrar':'% do salário'):'Suas contas'}: antes → depois</div>`+
+        ls.slice(0,4).map(l=>`<div style="display:flex;gap:8px;padding:4px 2px;border-bottom:1px solid var(--bd)"><span class="grow">${mesTxt(l.m,true)}</span><span style="color:var(--tx2)">${f(l.a,l.m)}</span><span style="color:var(--tx2)">→</span><b style="color:${cor(l.d,l.m)};min-width:52px;text-align:right">${f(l.d,l.m)}</b></div>`).join('')+
+        (ls.length>4?`<div class="pps" style="margin:4px 2px 0">+ ${ls.length-4} meses</div>`:'')+
+        `<div style="margin:7px 2px 0">Mais apertado: <b>${mesTxt(pior.m,true)}</b> · <b style="color:${cor(pior.d,pior.m)}">${f(pior.d,pior.m)}</b>${sal&&pior.d>bs(pior.m)?' <span style="color:var(--bad)">(passa do que entra)</span>':''}</div>`;
+      T.innerHTML=`Total da compra<b>${oc?'R$ ••••':brl(r2(v*n))}</b>`;ppPor()};
+    // "Cadastrar": vira a Nova dívida já preenchida (falta só o banco)
+    fazer=()=>{const v=lerValor(document.getElementById('ppV').value.trim());if(!(v>0)){document.getElementById('ppErr').textContent='Informe o valor da parcela';return null}
+      ppMostrar('nova',{valor:v,parcelas:+document.querySelector('#ppP .chip.on').dataset.p,inicio:ini});return false};
+  }else if(k==='nova'){const ls=[...lojasCartao()].sort(azPor(l=>l.nome));if(!db.eu||!ls.length){ppNoApp(k);return}
+    const PS=[1,2,3,4,5,6,10,12];if(pf&&!PS.includes(pf.parcelas)){PS.push(pf.parcelas);PS.sort((a,b)=>a-b)}const p0=pf?pf.parcelas:1;
+    html=cab('Nova dívida',pf?'Do "E se eu comprar?". Escolha o banco e registre.':'Sua. Para outra pessoa ou mensalidade: no app.')+`<input class="ppv" id="ppV" inputmode="numeric" data-din placeholder="Valor da parcela" autocomplete="off" value="${pf?vTxt(pf.valor):''}">
+      <input class="ppt" id="ppD" placeholder="O que foi? (opcional)" maxlength="40" autocomplete="off">
+      <div class="pplb">Categoria</div><div class="ppcats" id="ppC"></div><div class="pplist" id="ppCL" style="display:none"></div>
+      <div class="pplb">Parcelas</div><div class="chips" id="ppP">${PS.map(p=>`<button type="button" class="chip${p===p0?' on':''}" data-p="${p}">${p}x</button>`).join('')}</div>
+      <div class="pplb">Banco ou loja</div><div class="chips" id="ppL">${ls.map((l,i)=>`<button type="button" class="chip${i?'':' on'}" data-l="${l.id}"><i class="dot" style="background:${l.cor}"></i>${esc(l.nome)}</button>`).join('')}</div>
+      <div class="pperr" id="ppErr"></div><div class="ppr"><div class="tt" id="ppIni"></div><button class="ppok" id="ppOk">Registrar</button></div>
+      <button class="ppmais" id="ppMais">Mais opções no app ↗</button>`;
+    const iniDe=lj=>{if(pf&&pf.inicio!=null)return pf.inicio;const M0=mesAtual(),v=dataVenc(lj,M0);return v&&v.getTime()<Date.now()?M0+1:M0};
+    fazer=()=>{const v=lerValor(document.getElementById('ppV').value.trim());if(!(v>0)){document.getElementById('ppErr').textContent='Informe o valor da parcela';return null}
+      const p=+document.querySelector('#ppP .chip.on').dataset.p,lj=document.querySelector('#ppL .chip.on').dataset.l,desc=document.getElementById('ppD').value.trim().replace(/\s+/g,' ');
+      const reg={devedor:db.eu,lojaId:lj,desc,cat:pp._cat?pp._cat():'',valor:r2(v),parcelas:p,inicio:iniDe(lj),recorrente:false};
+      const rot=`${partes({...reg}).nome} (${reg.devedor}) · ${p}x de ${brl(reg.valor)}`;
+      const a=acao('divida',`Nova dívida: ${rot}`,{},()=>{const nid=uid();db.dividas.push({id:nid,criado:Date.now(),...reg});return{novos:{d:[nid]}}});
+      return{msg:`${desc||loja(lj).nome} · ${p}x de ${brl(reg.valor)}`,desf:()=>desfazAviso(a.id)}};
+    pp._ini=()=>{const lj=document.querySelector('#ppL .chip.on').dataset.l;document.getElementById('ppIni').textContent='1ª parcela em '+mesTxt(iniDe(lj),true)};
+    // Categoria numa linha só (rola para o lado): a sugestão do app pela descrição (✦), as mais usadas e "Outra…" (lista completa).
+    // Enquanto a pessoa não escolher, segue a sugestão; tocar de novo na marcada tira (entra em "Outros")
+    let catSel='',sug='',auto=true,aberta=false;
+    const usadas=(()=>{const c=new Map();db.dividas.forEach(d=>{if(d.cat&&ehEu(d.devedor))c.set(d.cat,(c.get(d.cat)||0)+1)});return[...c.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,5)})();
+    const todas=()=>{const cs=todasCategorias();CATS_BASE.forEach(c=>{if(!cs.some(x=>normTxt(x)===normTxt(c)))cs.push(c)});return cs.sort(cmpAZ)};
+    const chipC=(c,extra='')=>`<button type="button" class="chip${c===catSel?' on':''}" data-c="${esc(c)}">${c===catSel?ic('check',13)+' ':''}${extra}${esc(c)}</button>`;
+    const desenharC=()=>{const C=document.getElementById('ppC'),Lc=document.getElementById('ppCL');
+      const linha=[];if(sug)linha.push(sug);if(catSel&&!linha.includes(catSel))linha.unshift(catSel);usadas.forEach(c=>{if(!linha.includes(c))linha.push(c)});
+      C.innerHTML=linha.map(c=>chipC(c,c===sug?'✦ ':'')).join('')+`<button type="button" class="chip" id="ppCO">${aberta?'Fechar':'Outra…'}</button>`;
+      Lc.style.display=aberta?'':'none';Lc.innerHTML=aberta?todas().map(c=>chipC(c)).join(''):'';
+      document.querySelectorAll('#ppC [data-c],#ppCL [data-c]').forEach(b=>b.onclick=()=>{auto=false;catSel=catSel===b.dataset.c?'':b.dataset.c;aberta=false;desenharC();C.scrollLeft=0;ppPor()});
+      document.getElementById('ppCO').onclick=()=>{aberta=!aberta;desenharC();ppPor()}};
+    pp._cat=()=>catSel;
+    setTimeout(()=>{document.getElementById('ppD').addEventListener('input',e=>{sug=sugerirCategoria(e.target.value);if(auto)catSel=sug;desenharC()});desenharC();ppPor()},0);
+  }else{ppNoApp(k||'inicio');return}
+  pp.innerHTML=`<div class="ppc">${html}</div>`;
+  const $=id=>document.getElementById(id),sel=new Set();
+  $('ppX').onclick=ppFechar;$('ppMais').onclick=()=>ppNoApp(k);
+  pp.querySelectorAll('.ppl').forEach(r=>r.onclick=()=>{const i=+r.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);const c=r.querySelector('.ckb');c.classList.toggle('on',sel.has(i));c.innerHTML=sel.has(i)?ic('check',15):'';
+    if($('ppTot'))$('ppTot').textContent=oc?'R$ ••••':brl(r2([...sel].reduce((s,j)=>s+lista[j].v,0)));if($('ppOk'))$('ppOk').disabled=!sel.size});
+  pp.querySelectorAll('#ppTags .chip').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');pp.querySelectorAll('#ppTags .chip').forEach(x=>x.classList.remove('on'));b.classList.toggle('on',on)});
+  pp.querySelectorAll('#ppP .chip,#ppL .chip').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(pp._ini)pp._ini();if(pp._calc)pp._calc()});
+  if(pp._ini)pp._ini();if(pp._calc)pp._calc();
+  const v=$('ppV');if(v){v.oninput=()=>{const e=$('ppErr');if(e)e.textContent='';if(pp._calc)pp._calc()};if(!pf)setTimeout(()=>v.focus(),120)}
+  const ok=$('ppOk');if(ok)ok.onclick=()=>{const r=lista?fazer([...sel]):fazer();if(!r)return;try{LS_.setItem('cobrancas_popup','1')}catch(e){}ppGravar();if(document.activeElement)document.activeElement.blur();
+    pp.querySelector('.ppc').innerHTML=`<div class="ppm"><i>D</i>Domicash<button class="ppx" id="ppX" aria-label="Fechar">✕</button></div><div class="ppfeito"><span class="ok">✓</span><div class="grow"><b>Registrado</b><div class="pps" style="margin:2px 0 0">${esc(r.msg)}</div></div><button class="chip" id="ppDesf">Desfazer</button></div>`;
+    $('ppX').onclick=ppFechar;ppPor();
+    $('ppDesf').onclick=()=>{clearTimeout(_ppT);r.desf();ppGravar();pp.querySelector('.ppfeito').innerHTML='<div class="pps" style="margin:4px 2px">Desfeito. Nada foi registrado.</div>';_ppT=setTimeout(ppFechar,1500)};
+    _ppT=setTimeout(ppFechar,4000)};
+  ppPor();setTimeout(ppPor,60)}
+if(MODO_POPUP){
+  (function(){const A=plugin('App');if(A)A.addListener('backButton',()=>ppFechar())})();
+  aplicarFonte();iniciarPopup();
+}else{
+// app principal: ao voltar, relê os dados se o pop-up da bolha gravou algo enquanto ele estava atrás
+(function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{if(!isActive||(typeof emExemplo==='function'&&emExemplo()))return;
+  try{const t=LS_.getItem(CHAVE);if(t&&t!==JSON.stringify(db)){db=carregar();const y=scrollY;render();scrollTo(0,y)}}catch(e){}})})();
 (function(){const A=plugin('App');if(A)A.addListener('backButton',()=>voltarAndroid(A))})();
 aplicarFonte();
 if(migrarCategorias(db))salvar();
@@ -5053,6 +5221,7 @@ ofertarRestauracao().then(achou=>{if(!achou&&!db.dividas.length&&!guiaEstado().b
 backupAutoDepois();
 // backup automático também ao sair do app e ao voltar para ele
 (function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{if(isActive)backupAutoDepois();else backupAuto(false).catch(()=>{})})})();
+}// fim do app principal (o pop-up da bolha não roda o que está acima)
 </script>
 <script>
 compartilharBase64=async()=>{avisoDemo()};
