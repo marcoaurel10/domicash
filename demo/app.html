@@ -96,6 +96,17 @@ input:focus,select:focus{outline:2px solid var(--pri);border-color:transparent}
 /* v1.26.3: parcela do mês já paga: a linha fica no lugar, apagada, com o selo no lugar do botão (continua tocável) */
 /* cor em vez de transparência: o texto apagado continua com contraste (teste-regras) */
 .dvl.paga>.dot{opacity:.35}.dvl.paga .grow .t,.dvl.paga .num>.t{color:var(--tx2);font-weight:500}.dvl.paga .num>.t{text-decoration:line-through;text-decoration-thickness:1.5px}
+/* v1.27: prévia do estilo da bolha flutuante (Aparência) */
+.bprev{position:relative;height:150px;border-radius:12px;background:linear-gradient(160deg,#2a2463,#0f0e14);overflow:hidden;margin:10px 0 8px}
+.bprev i,.bprev span{position:absolute;display:block}
+.bprev .bp-b{right:12px;top:52px;width:36px;height:36px;border-radius:50%;background:#2E6B3E;box-shadow:0 0 0 3px #fff}
+.bprev .bp-o{width:20px;height:20px;border-radius:50%;background:#1A1922;border:1.5px solid rgba(255,255,255,.35)}
+.bprev .bp-r{right:12px;display:flex;align-items:center;gap:6px;height:20px}.bprev .bp-r i{position:static}
+.bprev .bp-p{height:12px;border-radius:99px;background:#1A1922;border:1px solid rgba(255,255,255,.25)}
+.bprev .bp-k{right:12px;top:8px;width:120px;height:36px;border-radius:8px;background:#1A1922;padding:7px 8px}
+.bprev .bp-l{position:static!important;height:6px;border-radius:3px;background:#3FD69A;width:70%;margin-bottom:6px}
+.bprev .bp-c{right:58px;top:14px;width:150px;height:122px;border-radius:12px;background:#1A1922;border:1px solid rgba(255,255,255,.15);padding:10px}
+.bprev .bp-g{position:static!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.bprev .bp-g i{position:static;height:22px;border-radius:6px;background:#14131b;border:1px solid rgba(255,255,255,.15)}
 .dvl .selopg{font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-l);border-radius:99px;padding:3px 9px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.fdfolha{transition:none}}
 .corrot{font-size:14px;margin:2px 0 6px;min-height:20px}
@@ -748,6 +759,7 @@ const CHAVE='cobrancas_v1',CHAVE_TEMA='cobrancas_tema';
 const MESES_FUTUROS_REC=5;
 // Ícones de linha (estilo único, desenhados com traço) — ic('nome', tamanho)
 const ICONES={
+  bolha:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>',
   users:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/>',
   user:'<circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>',
   calendar:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
@@ -852,6 +864,29 @@ var _wTimer=null;
 function widgetDepois(){clearTimeout(_wTimer);_wTimer=setTimeout(atualizarWidget,1500)}
 // v1.26.1: 7 widgets e 4 cores. O app manda tudo pronto (este mês e o próximo); o widget só escolhe o mês e a semana pela data do celular.
 // Com o bloqueio ligado não vai nenhum valor nem nome; com o olho fechado, não vai nenhum valor.
+// v1.27: bolha flutuante (Pro). As escolhas ficam aqui e no Android (BolhaPlugin); se está ligada, quem sabe é o Android
+const CHAVE_BOLHA='cobrancas_bolha',ESTILOS_BOLHA=[['a','A · Lista','Botões com o nome, em coluna, ao lado da bolha'],['b','B · Leque','Botões redondos em arco, em volta da bolha'],['c','C · Painel','Um cartão com o resumo e os botões juntos']],TAM_BOLHA=[[48,'Pequena'],[58,'Média'],[68,'Grande']];
+let _bolhaNat=null,_bolhaEspera=false;// situação no Android ({pode,ligada}); esperando a pessoa voltar da tela da permissão
+function cfgBolha(){return lerJSONLocal(CHAVE_BOLHA,{estilo:'a',tam:58,selo:true})}
+function opcBolha(){const c=cfgBolha();return{estilo:c.estilo,tam:+c.tam,selo:c.selo!==false}}
+function bolhaLigada(){return!!(_bolhaNat&&_bolhaNat.ligada)}
+// desenho pequeno do estilo, na tela de Aparência (a bolha de verdade é do Android)
+function prevBolha(e){const b='<i class="bp-b"></i>';
+  if(e==='b')return b+[0,1,2,3,4,5,6].map(i=>{const a=(-80+160*i/6)*Math.PI/180;return`<i class="bp-o" style="right:${Math.round(30+62*Math.cos(a))}px;top:${Math.round(62+62*Math.sin(a))}px"></i>`}).join('');
+  if(e==='c')return b+`<span class="bp-c"><i class="bp-l"></i><i class="bp-l" style="width:40%"></i><span class="bp-g">${'<i></i>'.repeat(7)}</span></span>`;
+  return`<span class="bp-k"><i class="bp-l"></i><i class="bp-l" style="width:55%"></i></span>`+[0,1,2,3,4].map(i=>`<span class="bp-r" style="top:${52+i*19}px"><i class="bp-p" style="width:${[46,46,40,70,52][i]}px"></i><i class="bp-o"></i></span>`).join('')}
+function sincronizarBolha(){const P=plugin('Bolha');if(!P||!P.estado)return;P.estado().then(r=>{const antes=JSON.stringify(_bolhaNat);_bolhaNat=r;
+  if(_bolhaEspera&&r.pode){_bolhaEspera=false;atualizarWidget();P.ligar(opcBolha()).then(x=>{_bolhaNat=x;if(estado.aba==='aparencia')render();toast('Bolha ligada. Ela aparece quando você sair do app.')}).catch(()=>{});return}
+  _bolhaEspera=false;
+  if(r.ligada&&!temPro()){P.desligar().then(x=>{_bolhaNat=x}).catch(()=>{});return}
+  if(r.ligada){atualizarWidget();P.configurar(opcBolha()).catch(()=>{})}// depois de reiniciar o celular, a bolha volta ao abrir o app
+  if(estado.aba==='aparencia'&&antes!==JSON.stringify(r)&&!ocupada())render()}).catch(()=>{})}
+function ligarBolha(){const P=plugin('Bolha');if(!P||!P.estado){avisarApp('A bolha flutuante aparece no app instalado no celular, por cima dos outros apps.','Só no celular');return}
+  atualizarWidget();// a bolha lê o mesmo resumo dos widgets: manda já
+  P.estado().then(r=>{if(r.pode){P.ligar(opcBolha()).then(x=>{_bolhaNat=x;render();toast('Bolha ligada. Ela aparece quando você sair do app.')});return}
+    pedirPermissaoBolha(P)}).catch(()=>{})}
+function pedirPermissaoBolha(P){
+  abrirModal({titulo:'Permitir a bolha',corpo:`<div class="lbl" style="color:var(--tx);line-height:1.55;font-size:15px">Para a bolha aparecer por cima dos outros apps, o Android pede uma permissão.<br><br>Na próxima tela, ligue <b>"Permitir sobreposição"</b> (ou "Sobrepor a outros apps") para o Domicash e volte ao app.</div>`,okTxt:'Abrir a tela',aoOk(){_bolhaEspera=true;P.abrirPermissao().catch(()=>{})}})}
 const CHAVE_CORW='cobrancas_widget_cor',CORES_W=[['verde','Verde do ícone'],['escuro','Escuro'],['claro','Claro'],['vidro','Transparente']];
 const TIPOS_W=[['livre','Livre no mês','Quanto sobra, quanto dá por dia e as contas pagas'],['proximos','Próximos pagamentos','O que vence, com os atrasados na frente'],['deve','Quem te deve','O total do mês e quem está em atraso'],['completo','Completo','Livre no mês, próximos e atalhos'],['atalhos','Atalhos','Recebi, Paguei, Dívida, Ganho e Agenda'],['compacto','Compacto','Contas pagas e quanto dá por dia'],['semana','Sua semana','7 dias com o que vence']];
 function corWidget(){try{const c=LS_.getItem(CHAVE_CORW);if(CORES_W.some(x=>x[0]===c))return c}catch(e){}return'verde'}
@@ -882,6 +917,9 @@ function abrirDoWidget(x){if(!x)return;quandoDestravado(()=>{if(ocupada()||docum
   else if(k==='ganho'){ir(db.eu?'ganhos':'pessoal');if(db.eu)novoGanho()}
   else if(k==='agenda'){if(temPro()||exigePro('agenda'))irAgenda(mesAtual(),null)}
   else if(k==='pessoas')irLimpo('devedores');else if(k==='mes')irLimpo('mes');else if(k==='pro')ir('pro');
+  // v1.27: atalhos da bolha flutuante e a notificação dela (abre os ajustes da bolha)
+  else if(k==='simular'){ir('inicio');simular()}
+  else if(k==='aparencia'){ir('aparencia');setTimeout(()=>{const e=document.getElementById('cardBolha');if(e)e.scrollIntoView({block:'center'})},150)}
   else if(k==='d'){if(nomes().includes(v)){estado.aba='devedores';estado.devedor=v;render();scrollTo(0,0)}else irLimpo('devedores')}
   else if(k==='b'){estado.mesI=+m||mesAtual();estado.diaSel=null;ir('inicio');confirmarPagoBanco(v,+m||mesAtual())}
   else if(k==='a'){const l=lems().find(z=>z.id===v);if(l)irAgenda(mesLem(l.data),diaLem(l));else irAgenda(mesAtual(),null)}
@@ -1306,6 +1344,7 @@ const RECURSOS_PRO={
   fatura:['split','Fatura dividida','Antes de vencer, quanto da fatura é seu e quanto é de cada pessoa, para cobrar todos.',1],
   multa:['percent','Multa e juros por atraso','Calcula o acréscimo combinado e inclui na cobrança, só para quem você escolher.',1],
   widget:['widget','Widgets na tela inicial','Sete, em quatro cores: livre no mês, próximos pagamentos, quem te deve, atalhos e mais.',1],
+  bolha:['bolha','Bolha flutuante','Uma bolha do Domicash por cima de qualquer app: o livre do mês e os atalhos Recebi, Paguei, Ganho e Nova dívida a um toque. Três estilos de menu.',1],
   drive:['cloud','Backup automático no Google Drive','Trocou de celular? Entra com a conta e está tudo lá.',1],
   cobrar:['chat','Cobrança completa','Cada parcela detalhada, o tom certo, sua chave Pix e cobrar várias pessoas em sequência. A cobrança simples é grátis.',1],
   resumo:['share','Compartilhar resumo','Imagem ou PDF com tudo o que a pessoa deve, para enviar a ela.',1],
@@ -3708,9 +3747,10 @@ function formLembrete(l,dataPadrao){
 
 // ---- Guia e novidades: boas-vindas, tour com destaque, missões e novidades de cada versão ----
 // Estado em LS_ 'cobrancas_guia' (deste celular): {vistas:[ids], novLida:'1.6', bv:true}
-const VERSAO_APP='1.26.3';
+const VERSAO_APP='1.27';
 // No Guia aparece só a 1ª (a versão atual); as anteriores ficam só como registro (o histórico completo está nas Releases e em versoes/)
 const NOVIDADES=[
+  ['1.27','6 dez 2026','Bolha flutuante',['Uma bolha do Domicash por cima de qualquer app (Pro). Ao tocar, mostra o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash.','Três estilos de menu para escolher: Lista, Leque e Painel. Também o tamanho e o número de contas atrasadas na bolha.','Os valores aparecem escondidos até tocar em "Mostrar". Para tirar, arraste até o ✕. Em Ajustes › Aparência.'],'aparencia'],
   ['1.26.3','4 dez 2026','Contas pagas à vista',['Em Contas, a conta com a parcela do mês já paga fica em cinza, com "✓ Paga em" e o mês, e diz quando vem a próxima. Ela continua no lugar e abre ao tocar.','O botão ao lado do valor agora se chama "Dar baixa": registra o pagamento, como antes.'],'pessoal'],
   ['1.26.2','28 nov 2026','Widget em dia',['Mesmo sem abrir o app por alguns dias, o widget mostra os atrasados como no Início: uma linha por pessoa ou conta, com o total.','Em "Sua semana", cada conta fica no dia em que vence, também as que já venceram.'],'aparencia'],
   ['1.26.1','25 nov 2026','Sete widgets',['Widgets novos na tela inicial: livre no mês, próximos pagamentos, quem te deve, completo, atalhos, compacto e sua semana.','Quatro cores e o botão "Colocar" em Ajustes › Aparência. Cada parte do widget abre o lugar certo do app.','Com o bloqueio ligado, o widget não mostra valores nem nomes.'],'aparencia'],
@@ -3811,6 +3851,7 @@ const MISSOES=[
   ['pix','Personalizar e proteger','Cadastre sua chave Pix','Vai nas mensagens de cobrança',()=>!!db.pix,[PT('ajustes','[data-sub=meus]','Meus dados','Guarde aqui sua chave Pix e a cidade. Com elas, a cobrança leva o Pix Copia e Cola e o QR Code já com o valor.')]],
   ['trava','Personalizar e proteger','Proteja com digital ou PIN','Ninguém abre o app sem você',()=>travaLigada(),[PT('seguranca','#travaAtiva','Bloqueio','Ligue para o app pedir sua digital ao abrir e ao voltar depois de 1 minuto. Sem digital nem bloqueio de tela, o app usa uma senha própria de 6 números.')]],
   ['widget','Personalizar e proteger','Coloque um widget na tela inicial','Sete opções, sem abrir o app',()=>lsTem(CHAVE_CORW),[PT('aparencia','#cardWidget [data-wcolocar]','Colocar','Escolha um dos 7 e toque em "Colocar". Ou, na tela inicial do celular, toque e segure num espaço vazio › Widgets › Domicash.'),PT('aparencia','#corW','Cor','Verde, escuro, claro ou transparente. Com o bloqueio ligado, os valores e os nomes não aparecem.')]],
+  ['bolha','Personalizar e proteger','Ligue a bolha flutuante','Atalhos por cima de qualquer app',()=>bolhaLigada()||lsTem(CHAVE_BOLHA),[PT('aparencia','#bolhaLigar','Bolha na tela','Toque para ligar. Na primeira vez, o Android pede para permitir "Sobrepor a outros apps". A bolha aparece quando você sai do Domicash.'),PT('aparencia','#bolhaEstilo','Estilo do menu','Lista, Leque ou Painel: como os atalhos se abrem ao tocar na bolha. Para tirar a bolha, arraste até o ✕.')]],
   ['tema','Personalizar e proteger','Escolha seu tema','Claro, escuro, black…',()=>lsTem(CHAVE_TEMA),[PT('aparencia','#temas','Tema','Escolha as cores do app.')]],
   ['texto','Personalizar e proteger','Ajuste o tamanho do texto','Letras maiores ou menores',()=>lsTem('cobrancas_fonte'),[PT('aparencia','#fonteRange','Tamanho do texto','Arraste para aumentar ou diminuir tudo no app: textos, botões e espaços.')]],
   ['grafico','Personalizar e proteger','Troque o estilo do gráfico','Pizza, cartões, barras…',()=>lsTem('cobrancas_grafico'),[PT('aparencia','[data-escolha-grafico]','Gráfico de categorias','Seis estilos para o "Para onde vai seu dinheiro".')]],
@@ -3821,7 +3862,7 @@ function novidadesNaoLidas(){return guiaEstado().novLida!==VERSAO_APP}
 const passosDe=ms=>ms.flatMap(m=>m[5].map(p=>({...p,mis:m[0]})));
 var _gAbertos={};
 // missões do Guia que são de funções Pro: aparecem com o selo PRO (o Guia é a vitrine de tudo, o tour mostra com dados de exemplo)
-const MIS_PRO={placar:'placar',resumo:'resumo',agenda:'agenda',lembpago:'agenda',simular:'simular',limite:'limcat',limcartao:'limcartao',grafico:'graficos',pixpronto:'pix',multa:'multa',fatura:'fatura',widget:'widget',diacobrar:'diacobrar',queroantes:'metas',google:'drive'};
+const MIS_PRO={placar:'placar',resumo:'resumo',agenda:'agenda',lembpago:'agenda',simular:'simular',limite:'limcat',limcartao:'limcartao',grafico:'graficos',pixpronto:'pix',multa:'multa',fatura:'fatura',widget:'widget',bolha:'bolha',diacobrar:'diacobrar',queroantes:'metas',google:'drive'};
 function telaGuia(){
   const p=progressoGuia(),C=2*Math.PI*30;
   let h=`<div class="card"><div class="gprog"><svg viewBox="0 0 76 76" width="76" height="76" style="flex:none"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--bd)" stroke-width="8"/><circle cx="38" cy="38" r="30" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Math.max(2,p.pct/100*C)} ${C}" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--tx)">${p.pct}%</text></svg>
@@ -3924,7 +3965,10 @@ const TELAS_AJUDA={
     ['Quais são os avisos automáticos?','Limite da categoria (em 80% e ao passar), resumo da semana no domingo e pessoas atrasadas a cada 7 dias. Cada um pode ser desligado aqui.'],
     ['Para que serve "Anoto meus gastos do dia a dia"?','Ligado, o Início mostra os dias da última semana sem nada anotado e ajuda a colocar em dia, um dia por vez.'],['Por que o aviso se repete?','Para você não esquecer se fechar a notificação. Ele para quando você marca como pago. Ajuste em "Repetir no dia".']]],
   backup:['Backup','Cópias dos seus dados: automática no celular, pelo Google e manual.',[['Onde ficam os backups?','Em Documentos › Domicash (ou na pasta escolhida). Continuam lá mesmo se desinstalar o app. Com a conta do Google conectada, também no seu Google Drive.'],['Como guardar no Google Drive?','Entre com o Google em Ajustes › Meus dados. O app só usa uma pasta oculta dele no seu Drive e não vê seus outros arquivos. Em "Onde salvar" você escolhe Drive, Drive e celular, ou só o celular.'],['E se o Drive estiver cheio?','O backup é salvo no celular na hora e o app avisa. Nada se perde.']]],
-  aparencia:['Aparência','Cores do app, cor do topo, tamanho do texto e estilo do gráfico.',[
+  aparencia:['Aparência','Cores do app, cor do topo, widgets, bolha flutuante, tamanho do texto e estilo do gráfico.',[
+    ['O que é a bolha flutuante?','Um botão redondo do Domicash que fica por cima de qualquer app. Ao tocar, abre o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash. Dá para escolher entre três estilos de menu: Lista, Leque e Painel.'],
+    ['Como tiro a bolha da tela?','Arraste a bolha até o ✕ que aparece embaixo, ou toque em "Desligar" na notificação dela. Para ligar de novo: Ajustes › Aparência › Bolha na tela.'],
+    ['Por que o Android pede "Sobrepor a outros apps"?','É a permissão que deixa um app desenhar por cima dos outros. O Domicash usa só para a bolha, e você pode tirar quando quiser nas configurações do Android. A notificação fixa "Bolha do Domicash ligada" é exigida pelo Android enquanto a bolha está na tela.'],
     ['Quais widgets existem?','Livre no mês, Próximos pagamentos, Quem te deve, Completo, Atalhos, Compacto e Sua semana. Em Ajustes › Aparência, toque em "Colocar". Dá para ter mais de um e mudar o tamanho na tela inicial.'],
     ['Por que o widget mostra "Valores ocultos"?','Porque o bloqueio do app está ligado: nada seu vai para a tela inicial. Os atalhos continuam, e o toque pede a digital antes.'],
     ['O que muda com a "Cor do topo"?','A cor da barra de cima de todas as telas e do bloco com os números principais do Início e da Visão do mês. O verde segue o ícone do app e é o padrão.']]],
@@ -4366,6 +4410,13 @@ function telaAparencia(){
   <div class="lbl" style="margin-bottom:8px">Vale para a barra de cima e para o topo do Início e da Visão do mês. O verde segue o ícone do app (padrão) e fica um pouco mais escuro nos temas escuros, para não ofuscar.</div>
   <h2>Widget na tela inicial${cadPro()}</h2>
   <div class="card" id="cardWidget"${attrPro('widget')}><div class="lbl" style="margin:0 0 8px;line-height:1.5;color:var(--tx)">7 widgets. Toque em "Colocar", ou toque e segure num espaço vazio da tela inicial › Widgets › Domicash.</div>${TIPOS_W.map(([k,n,d])=>`<div class="row" style="padding:9px 0"><div class="grow"><div class="t">${n}</div><div class="s">${d}</div></div><button class="mini" data-wcolocar="${k}" aria-label="Colocar ${n}">Colocar</button></div>`).join('')}<div class="lbl" style="margin:12px 0 6px">Cor</div><div class="chips" id="corW">${CORES_W.map(([k,n])=>`<button class="chip${corWidget()===k?' on':''}" data-corw="${k}" aria-pressed="${corWidget()===k}">${n}</button>`).join('')}</div><div class="lbl" style="margin:10px 0 0">Com o bloqueio ligado, os valores e os nomes não vão para o widget. Com o olho fechado, os valores não vão.</div></div>
+  <h2>Bolha flutuante${cadPro()}</h2>
+  ${(()=>{const c=cfgBolha(),lg=bolhaLigada(),es=ESTILOS_BOLHA.find(x=>x[0]===c.estilo)||ESTILOS_BOLHA[0];return`<div class="card" id="cardBolha"${attrPro('bolha')}><div class="sw"><div><div class="t">Bolha na tela</div><div class="s">Por cima de qualquer app, com o livre do mês e os atalhos. Para tirar, arraste até o ✕.</div></div><button class="mini${lg?' ok':''}" id="bolhaLigar" style="flex:none" aria-pressed="${lg}">${lg?'Ligada':'Desligada'}</button></div>
+  <div class="lbl" style="margin:14px 0 6px">Estilo do menu</div><div class="chips" id="bolhaEstilo">${ESTILOS_BOLHA.map(([k,n])=>`<button class="chip${c.estilo===k?' on':''}" data-bestilo="${k}" aria-pressed="${c.estilo===k}">${n}</button>`).join('')}</div>
+  <div class="bprev" aria-hidden="true">${prevBolha(es[0])}</div><div class="lbl" style="margin:0 0 4px">${es[2]}.</div>
+  <div class="lbl" style="margin:12px 0 6px">Tamanho</div><div class="chips" id="bolhaTam">${TAM_BOLHA.map(([v,n])=>`<button class="chip${+c.tam===v?' on':''}" data-btam="${v}" aria-pressed="${+c.tam===v}">${n}</button>`).join('')}</div>
+  <label class="swl" style="margin-top:12px"><input type="checkbox" id="bolhaSelo"${c.selo!==false?' checked':''}> Número de contas atrasadas na bolha</label>
+  <div class="lbl" style="margin:10px 0 0">Os atalhos (Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda) abrem o Domicash na tela certa. Os valores aparecem escondidos até tocar em "Mostrar"; com o bloqueio ligado, nenhum valor sai do app. Com o app aberto, a bolha some.</div></div>`})()}
   <h2>Tamanho do texto</h2>
   <div style="display:flex;align-items:center;gap:12px;margin:14px 2px"><span style="font-size:13px;font-weight:700">A</span><input type="range" id="fonteRange" min="0" max="3" step="1" value="${FONTES.findIndex(x=>x[0]===f)}" style="flex:1;padding:0;border:0;accent-color:var(--pri)" aria-label="Tamanho do texto"><span style="font-size:22px;font-weight:700">A</span></div>
   <div class="chips">${FONTES.map(([v,n])=>`<button class="chip${v===f?' on':''}" data-fonte="${v}">${n}</button>`).join('')}</div>
@@ -4375,6 +4426,13 @@ function telaAparencia(){
   <div class="lbl">Estilo do card "Para onde vai seu dinheiro" em Contas. Também dá para trocar pelos ícones no próprio card.</div>`;
 }
 function ligarAparencia(){
+  // v1.27: bolha flutuante
+  const bl=document.getElementById('bolhaLigar');if(bl)bl.onclick=()=>{if(!exigePro('bolha'))return;const P=plugin('Bolha');
+    if(bolhaLigada()&&P){P.desligar().then(x=>{_bolhaNat=x;const y=scrollY;render();scrollTo(0,y);toast('Bolha desligada')}).catch(()=>{});return}ligarBolha()};
+  const mudaB=(k,v)=>{if(!exigePro('bolha'))return;const c=cfgBolha();c[k]=v;try{LS_.setItem(CHAVE_BOLHA,JSON.stringify(c))}catch(e){}const P=plugin('Bolha');if(P&&P.configurar)P.configurar(opcBolha()).then(x=>{_bolhaNat=x}).catch(()=>{});const y=scrollY;render();scrollTo(0,y)};
+  document.querySelectorAll('[data-bestilo]').forEach(b=>b.onclick=()=>mudaB('estilo',b.dataset.bestilo));
+  document.querySelectorAll('[data-btam]').forEach(b=>b.onclick=()=>mudaB('tam',+b.dataset.btam));
+  const bs=document.getElementById('bolhaSelo');if(bs)bs.onchange=()=>{if(!temPro()){bs.checked=!bs.checked;exigePro('bolha');return}mudaB('selo',bs.checked)};
   document.querySelectorAll('[data-corw]').forEach(b=>b.onclick=()=>{if(!exigePro('widget'))return;const y=scrollY;try{LS_.setItem(CHAVE_CORW,b.dataset.corw)}catch(e){}render();scrollTo(0,y);atualizarWidget();toast('Cor do widget: '+CORES_W.find(x=>x[0]===b.dataset.corw)[1])});
   document.querySelectorAll('[data-wcolocar]').forEach(b=>b.onclick=()=>{if(!exigePro('widget'))return;const W=plugin('Widget'),nao=()=>avisarApp('Toque e segure num espaço vazio da tela inicial › Widgets › Domicash.','Coloque pela tela inicial');if(!W||!W.colocar){nao();return}atualizarWidget();W.colocar({tipo:b.dataset.wcolocar}).then(r=>{if(!r||!r.ok)nao()}).catch(nao)});
   document.querySelectorAll('#temas [data-escolha-tema]').forEach(b=>b.onclick=()=>{if(TEMAS_PRO.includes(b.dataset.escolhaTema)&&!exigePro('temas'))return;const y=scrollY;try{LS_.setItem(CHAVE_TEMA,b.dataset.escolhaTema)}catch(e){}aplicarTema();render();scrollTo(0,y)});
@@ -4986,6 +5044,8 @@ if(migrarCategorias(db))salvar();
 render();
 iniciarTrava();
 setTimeout(acaoWidget,700);(function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{if(isActive)setTimeout(acaoWidget,500)})})();
+// v1.27: bolha flutuante: confere a situação ao abrir e ao voltar (a pessoa pode ter dado a permissão ou desligado pelo ✕)
+setTimeout(sincronizarBolha,1200);(function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{if(isActive)setTimeout(sincronizarBolha,600)})})();
 agendarDepois();
 copiaInternaDepois();
 // primeira abertura: oferece o backup do Google, se houver; senão, mostra as boas-vindas
