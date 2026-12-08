@@ -38,6 +38,12 @@ html.popup body>*:not(#pp){display:none!important}
 #pp .ppmais{display:block;width:100%;background:none;border:0;text-align:center;font-size:12.5px;color:var(--pri-tx);margin-top:8px;padding:4px}
 #pp .pperr{color:var(--bad);font-size:12.5px;margin:6px 2px 0;min-height:0}
 #pp .ppfeito{display:flex;align-items:center;gap:10px;padding:6px 2px}
+#pp .ppsinc{margin:8px 2px 2px;padding-top:8px;border-top:1px solid var(--bd)}
+#pp .ppsb{height:6px;border-radius:3px;background:var(--bd);overflow:hidden}
+#pp .ppsb i{display:block;height:100%;border-radius:3px;background:var(--pri);transition:width .35s ease}
+#pp .ppsinc.ok .ppsb i{background:var(--acc)}#pp .ppsinc.off .ppsb i{background:#EF9F27}
+#pp .ppst{font-size:12.5px;color:var(--tx2);margin-top:6px;display:flex;align-items:center;gap:6px}
+#pp .ppsinc:not(.ok):not(.off) .ppsb+.ppst::before{content:'';width:11px;height:11px;flex:none;border:2px solid var(--pri);border-right-color:transparent;border-radius:50%;animation:girasinc .8s linear infinite}
 #pp .ppfeito .ok{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#073b2a;font:800 17px/30px system-ui;text-align:center;flex:none}
 
 /* v1.24 (visual novo): cores revistas. --inbg = fundo dos campos, --sh = sombra leve dos cartões, --acc = verde-menta do progresso */
@@ -200,6 +206,8 @@ html[data-tema=escuro] .btn.ok2,html[data-tema=black] .btn.ok2,html[data-tema=gr
 .btn.ouro{background:linear-gradient(135deg,#E2B04A,#C88A1E);color:#1a1300}
 /* quem tem o Pro (teste ou comprado): selo dourado no topo, contorno dourado no menu e no logo */
 header .selotopo{flex:none;font-size:11px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:999px;color:#1a1300;background:linear-gradient(135deg,#F3D27A,#E2B04A 55%,#C88A1E);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+header .sinctopo{flex:none;margin:-6px 0 -6px 0;opacity:.85}header .sinctopo i{position:absolute;right:10px;bottom:10px;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--hdr,#0F6E56)}
+header .sinctopo.off{color:#FAC775;opacity:1}header .sinctopo.sinc svg{animation:girasinc 1.2s linear infinite}@keyframes girasinc{to{transform:rotate(360deg)}}
 header.compro h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header.compro .selotopo{margin-right:auto}
 header .hb.ouro{box-shadow:inset 0 0 0 2px #E2B04A}
 .logopro{display:inline-flex;border-radius:50%;padding:2px;box-shadow:0 0 0 2px #E2B04A,0 0 10px rgba(226,176,74,.45)}
@@ -763,7 +771,7 @@ html[data-tema=escuro] .dot,html[data-tema=grafite] .dot,html[data-tema=black] .
 <meta name="robots" content="noindex"><style>html{scrollbar-width:none}</style>
 </head>
 <body>
-<header><button id="menuBtn" class="hb" style="display:flex" aria-label="Abrir menu"></button><button id="voltar" class="hb" style="display:none" aria-label="Voltar"></button><h1 id="titulo">Início</h1><button id="seloTopo" class="selotopo" style="display:none" aria-label="Você tem o Domicash Pro">PRO</button><button id="ajudaBtn" class="hb ajuda" style="display:flex" aria-label="Dúvidas sobre esta tela"></button></header>
+<header><button id="menuBtn" class="hb" style="display:flex" aria-label="Abrir menu"></button><button id="voltar" class="hb" style="display:none" aria-label="Voltar"></button><h1 id="titulo">Início</h1><button id="seloTopo" class="selotopo" style="display:none" aria-label="Você tem o Domicash Pro">PRO</button><button id="sincTopo" class="hb sinctopo" style="display:none" aria-label="Sincronização"></button><button id="ajudaBtn" class="hb ajuda" style="display:flex" aria-label="Dúvidas sobre esta tela"></button></header>
 <main id="tela"></main>
 <button class="fab" id="fab" aria-label="Nova dívida" data-ic="plus" data-tam="30"></button>
 <nav class="vnnav" id="barraBaixo" aria-label="Telas principais"></nav>
@@ -892,7 +900,8 @@ function carregar(){
   return{lojas:[],dividas:[]};// app novo: nenhum banco pronto (a pessoa cadastra os que usa no 1º uso)
 }
 function salvar(){if(typeof emExemplo==='function'&&emExemplo())return;// exemplo do tour: nada é gravado
-  LS_.setItem(CHAVE,JSON.stringify(db));if(typeof agendarDepois==='function')agendarDepois();if(typeof copiaInternaDepois==='function')copiaInternaDepois();if(typeof widgetDepois==='function')widgetDepois()}
+  let antes=null;try{antes=LS_.getItem(CHAVE)}catch(e){}
+  LS_.setItem(CHAVE,JSON.stringify(db));if(typeof marcarSinc==='function')marcarSinc(antes);if(typeof sincDepois==='function'&&!_sincAplicando)sincDepois();if(typeof agendarDepois==='function')agendarDepois();if(typeof copiaInternaDepois==='function')copiaInternaDepois();if(typeof widgetDepois==='function')widgetDepois()}
 // ---- Widget na tela inicial (Pro): o app manda o resumo pronto. Com o bloqueio do app ligado, os valores ficam ocultos ----
 var _wTimer=null;
 function widgetDepois(){clearTimeout(_wTimer);_wTimer=setTimeout(atualizarWidget,1500)}
@@ -3164,7 +3173,7 @@ function desfazerComAviso(ids,semConfirmar){
     aoOk(){fim()}});
 }
 // ---- Tela Histórico: lista de ações, mais novas primeiro, com Desfazer ----
-const TIPOS_HIST={pag:['money','Pagamento','var(--ok)'],divida:['receipt','Dívida','var(--pri-tx)'],pessoa:['user','Pessoa','var(--pri-tx)'],cat:['tag','Categoria','#BA7517'],loja:['bank','Banco/loja','var(--pri-tx)'],ajuste:['settings','Ajuste','var(--tx2)'],ganho:['money','Ganho','var(--ok)'],renda:['money','Renda','var(--ok)'],meta:['flag','Meta','#BA7517'],agenda:['agenda','Agenda','#BA7517'],backup:['upload','Backup','var(--bad)'],undo:['back','Desfeito','var(--tx2)']};
+const TIPOS_HIST={pag:['money','Pagamento','var(--ok)'],divida:['receipt','Dívida','var(--pri-tx)'],pessoa:['user','Pessoa','var(--pri-tx)'],cat:['tag','Categoria','#BA7517'],loja:['bank','Banco/loja','var(--pri-tx)'],ajuste:['settings','Ajuste','var(--tx2)'],ganho:['money','Ganho','var(--ok)'],renda:['money','Renda','var(--ok)'],meta:['flag','Meta','#BA7517'],agenda:['agenda','Agenda','#BA7517'],backup:['upload','Backup','var(--bad)'],sinc:['cloud','Dois celulares','#BA7517'],undo:['back','Desfeito','var(--tx2)']};
 const FILTROS_HIST=[['tudo','Tudo'],['pag','Pagamentos'],['gan','Ganhos'],['cad','Cadastros'],['aj','Ajustes']];
 function telaHistorico(){
   const f=estado.filtroHist||'tudo';
@@ -3781,9 +3790,10 @@ function formLembrete(l,dataPadrao){
 
 // ---- Guia e novidades: boas-vindas, tour com destaque, missões e novidades de cada versão ----
 // Estado em LS_ 'cobrancas_guia' (deste celular): {vistas:[ids], novLida:'1.6', bv:true}
-const VERSAO_APP='1.28';
+const VERSAO_APP='1.29';
 // No Guia aparece só a 1ª (a versão atual); as anteriores ficam só como registro (o histórico completo está nas Releases e em versoes/)
 const NOVIDADES=[
+  ['1.29','8 dez 2026','Dois celulares, os mesmos dados',['Com a mesma conta do Google em dois celulares, o que você lança num aparece no outro em poucos segundos, sem apertar nada. Grátis.','Sem internet, cada celular funciona sozinho e junta tudo quando a conexão volta. Mudou a mesma coisa nos dois? Vale a mais recente, e a outra fica no Histórico com Desfazer.','Pela bolha também: depois de registrar, o pop-up mostra o envio para o outro celular e fecha quando termina.','Em Meus dados: ligar ou desligar, "Sincronizar agora" e os celulares da conta. Os backups agora levam o nome do celular: um não apaga mais os do outro.'],'ajustes'],
   ['1.28','8 dez 2026','Bolha: registre sem abrir o app',['Na bolha flutuante (Pro), Paguei, Recebi, Ganho, Nova dívida e E se eu comprar? abrem um pop-up pequeno por cima do app em que você está. Registrou, ficou salvo no Domicash, sem abrir o app.','Na Nova dívida do pop-up dá para escolher a categoria: o app sugere pela descrição e mostra as que você mais usa. No E se eu comprar?, "Cadastrar" já leva para a Nova dívida preenchida.','Depois de registrar, aparece o Desfazer por alguns segundos. Com o bloqueio do app ligado, os atalhos continuam abrindo o app, que pede a digital.'],'aparencia'],
   ['1.27','6 dez 2026','Bolha flutuante',['Uma bolha do Domicash por cima de qualquer app (Pro). Ao tocar, mostra o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash.','Três estilos de menu para escolher: Lista, Leque e Painel. Também o tamanho e o número de contas atrasadas na bolha.','Os valores aparecem escondidos até tocar em "Mostrar". Para tirar, arraste até o ✕. Em Ajustes › Aparência.'],'aparencia'],
   ['1.26.3','4 dez 2026','Contas pagas à vista',['Em Contas, a conta com a parcela do mês já paga fica em cinza, com "✓ Paga em" e o mês, e diz quando vem a próxima. Ela continua no lugar e abre ao tocar.','O botão ao lado do valor agora se chama "Dar baixa": registra o pagamento, como antes.'],'pessoal'],
@@ -3832,7 +3842,7 @@ const MISSOES=[
   ['recebi','Primeiros passos','Registre quando alguém te pagar','Atalho "Recebi" no Início',()=>(db.pagamentos||[]).some(p=>!ehEu(p.dev)),[PT('inicio','[data-atalho=recebi]','Recebi','Escolha a pessoa e o app marca as parcelas do mês dela como recebidas. Os atalhos redondos rolam para o lado: tem também Nova dívida, Cobrar, Agenda, Ganhos e Metas.')]],
   ['olho','Primeiros passos','Esconda os valores do app','Para abrir o app perto de outras pessoas',()=>lsTem(CHAVE_OCULTO),[PT('inicio','#vnOlho','Esconder valores','Toque no olho para esconder os valores em todo o app. Toque de novo para mostrar. O app lembra a sua escolha.'),PT('inicio','#bbw','Barra de baixo','As telas mais usadas ficam aqui: Início, Mês, Contas, Pessoas e Agenda. O resto continua no menu ☰, no canto de cima.')]],
   ['ganho','Primeiros passos','Anote seu primeiro ganho','Uma venda, um serviço, um bico',()=>ganhosLista().length>0,[PT('pessoal','#pGanho','+ Ganho','Toque aqui sempre que receber algo. Escolha ou crie uma tag (ex.: Venda, Freela): ela já preenche o último valor. O app soma tudo o que entrou no mês.')]],
-  ['google','Primeiros passos','Conecte sua conta Google','Backup automático no seu Drive',()=>!!contaGoogle(),[PT('ajustes','[data-sub=meus]','Meus dados','Toque em Meus dados e em "Entrar com o Google". O backup passa a ir sozinho para uma pasta oculta do seu Google Drive, e você recupera tudo ao trocar de celular.')]],
+  ['google','Primeiros passos','Conecte sua conta Google','Backup automático no seu Drive',()=>!!contaGoogle(),[PT('ajustes','[data-sub=meus]','Meus dados','Toque em Meus dados e em "Entrar com o Google". O backup passa a ir sozinho para uma pasta oculta do seu Google Drive, e você recupera tudo ao trocar de celular. Com a mesma conta em dois celulares, o que você lança num aparece no outro.')]],
   ['mensal','Contas e cobranças','Cadastre uma mensalidade','Assinaturas e contas que não acabam',()=>db.dividas.some(d=>d.recorrente),[PT('nova','#fTipo','Parcelada ou mensal','Escolha "Mensal (recorrente)" para streaming, academia ou plano de celular. Ela se repete até você encerrar: toque na conta e em "Encerrar mensalidade".')]],
   ['semcartao','Contas e cobranças','Cadastre uma mensalidade sem cartão','Pix, débito ou boleto, no dia certo',()=>db.lojas.some(l=>l.sc),[PT('nova','#fTipo','Mensal (recorrente)','Para a academia, a internet ou o aluguel que você paga fora do cartão, escolha primeiro "Mensal (recorrente)".'),PT('nova','#fLoja','Sem cartão','Depois toque em "Sem cartão" e marque a forma (boleto, débito, dinheiro, Pix ou transferência), o dia e o mês de início. O app avisa nesse dia, separado dos cartões.')]],
   ['ficha','Contas e cobranças','Abra a ficha de uma pessoa','Tudo o que ela deve, mês a mês',()=>false,[PT('devedores','#listaDev .row','Pessoas','Toque numa pessoa para abrir a ficha dela.'),PT('devedores','#tela .card','Ficha','O total que falta, até quando vai, se paga em dia e o valor de cada mês.','*')]],
@@ -3880,6 +3890,7 @@ const MISSOES=[
   ['notif','Agenda e avisos','Use "Paguei" na notificação','Sem precisar abrir o app',()=>false,[PT('lembretes','.notif','Botões do aviso','"Paguei" dá baixa direto pela notificação. "Adiar 1h" lembra de novo mais tarde.')]],
   ['resumo','Compartilhar e backup','Envie o resumo de alguém','Imagem ou PDF pelo WhatsApp',()=>false,[PT('devedores','#compartilhar','Compartilhar resumo','Gera uma imagem ou PDF com o total, o valor de cada mês e o detalhamento, para enviar à pessoa.','*')]],
   ['backup','Compartilhar e backup','Confira o backup automático','Seus dados protegidos',()=>!!estBackup().quando,[PT('backup','#bkAtivo','Backup automático','O app salva uma cópia sozinho, na frequência que você escolher.')]],
+  ['sinc','Compartilhar e backup','Use em dois celulares','O que lança num aparece no outro',()=>celsAtivos().length>=2,[PT('ajustes','[data-sub=meus]','Meus dados','Toque em Meus dados e entre com o Google. No outro celular, entre com a mesma conta: o que você lança num aparece no outro em poucos segundos. Em "Sincronizar os celulares" você vê os celulares da conta e pode desligar.')]],
   ['pastabk','Compartilhar e backup','Escolha onde salvar o backup','Documentos ou outra pasta',()=>!!cfgBackup().uri,[PT('backup','#bkPasta','Onde salvar','O padrão é Documentos › Domicash. Dá para escolher outra pasta do celular.')]],
   ['enviarbk','Compartilhar e backup','Guarde um backup fora do celular','WhatsApp, Drive ou e-mail',()=>false,[PT('backup','#exp','Enviar backup','Envie o arquivo para você mesmo. Se perder o celular, é com ele que você recupera tudo.')]],
   ['csv','Compartilhar e backup','Exporte para planilha','Arquivo CSV para Excel',()=>false,[PT('backup','#csv','Planilha','Gera um arquivo com todas as dívidas, mês a mês, para abrir no Excel ou no Google Planilhas.')]],
@@ -4000,17 +4011,18 @@ const TELAS_AJUDA={
   lembretes:['Avisos e lembretes','Quando e quantas vezes o celular avisa antes de vencer, os avisos automáticos e o "Colocar em dia".',[
     ['Quais são os avisos automáticos?','Limite da categoria (em 80% e ao passar), resumo da semana no domingo e pessoas atrasadas a cada 7 dias. Cada um pode ser desligado aqui.'],
     ['Para que serve "Anoto meus gastos do dia a dia"?','Ligado, o Início mostra os dias da última semana sem nada anotado e ajuda a colocar em dia, um dia por vez.'],['Por que o aviso se repete?','Para você não esquecer se fechar a notificação. Ele para quando você marca como pago. Ajuste em "Repetir no dia".']]],
-  backup:['Backup','Cópias dos seus dados: automática no celular, pelo Google e manual.',[['Onde ficam os backups?','Em Documentos › Domicash (ou na pasta escolhida). Continuam lá mesmo se desinstalar o app. Com a conta do Google conectada, também no seu Google Drive.'],['Como guardar no Google Drive?','Entre com o Google em Ajustes › Meus dados. O app só usa uma pasta oculta dele no seu Drive e não vê seus outros arquivos. Em "Onde salvar" você escolhe Drive, Drive e celular, ou só o celular.'],['E se o Drive estiver cheio?','O backup é salvo no celular na hora e o app avisa. Nada se perde.']]],
+  backup:['Backup','Cópias dos seus dados: automática no celular, pelo Google e manual.',[['Onde ficam os backups?','Em Documentos › Domicash (ou na pasta escolhida). Continuam lá mesmo se desinstalar o app. Com a conta do Google conectada, também no seu Google Drive.'],['Como guardar no Google Drive?','Entre com o Google em Ajustes › Meus dados. O app só usa uma pasta oculta dele no seu Drive e não vê seus outros arquivos. Em "Onde salvar" você escolhe Drive, Drive e celular, ou só o celular.'],['E se o Drive estiver cheio?','O backup é salvo no celular na hora e o app avisa. Nada se perde.'],['Uso o app em dois celulares. Os backups se misturam?','Não. Cada backup leva no nome 4 letras do celular, e cada celular só apaga os próprios backups antigos. Para os dois mostrarem os mesmos dados, use a mesma conta do Google: veja Meus dados › Sincronizar os celulares.']]],
   aparencia:['Aparência','Cores do app, cor do topo, widgets, bolha flutuante, tamanho do texto e estilo do gráfico.',[
     ['O que é a bolha flutuante?','Um botão redondo do Domicash que fica por cima de qualquer app. Ao tocar, abre o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash. Dá para escolher entre três estilos de menu: Lista, Leque e Painel.'],
     ['Dá para registrar sem abrir o app?','Sim. Na bolha, Paguei, Recebi, Ganho, Nova dívida e E se eu comprar? abrem um pop-up pequeno por cima do app em que você está. Toque em "Registrar" e fica salvo no Domicash; o Desfazer aparece logo depois. Para outro valor, outra data ou outra pessoa, toque em "Mais opções no app". Com o bloqueio do app ligado, o atalho abre o app e pede a digital.'],
+    ['O que registro pela bolha vai para o meu outro celular?','Vai, se os dois usam a mesma conta do Google. Depois de "Registrar", o pop-up mostra uma barra com o envio e fecha quando termina. Sem internet, fica guardado e vai quando você abrir o Domicash. Se demorar, pode fechar no ✕: nada se perde.'],
     ['A Nova dívida do pop-up é de quem?','Sempre sua, parcelada, no banco que você tocar. A categoria vem sugerida pela descrição e dá para trocar. Para a dívida de outra pessoa, uma mensalidade ou "Sem cartão", use "Mais opções no app".'],
     ['Como tiro a bolha da tela?','Arraste a bolha até o ✕ que aparece embaixo, ou toque em "Desligar" na notificação dela. Para ligar de novo: Ajustes › Aparência › Bolha na tela.'],
     ['Por que o Android pede "Sobrepor a outros apps"?','É a permissão que deixa um app desenhar por cima dos outros. O Domicash usa só para a bolha, e você pode tirar quando quiser nas configurações do Android. A notificação fixa "Bolha do Domicash ligada" é exigida pelo Android enquanto a bolha está na tela.'],
     ['Quais widgets existem?','Livre no mês, Próximos pagamentos, Quem te deve, Completo, Atalhos, Compacto e Sua semana. Em Ajustes › Aparência, toque em "Colocar". Dá para ter mais de um e mudar o tamanho na tela inicial.'],
     ['Por que o widget mostra "Valores ocultos"?','Porque o bloqueio do app está ligado: nada seu vai para a tela inicial. Os atalhos continuam, e o toque pede a digital antes.'],
     ['O que muda com a "Cor do topo"?','A cor da barra de cima de todas as telas e do bloco com os números principais do Início e da Visão do mês. O verde segue o ícone do app e é o padrão.']]],
-  ajustes:['Ajustes','Meus dados (chave Pix), bancos e lojas, categorias, aparência, avisos, segurança e backup. No menu, toque na seta de Ajustes para ver cada um.',[]],
+  ajustes:['Ajustes','Meus dados (chave Pix), bancos e lojas, categorias, aparência, avisos, segurança e backup. No menu, toque na seta de Ajustes para ver cada um.',[['Como usar em dois celulares?','Entre com a mesma conta do Google nos dois, em Meus dados. O que você lança num aparece no outro em poucos segundos, sem apertar nada. Sem internet, as mudanças esperam e vão quando a conexão voltar.'],['E se eu mudar a mesma coisa nos dois?','Vale a mudança mais recente. A outra fica no Histórico, com o botão Desfazer. Parcela marcada como paga nos dois celulares conta as duas.'],['O que não passa de um celular para o outro?','Tema, tamanho do texto, bolha, widgets e bloqueio: cada celular tem os seus.']]],
   lojas:['Bancos e lojas','Os bancos, cartões e lojas onde as dívidas estão, com cor, dia de vencimento e limite.',[['Para que serve o vencimento?','Para o app montar o calendário, o checklist e os avisos de cada mês.'],['Como troco a cor?','Toque na bolinha do banco. Escolha um dos 10 tons (são as cores dos bancos mais usados) e, na linha de baixo, a intensidade, do claro ao escuro. Ao cadastrar, digitar o nome de um banco conhecido já marca a cor dele.'],
     ['O que conta como limite usado?','Tudo o que ainda vai cair nas faturas que não venceram: as parcelas que faltam (suas e dos outros) e as mensalidades do mês. É o que o banco prende do limite.']]],
   cats:['Categorias','As categorias usadas nas dívidas. Dá para renomear ou juntar duas parecidas.',[]],
@@ -4409,8 +4421,8 @@ function ligarContaMeus(){const on=(id,f)=>{const b=document.getElementById(id);
   on('mdTrocar',()=>sairGoogle().then(()=>conectarGoogle(()=>{render();meusDados()})));
   on('mdSair',confirmarSair);on('mdPend',resolverPendente)}
 function meusDados(){
-  abrirModal({titulo:'Meus dados',okTxt:'Salvar',aoAbrir:ligarContaMeus,
-    corpo:blocoContaMeus()+`<div class="lbl">Seu nome: <b style="color:var(--tx)">${db.eu?esc(db.eu):'não informado'}</b>. Para trocar, toque em "Sou eu", em Contas.</div>
+  abrirModal({titulo:'Meus dados',okTxt:'Salvar',aoAbrir(){ligarContaMeus();ligarSinc()},
+    corpo:blocoContaMeus()+blocoSinc()+`<div class="lbl">Seu nome: <b style="color:var(--tx)">${db.eu?esc(db.eu):'não informado'}</b>. Para trocar, toque em "Sou eu", em Contas.</div>
     <label class="f" style="margin:14px 0 0"><span>Chave Pix</span><input id="mPix" placeholder="CPF, celular, e-mail ou aleatória" value="${esc(db.pix||'')}" autocomplete="off"></label>
     <div class="lbl">Vai nas mensagens de "Cobrar pelo WhatsApp", quando você quiser. Fica só no seu celular e no backup.</div>
     <label class="f" style="margin:14px 0 0"><span>Sua cidade (para o Pix Copia e Cola)${cadPro()}</span><input id="mCid" placeholder="Ex.: Salvador" value="${esc(db.cidade||'')}" autocomplete="off"${attrPro('pix')}${temPro()?'':' readonly'}></label>
@@ -4489,13 +4501,16 @@ function ligarAparencia(){
 const CHAVE_BK='cobrancas_backup',CHAVE_BK_EST='cobrancas_bk_estado';
 const FREQ_BK=[[1,'Todo dia'],[3,'A cada 3 dias'],[7,'Toda semana'],[15,'A cada 15 dias'],[30,'Todo mês']];
 const GUARDA_BK=[[3,'Últimos 3'],[5,'Últimos 5'],[10,'Últimos 10'],[20,'Últimos 20']];
-const RX_BK=/^backup-\d{4}-\d{2}-\d{2}-\d{4}\.json$/;
+const RX_BK=/^backup-\d{4}-\d{2}-\d{2}-\d{4}(-[a-z0-9]{4})?\.json$/;
+// v1.29: o nome do backup leva 4 letras do celular, para um celular não apagar no Drive os backups do outro
+function sufixoCel(){return String(esteCel().id).toLowerCase().replace(/[^a-z0-9]/g,'').padStart(4,'0').slice(-4)}
+const doCelular=n=>!/^backup-\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]{4}\.json$/.test(n)||n.endsWith('-'+sufixoCel()+'.json');
 function lerJSONLocal(k,pad){try{return{...pad,...(JSON.parse(LS_.getItem(k))||{})}}catch(e){return{...pad}}}
 function cfgBackup(){return lerJSONLocal(CHAVE_BK,{ativo:true,freq:7,guarda:5,uri:null,pastaNome:null})}
 function gravarCfgBackup(c){try{LS_.setItem(CHAVE_BK,JSON.stringify(c))}catch(e){}}
 function estBackup(){return lerJSONLocal(CHAVE_BK_EST,{})}
 function hashTexto(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
-function nomeBackup(t=new Date()){return`backup-${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}-${pad2(t.getHours())}${pad2(t.getMinutes())}.json`}
+function nomeBackup(t=new Date()){return`backup-${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}-${pad2(t.getHours())}${pad2(t.getMinutes())}-${sufixoCel()}.json`}
 function dataDoNome(n){const m=n.match(/(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():0}
 function quandoBk(ms){const d=new Date(ms),h=new Date();h.setHours(0,0,0,0);const dias=Math.round((h-new Date(ms).setHours(0,0,0,0))/864e5),hr=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   return dias===0?`Hoje, ${hr}`:dias===1?`Ontem, ${hr}`:`${d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','')}, ${hr}`}
@@ -4541,7 +4556,13 @@ const drive={
   async listar(){const r=await driveReq('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=200&fields=files(id,name,size)');
     return((await r.json()).files||[]).map(f=>({id:f.id,nome:f.name,tamanho:+f.size||0}))},
   async ler(id){return(await driveReq(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`)).text()},
-  async apagar(id){await driveReq(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}`,{method:'DELETE'})}};
+  async apagar(id){await driveReq(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}`,{method:'DELETE'})},
+  // v1.29 (sincronização): cria e devolve o id; regrava um arquivo existente; versão atual do arquivo (muda a cada gravação)
+  async criar(nome,texto){const b='sc'+Date.now();
+    const corpo=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:nome,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${texto}\r\n--${b}--`;
+    const r=await driveReq('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:corpo});return(await r.json()).id},
+  async atualizar(id,texto){await driveReq(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(id)}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json; charset=UTF-8'},body:texto})},
+  async versao(id){const r=await driveReq(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=version`);return String((await r.json()).version||'')}};
 // Onde salvar: 'drive' (padrão com conta) · 'ambos' · 'cel' (Documentos › Domicash ou pasta escolhida)
 // Drive é Pro; e enquanto houver escolha pendente entre os dados do celular e os do Drive, nada vai para o Drive (não sobrescreve)
 function destinoBk(){const g=googlePronto()&&contaGoogle();return g&&!g.pendente&&temPro()?(cfgBackup().destino||'drive'):'cel'}
@@ -4570,7 +4591,11 @@ const resumoDados=d=>`${d.dividas.length} dívida${d.dividas.length===1?'':'s'} 
 // aoFim(r): r = 'restaurou' | 'zero' | 'conectou'
 async function conectarGoogle(aoFim){
   const u=await entrarGoogle();if(!u)return false;
-  gravarConta(u);const fim=r=>{if(aoFim)aoFim(r);else render()};
+  gravarConta(u);const fim=r=>{if(aoFim)aoFim(r);else render();sincDepois(2500)};
+  // v1.29: a conta já é usada em outro celular (tem sincronia.json): a sincronização cuida (traz tudo ou pergunta como juntar)
+  if(cfgSinc().on){let tem=false;try{tem=(await driveS().listar()).some(a=>a.nome===ARQ_SINC)}catch(e){}
+    if(tem){if(!temDadosLocais()){toast('Trazendo seus dados do outro celular…');const r=await sincronizar({forcar:true});fim(r.ok&&r.recebidas?'restaurou':'conectou')}
+      else{fim('conectou');setTimeout(()=>sincronizar({forcar:true}).catch(()=>{}),700)}return true}}
   toast('Procurando backup no seu Drive…');let bk=null;
   try{bk=await ultimoBackupDrive()}
   catch(e){toast(e.offline?'Conta conectada. Sem internet: o Drive será conferido depois.':e.autorizar?'Conta conectada. Falta permitir o acesso ao Drive.':'Conta conectada.');fim('conectou');return true}
@@ -4606,10 +4631,215 @@ function confirmarSair(){
   abrirModal({titulo:'Sair da conta do Google?',okTxt:'Sair',
     corpo:`<div class="lbl" style="line-height:1.5">Seus dados <b style="color:var(--tx)">continuam neste celular</b> e o backup no Drive <b style="color:var(--tx)">não é apagado</b>. Os próximos backups ficam só no celular.</div>`,
     aoOk(){sairGoogle().then(()=>{toast('Você saiu da conta');render()})}})}
+// ===================== v1.29: sincronizar os celulares da mesma conta =====================
+// Um arquivo sincronia.json na pasta oculta do app no Drive (o mesmo escopo drive.appdata do backup). Grátis.
+// Junta em 3 vias: a base (como tudo estava na última sincronização deste celular), o deste celular e o do Drive.
+// Só entra o que mudou de cada lado. O mesmo campo mudado nos dois: vale o mais recente (horas marcadas no salvar),
+// e a versão que perdeu vai para o Histórico com Desfazer. "pagas" soma as duas mudanças (parcela paga nos dois conta duas).
+// Listas sem id (pagamentos, favoritos, dias) juntam item a item. Tema, letra, bolha, widgets e bloqueio ficam fora do db: são de cada celular.
+const ARQ_SINC='sincronia.json',CHAVE_SINC='cobrancas_sinc',CHAVE_SINC_BASE='cobrancas_sinc_base',CHAVE_SINC_T='cobrancas_sinc_t',CHAVE_CEL='cobrancas_cel';
+const SOMA_SINC=/^\/dividas\/[^/]+\/pagas$/,DIAS_T_SINC=60;
+function cfgSinc(){return lerJSONLocal(CHAVE_SINC,{on:true})}
+function gravarCfgSinc(c){try{LS_.setItem(CHAVE_SINC,JSON.stringify(c))}catch(e){}}
+function nomeModelo(){const m=/Android [\d.]+; (?:[a-z]{2}[-_][a-z]{2}; )?([^;)]+?)(?: Build|\))/i.exec(navigator.userAgent||'');let n=m?m[1].trim():'';
+  if(!n||n==='K'||n.length>30)return'Celular';return/^SM-/i.test(n)?'Samsung '+n:n}
+function esteCel(){let c=null;try{c=JSON.parse(LS_.getItem(CHAVE_CEL))}catch(e){}
+  if(!c||!c.id){c={id:uid(),nome:nomeModelo()};try{LS_.setItem(CHAVE_CEL,JSON.stringify(c))}catch(e){}}return c}
+const ehObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const comId=a=>Array.isArray(a)&&a.every(x=>ehObj(x)&&x.id!=null);
+function igual(a,b){if(a===b)return true;if(a===null||b===null||typeof a!=='object'||typeof b!=='object')return false;
+  if(Array.isArray(a)!==Array.isArray(b))return false;
+  if(Array.isArray(a)){if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(!igual(a[i],b[i]))return false;return true}
+  const ka=Object.keys(a).filter(k=>a[k]!==undefined),kb=Object.keys(b).filter(k=>b[k]!==undefined);if(ka.length!==kb.length)return false;
+  for(const k of ka)if(!igual(a[k],b[k]))return false;return true}
+const chaveItem=x=>JSON.stringify(x);// listas sem id: o item é o próprio conteúdo
+// Caminhos que mudaram de a para b ('/dividas/<id>/valor', '/dividas/<id>' quando nasceu ou foi apagada, '/salario'…)
+function caminhosMudados(a,b,p,out){
+  if(igual(a,b))return out;
+  if(ehObj(a)&&ehObj(b)){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))caminhosMudados(a[k],b[k],p+'/'+k,out);return out}
+  if(Array.isArray(a)&&Array.isArray(b)){
+    if(comId(a)&&comId(b)){const ma=new Map(a.map(x=>[String(x.id),x])),mb=new Map(b.map(x=>[String(x.id),x]));
+      for(const id of new Set([...ma.keys(),...mb.keys()])){const x=ma.get(id),y=mb.get(id);if(!x||!y)out.push(p+'/'+id);else caminhosMudados(x,y,p+'/'+id,out)}return out}
+    const sa=new Set(a.map(chaveItem)),sb=new Set(b.map(chaveItem));
+    for(const k of sa)if(!sb.has(k))out.push(p+'/#'+hashTexto(k));for(const k of sb)if(!sa.has(k))out.push(p+'/#'+hashTexto(k));return out}
+  out.push(p);return out}
+function horasSinc(){return lerJSONLocal(CHAVE_SINC_T,{})}
+var _sincAplicando=false;
+// Chamado pelo salvar() (no app e no pop-up da bolha): guarda a hora de cada coisa que mudou
+function marcarSinc(antesTxt){if(_sincAplicando||!antesTxt||!contaGoogle())return;
+  try{const ps=caminhosMudados(JSON.parse(antesTxt),db,'',[]);if(!ps.length)return;const T=horasSinc(),agora=Date.now();ps.forEach(p=>T[p]=agora);LS_.setItem(CHAVE_SINC_T,JSON.stringify(T))}catch(e){}}
+function horaDe(T,p){let h=0;for(const k in T)if(k===p||k.startsWith(p+'/')||p.startsWith(k+'/'))h=Math.max(h,T[k]);return h}
+// Junta em 3 vias: B = base, L = este celular, R = Drive; TL/TR = horas das mudanças. Devolve {db, conflitos:[{p,venc:'l'|'r',vl,vr}]}
+function juntarSinc(B,Lc,R,TL,TR){
+  const conf=[];
+  const m=(b,l,r,p)=>{
+    // "pagas" que subiu nos dois (mesmo que para o mesmo número): soma as duas mudanças
+    if(SOMA_SINC.test(p)&&typeof b==='number'&&typeof l==='number'&&typeof r==='number'&&l!==b&&r!==b)return Math.max(0,l+r-b);
+    if(igual(l,r)&&!(b!==undefined&&(p===''||p==='/dividas'||/^\/dividas\/[^/]+$/.test(p))&&!igual(b,l)))return l;// nas dívidas desce até o "pagas"
+    if(igual(b,l))return r;// só o Drive mudou
+    if(igual(b,r))return l;// só este celular mudou
+    if(ehObj(l)&&ehObj(r)){const o={},bb=ehObj(b)?b:{};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=m(bb[k],l[k],r[k],p+'/'+k);if(v!==undefined)o[k]=v}return o}
+    if(Array.isArray(l)&&Array.isArray(r)){const bA=Array.isArray(b)?b:[];
+      if(comId(l)&&comId(r)&&comId(bA)){const mb=new Map(bA.map(x=>[String(x.id),x])),ml=new Map(l.map(x=>[String(x.id),x])),mr=new Map(r.map(x=>[String(x.id),x])),o=[],vistos=new Set();
+        for(const id of[...mr.keys(),...ml.keys()]){if(vistos.has(id))continue;vistos.add(id);const v=m(mb.get(id),ml.get(id),mr.get(id),p+'/'+id);if(v!==undefined)o.push(v)}return o}
+      const sb=new Set(bA.map(chaveItem)),sl=new Set(l.map(chaveItem)),sr=new Set(r.map(chaveItem)),o=[],vistos=new Set();
+      for(const x of[...r,...l]){const k=chaveItem(x);if(vistos.has(k))continue;vistos.add(k);if(sl.has(k)&&sr.has(k)||!sb.has(k))o.push(x)}return o}
+    if(SOMA_SINC.test(p)&&typeof l==='number'&&typeof r==='number')return typeof b==='number'?Math.max(0,l+r-b):Math.max(l,r);
+    const venc=horaDe(TR,p)>horaDe(TL,p)?'r':'l';conf.push({p,venc,vl:clonar(l),vr:clonar(r)});return clonar(venc==='r'?r:l)};
+  const out=m(B,Lc,R,'')||{lojas:[],dividas:[]};
+  if(Array.isArray(out.log)){out.log.sort((a,b)=>(a.t||0)-(b.t||0));if(out.log.length>250)out.log.splice(0,out.log.length-250)}
+  return{db:out,conflitos:conf}}
+// Coloca v no caminho p (ids nas listas); v undefined apaga
+function porNoCaminho(o,p,v){const s=p.split('/').slice(1);let at=o;
+  for(let i=0;i<s.length;i++){const k=s[i],ult=i===s.length-1;
+    if(Array.isArray(at)){const j=at.findIndex(x=>x&&String(x.id)===k);if(ult){if(v===undefined){if(j>=0)at.splice(j,1)}else if(j>=0)at[j]=v;else at.push(v);return}if(j<0)return;at=at[j]}
+    else{if(ult){if(v===undefined)delete at[k];else at[k]=v;return}if(at[k]==null)return;at=at[k]}}}
+const ROT_SINC={salario:'Salário',limites:'Limites',pix:'Chave Pix',cidade:'Cidade',encargos:'Multa e juros',eu:'Seu nome',lembretes:'Lembretes',livre:'Livre do mês',saldoConta:'Saldo da conta'};
+function nomeItemSinc(d,col,id){const x=(d[col]||[]).find(y=>y&&String(y.id)===id);if(!x)return'um item';
+  if(col==='dividas')return(x.desc?x.desc+' · ':'')+((d.lojas||[]).find(l=>l.id===x.lojaId)||{nome:''}).nome;
+  return x.desc||x.nome||x.tag||'um item'}
+// Cada conflito vira uma linha no Histórico; o Desfazer põe de volta a versão que perdeu
+function registrarConflitos(novo,conf,nomeL,nomeR){
+  const grupos=new Map();
+  conf.forEach(c=>{const s=c.p.split('/');const temItem=comId(novo[s[1]]||[])||['dividas','lojas','agenda','metas','ganhos','rendas'].includes(s[1]);const chave=temItem&&s[2]?s[1]+'/'+s[2]:s[1];
+    if(!grupos.has(chave))grupos.set(chave,[]);grupos.get(chave).push(c)});
+  const L=novo.log||(novo.log=[]);
+  grupos.forEach((cs,chave)=>{const[col,id]=chave.split('/');
+    const perd=clonar(novo);cs.forEach(c=>porNoCaminho(perd,c.p,clonar(c.venc==='r'?c.vl:c.vr)));
+    const a={id:uid(),t:Date.now(),tipo:'sinc',texto:'',antes:{d:{},l:{},f:{}},pos:{d:{},l:{}}};
+    const achar=(d,c)=>(d[c]||[]).find(x=>x&&String(x.id)===id)||null;
+    if(id&&col==='dividas')a.antes.d[id]=achar(perd,'dividas');else if(id&&col==='lojas')a.antes.l[id]=achar(perd,'lojas');else a.antes.f[col]=clonar(perd[col]);
+    const venc=cs[0].venc==='r'?nomeR:nomeL,nome=id?(achar(novo,col)?nomeItemSinc(novo,col,id):nomeItemSinc(perd,col,id)):(ROT_SINC[col]||col);
+    a.texto=`Mudado nos dois celulares: ${nome}. Ficou o que foi feito no ${venc}`;L.push(a)})}
+// ---- O que roda ----
+function driveS(){return window.__driveFalso||drive}
+var _sincNoPopup=false;// o pop-up da bolha só sincroniza quando chama de propósito (ppEnviar), e espera terminar
+function sincPossivel(){return typeof MODO_POPUP!=='undefined'&&(!MODO_POPUP||_sincNoPopup)&&!emExemplo()&&cfgSinc().on&&!!contaGoogle()&&(!!window.__driveFalso||googlePronto())}
+function infoBaseSinc(){try{const b=JSON.parse(LS_.getItem(CHAVE_SINC_BASE));const g=contaGoogle();return b&&g&&b.email===g.email?b:null}catch(e){return null}}
+function baseSinc(){const b=infoBaseSinc();return b?b.db:null}
+// extra: {escrito: assinatura da última gravação deste celular, antes: o Drive de onde ela partiu}. Se outro celular gravar por cima
+// no mesmo instante, a assinatura some da história do arquivo e a próxima rodada junta de novo a partir do "antes"
+function gravarBaseSinc(d,extra){try{LS_.setItem(CHAVE_SINC_BASE,JSON.stringify({email:contaGoogle().email,db:d,...(extra||{})}))}catch(e){}}
+function celsAtivos(c=cfgSinc()){const lim=Date.now()-90*864e5;return Object.entries(c.cels||{}).filter(([id,x])=>x&&x.visto>lim&&!(c.tirados||[]).includes(id)).map(([id,x])=>({id,...x}))}
+var _sinc={rodando:false,deNovo:false,estado:'ok',timer:null};
+// Etapas de uma rodada (1 conferindo o Drive, 2 trazendo o do outro celular, 3 enviando): o pop-up da bolha mostra o andamento
+var _sincAoEtapa=null;function sincEtapa(k){if(_sincAoEtapa)try{_sincAoEtapa(k)}catch(e){}}
+// Nome do outro celular para os textos: quem gravou por último, ou (se foi este) o outro visto mais recentemente
+function nomeOutroSinc(rem,eu){const cs=rem&&rem.cels||{};if(rem&&rem.por&&rem.por!==eu.id&&cs[rem.por])return cs[rem.por].nome;
+  const o=Object.entries(cs).filter(([id])=>id!==eu.id).sort((a,b)=>(b[1].visto||0)-(a[1].visto||0))[0];return o?o[1].nome:'outro celular'}
+function sincDepois(ms=2000){if(typeof MODO_POPUP==='undefined'||MODO_POPUP)return;clearTimeout(_sinc.timer);_sinc.timer=setTimeout(()=>{sincronizar().catch(()=>{})},ms)}
+function sinalSinc(e){if(e)_sinc.estado=e;const b=document.getElementById('sincTopo');if(!b)return;
+  const c=cfgSinc(),ver=sincPossivel()&&celsAtivos(c).length>=2;b.style.display=ver?'flex':'none';if(!ver)return;
+  const st=_sinc.estado;b.className='hb sinctopo '+st;b.innerHTML=ic(st==='off'?'alert':st==='sinc'?'repeat':'cloud',20)+(st==='ok'?'<i></i>':'');
+  b.setAttribute('aria-label',st==='off'?'Sem sincronizar: as mudanças esperam a internet':st==='sinc'?'Sincronizando com os outros celulares':'Sincronizado com os outros celulares')}
+// Roda uma sincronização. op.escolha (primeira vez com dados dos dois lados): 'juntar' | 'drive' | 'cel'
+async function sincronizar(op={}){
+  if(!sincPossivel())return{ok:false,motivo:'desligada'};
+  if(_sinc.rodando){_sinc.deNovo=true;return{ok:false,motivo:'rodando'}}
+  if(!op.escolha&&!op.forcar&&ocupada()){sincDepois(5000);return{ok:false,motivo:'ocupada'}}
+  let c=cfgSinc();if(c.pendente&&!op.escolha)return{ok:false,motivo:'pendente'};
+  _sinc.rodando=true;sinalSinc('sinc');const D=driveS(),eu=esteCel();let res={ok:false};
+  try{
+    for(let tentativa=0;tentativa<4;tentativa++){sincEtapa(1);
+      const arqs=(await D.listar()).filter(a=>a.nome===ARQ_SINC),arq=arqs[0]||null;
+      let rem=null,ver='';if(arq)ver=await D.versao(arq.id);
+      // nada mudou no Drive nem aqui desde a última vez: não baixa o arquivo
+      {const c0=cfgSinc(),ib0=infoBaseSinc(),b0=ib0&&ib0.db;if(arq&&arqs.length===1&&!op.escolha&&ver&&c0.ver===ver&&b0&&!ib0.antes&&igual(b0,db)&&!c0.tirados&&Date.now()-((c0.cels||{})[eu.id]||{visto:0}).visto<6*36e5){res={ok:true,recebidas:0,conflitos:0,igual:true};
+        c0.ultimo=c0.ultimoOk=Date.now();delete c0.erro;gravarCfgSinc(c0);break}}
+      sincEtapa(2);if(arq){try{rem=JSON.parse(await D.ler(arq.id))}catch(e){rem=null}}
+      for(const x of arqs.slice(1)){try{const o=JSON.parse(await D.ler(x.id));if(o&&o.db)rem=rem&&rem.db?{...rem,db:juntarSinc({},rem.db,o.db,rem.t||{},o.t||{}).db}:o}catch(e){}}// dois celulares criaram ao mesmo tempo
+      const local=JSON.parse(JSON.stringify(db)),localTxt=JSON.stringify(db);let base=baseSinc();const TL=horasSinc(),TR=rem&&rem.t||{};
+      {const ib=infoBaseSinc();// a última gravação deste celular foi coberta por outro (gravaram juntos): junta de novo a partir de onde ela partiu
+        if(ib&&ib.escrito&&ib.antes&&rem&&rem.db&&rem.id&&rem.id!==ib.escrito&&!(rem.hist||[]).includes(ib.escrito))base=ib.antes}
+      if(!rem||!rem.db){// ninguém sincronizou ainda nesta conta: este celular cria o arquivo
+        if(!temDadosLocais()&&!base){res={ok:true,nada:true};break}
+        base=local}
+      else if(!base&&!op.escolha){
+        if(!temDadosLocais()){op={...op,escolha:'drive',vazio:true}}
+        else if(igual({...local,log:undefined},{...rem.db,log:undefined}))base=rem.db;
+        else{c=cfgSinc();c.pendente={em:Date.now(),de:nomeOutroSinc(rem,eu),n:(rem.db.dividas||[]).length};gravarCfgSinc(c);
+          quandoDestravado(()=>primeiraVezSinc());res={ok:false,motivo:'pendente'};break}}
+      let novo,conf=[];
+      if(op.escolha==='drive'&&rem&&rem.db)novo=clonar(rem.db);
+      else if(op.escolha==='cel')novo=local;
+      else{const r=juntarSinc(op.escolha==='juntar'?{}:base,local,rem&&rem.db?rem.db:local,TL,TR);novo=clonar(r.db);conf=r.conflitos}// cópia: o resultado reaproveita pedaços do "local"
+      const nomeR=nomeOutroSinc(rem,eu);
+      if(conf.length&&!op.escolha)registrarConflitos(novo,conf,eu.nome,nomeR);
+      // horas: as dos dois lados, sem as muito antigas
+      const T={},lim=Date.now()-DIAS_T_SINC*864e5;[TL,TR].forEach(x=>{for(const k in x)if(x[k]>lim&&(!T[k]||x[k]>T[k]))T[k]=x[k]});
+      c=cfgSinc();const cels={...(rem&&rem.cels||{})};(c.tirados||[]).forEach(id=>{if(id!==eu.id)delete cels[id]});cels[eu.id]={nome:eu.nome,visto:Date.now()};
+      const pacote={v:1,id:uid(),hist:rem?[rem.id,...(rem.hist||[])].filter(Boolean).slice(0,40):[],em:Date.now(),por:eu.id,cels,t:T,db:novo};let verNova=ver;
+      const precisa=!rem||!igual(novo,rem.db)||!rem.cels||!rem.cels[eu.id]||Date.now()-(rem.cels[eu.id].visto||0)>6*36e5||(c.tirados||[]).some(id=>rem.cels&&rem.cels[id]);
+      if(precisa&&arq&&await D.versao(arq.id)!==ver)continue;// outro celular gravou no meio: lê de novo
+      if(JSON.stringify(db)!==localTxt)continue;// a pessoa mudou algo enquanto isso: junta de novo
+      sincEtapa(3);
+      // Primeiro aplica e anota aqui (com a assinatura da gravação), depois grava no Drive. Se o app for fechado no meio
+      // (o pop-up da bolha, o Android em segundo plano), a próxima rodada sabe de onde partir e nada conta duas vezes.
+      const chegou=caminhosMudados(local,novo,'',[]).filter(p=>!p.startsWith('/log')).map(p=>p.split('/').slice(0,3).join('/'));
+      const n=new Set(chegou).size;
+      if(n||!igual(local,novo)){_sincAplicando=true;try{db=novo;salvar()}finally{_sincAplicando=false}if(!MODO_POPUP&&!ocupada()){const y=scrollY;render();scrollTo(0,y)}}
+      gravarBaseSinc(novo,precisa&&rem&&rem.db?{escrito:pacote.id,antes:rem.db}:null);try{LS_.setItem(CHAVE_SINC_T,JSON.stringify(T))}catch(e){}
+      if(precisa){
+        if(arq){await D.atualizar(arq.id,JSON.stringify(pacote));verNova=await D.versao(arq.id)}
+        else{const id=await D.criar(ARQ_SINC,JSON.stringify(pacote));verNova=id?await D.versao(id):''}
+        for(const x of arqs.slice(1))await D.apagar(x.id).catch(()=>{})}
+      c=cfgSinc();delete c.pendente;c.cels=cels;c.ver=verNova;c.ultimo=c.ultimoOk=Date.now();delete c.erro;if(c.tirados&&!(c.tirados||[]).some(id=>cels[id]))delete c.tirados;gravarCfgSinc(c);
+      if(MODO_POPUP){}// o pop-up mostra o próprio andamento
+      else if(op.vazio&&n)toast(`Seus dados chegaram do ${nomeR}`);
+      else if(n&&!op.escolha)toast(`${n>1?`Chegaram ${n} mudanças`:'Chegou 1 mudança'} do ${nomeR}`,{txt:'Ver',fn:()=>irLimpo('historico')});
+      if(conf.length&&!op.escolha&&!MODO_POPUP)setTimeout(()=>toast(conf.length>1?'Algumas coisas mudaram nos dois celulares: veja no Histórico':'Uma coisa mudou nos dois celulares: veja no Histórico',{txt:'Ver',fn:()=>irLimpo('historico')}),3800);
+      res={ok:true,recebidas:n,conflitos:conf.length};break}
+    if(!res.ok&&!res.motivo&&!res.nada)res={ok:false,motivo:'concorrencia'};
+    sinalSinc(res.ok||res.motivo==='pendente'?'ok':'off');
+  }catch(e){c=cfgSinc();c.ultimo=Date.now();c.erro=e.offline?'offline':String(e.message||e).slice(0,120);gravarCfgSinc(c);sinalSinc('off');res={ok:false,erro:c.erro}}
+  finally{_sinc.rodando=false;if(_sinc.deNovo){_sinc.deNovo=false;sincDepois(800)}}
+  return res}
+// Primeira vez neste celular, com dados aqui e outros no Drive (de outro celular da mesma conta)
+function primeiraVezSinc(){const c=cfgSinc();if(!c.pendente)return;
+  const p=c.pendente,nd=db.dividas.length;
+  abrirModal({titulo:'Este celular e o Drive têm dados diferentes',okTxt:'',cancelTxt:'Decidir depois',
+    corpo:`<div class="lbl" style="margin:0 0 4px;line-height:1.5">Sua conta já é usada em outro celular (${esc(p.de)}). Escolha como ficam os dados nos dois.</div>
+    <div class="lbl" style="margin:0 0 6px">Neste celular: <b style="color:var(--tx)">${nd} dívida${nd===1?'':'s'}</b> · No Drive: <b style="color:var(--tx)">${p.n} dívida${p.n===1?'':'s'}</b></div>
+    <button class="opc" id="svJuntar">${ic('merge',22)}<span><b>Juntar os dois (sugerido)</b><small>Fica tudo dos dois lados. Se houver dívidas repetidas, o app mostra para você escolher.</small></span></button>
+    <button class="opc" id="svDrive">${ic('cloud',22)}<span><b>Usar só os do Drive</b><small>Os deste celular ficam salvos numa cópia.</small></span></button>
+    <button class="opc" id="svCel">${ic('phone',22)}<span><b>Usar só os deste celular</b><small>Substituem os do Drive. O outro celular recebe estes.</small></span></button>`,
+    aoAbrir(){document.getElementById('mOk').style.display='none';document.getElementById('modal').onclick=null;
+      document.getElementById('mCancelar').onclick=()=>{fecharModal();toast('Enquanto não escolher, este celular não sincroniza')};
+      const vai=async(esc2)=>{fecharModal();
+        if(esc2!=='juntar'){const P=pb();if(P){try{await P.gravar({uri:cfgBackup().uri,nome:'antes-de-sincronizar-'+nomeBackup().slice(7),texto:JSON.stringify(db,null,1)})}catch(e){}}}
+        const r=await sincronizar({escolha:esc2});
+        if(r.ok){toast(esc2==='juntar'?'Pronto: os dois celulares estão juntos':esc2==='drive'?'Pronto: dados trazidos do outro celular':'Pronto: o outro celular recebe estes dados');if(esc2==='juntar')setTimeout(repetidasSinc,1200)}
+        else toast(r.erro==='offline'?'Sem internet. Tente de novo quando conectar.':'Não foi possível sincronizar agora. Tente de novo.')};
+      document.getElementById('svJuntar').onclick=()=>vai('juntar');document.getElementById('svDrive').onclick=()=>vai('drive');document.getElementById('svCel').onclick=()=>vai('cel')}})}
+// Depois de juntar: dívidas iguais (mesma pessoa, banco, nome, valor, parcelas e início) cadastradas nos dois celulares
+function repetidasSinc(){const g=new Map();db.dividas.forEach(d=>{const k=[d.devedor,d.lojaId,d.desc||'',d.valor,d.parcelas,d.inicio,!!d.recorrente].join('|');if(!g.has(k))g.set(k,[]);g.get(k).push(d)});
+  const reps=[...g.values()].filter(x=>x.length>1);if(!reps.length)return;
+  const sobra=reps.map(x=>x.slice().sort((a,b)=>(b.pagas||0)-(a.pagas||0)||(a.criado||0)-(b.criado||0)).slice(1)).flat();
+  abrirModal({titulo:sobra.length>1?`${sobra.length} dívidas repetidas`:'1 dívida repetida',okTxt:sobra.length>1?'Tirar as repetidas':'Tirar a repetida',cancelTxt:'Manter todas',
+    corpo:`<div class="lbl" style="line-height:1.5;margin:0 0 6px">Estas estavam cadastradas nos dois celulares. Fica uma de cada (a que tem mais parcelas pagas).</div>${reps.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--bd)"><b>${nomeDivida(x[0])}</b><div class="lbl" style="margin:0">${esc(x[0].devedor)} · ${brl(x[0].valor)} · ${x.length} vezes</div></div>`).join('')}`,
+    aoOk(){const ids=sobra.map(d=>d.id);acao('divida',`Repetidas tiradas ao juntar os celulares (${ids.length})`,{d:ids},()=>{db.dividas=db.dividas.filter(d=>!ids.includes(d.id))});salvar();render();toast('Repetidas tiradas')}})}
+// Meus dados: o cartão da sincronização (com a conta conectada)
+function blocoSinc(){if(!contaGoogle()||!(googlePronto()||window.__driveFalso))return'';const c=cfgSinc(),eu=esteCel(),cs=celsAtivos(c);
+  const hr=ms=>new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const st=!c.on?'Desligada: este celular não envia nem recebe.':c.pendente?'':c.erro==='offline'?`<span style="color:#EF9F27">Sem internet: as mudanças esperam e vão quando a conexão voltar.</span>`
+    :c.erro?`<span style="color:#EF9F27">Não sincronizou da última vez. Tente "Sincronizar agora".</span>`:c.ultimoOk?`<span style="color:var(--ok)">Sincronizado ${quandoBk(c.ultimoOk).replace(/^Hoje, /,'às ').replace(/^Ontem/,'ontem')}</span>`:'Ainda não sincronizou.';
+  const velho=c.on&&cs.length>=2&&c.ultimoOk&&Date.now()-c.ultimoOk>3*864e5;
+  return`<div class="card" style="margin:0 0 14px"><div class="sw"><div><div class="t">Sincronizar os celulares</div><div class="s">O que você lança aqui aparece nos outros celulares com esta conta, e o contrário também.</div></div><button class="mini${c.on?' ok':''}" id="mdSinc" style="flex:none" aria-pressed="${!!c.on}">${c.on?'Ligada':'Desligada'}</button></div>
+    ${c.pendente?`<button class="tslink" id="mdSincPend" style="padding:0;margin-top:8px;color:#EF9F27">Escolha como ficam os dados deste celular e do outro</button>`:`<div class="lbl" style="margin:8px 0 0">${st}</div>`}
+    ${velho?`<div class="faixaam" style="margin-top:8px;padding:8px 10px;font-size:13px">${ic('alert',15)} Há mais de 3 dias sem sincronizar. Confira a internet.</div>`:''}
+    ${c.on&&!c.pendente?`<button class="btn sec" id="mdSincAgora" style="margin:10px 0 0">Sincronizar agora</button>`:''}
+    ${cs.length?`<div class="lbl" style="margin:12px 0 2px;color:var(--tx)"><b>Celulares nesta conta</b></div>${cs.sort((a,b)=>(b.id===eu.id)-(a.id===eu.id)||b.visto-a.visto).map(x=>`<div class="row" style="padding:7px 0"><div class="grow"><div class="t" style="font-size:14px">${ic('phone',15)} ${esc(x.nome)}${x.id===eu.id?' <span class="lbl" style="margin:0">(este)</span>':''}</div><div class="s">${x.id===eu.id?'agora':'visto '+quandoBk(x.visto).toLowerCase()}</div></div>${x.id===eu.id?'':`<button class="mini" data-tirarcel="${esc(x.id)}" aria-label="Tirar ${esc(x.nome)} da lista">Tirar</button>`}</div>`).join('')}`:''}</div>`}
+function ligarSinc(){const $=id=>document.getElementById(id);
+  if($('mdSinc'))$('mdSinc').onclick=()=>{const c=cfgSinc();c.on=!c.on;gravarCfgSinc(c);fecharModal();meusDados();sinalSinc();if(c.on)sincDepois(300);toast(c.on?'Sincronização ligada':'Sincronização desligada neste celular')};
+  if($('mdSincPend'))$('mdSincPend').onclick=()=>{fecharModal();primeiraVezSinc()};
+  if($('mdSincAgora'))$('mdSincAgora').onclick=async()=>{const b=$('mdSincAgora');b.disabled=true;b.textContent='Sincronizando…';const r=await sincronizar({forcar:true});// forcar: a própria janela Meus dados conta como "ocupada"
+    toast(r.ok?(r.recebidas?`Sincronizado: ${r.recebidas} mudança${r.recebidas>1?'s':''} recebida${r.recebidas>1?'s':''}`:'Sincronizado'):r.erro==='offline'?'Sem internet agora':r.motivo==='ocupada'?'Tente de novo em instantes':'Não foi possível sincronizar agora');
+    if(document.getElementById('mdSincAgora')){fecharModal();meusDados()}};
+  document.querySelectorAll('[data-tirarcel]').forEach(b=>b.onclick=()=>{const c=cfgSinc();c.tirados=[...new Set([...(c.tirados||[]),b.dataset.tirarcel])];if(c.cels)delete c.cels[b.dataset.tirarcel];gravarCfgSinc(c);fecharModal();meusDados();sinalSinc();sincDepois(500);toast('Celular tirado da lista. Se ele ainda usar esta conta, volta a aparecer.')})}
 // Tenta o Drive. Devolve 'ok', 'cheio' (Drive sem espaço) ou 'pendente' (sem internet/outro erro: tenta de novo depois).
 async function backupDrive(nome,txt,guarda){
   try{await drive.gravar(nome,txt);
-    try{const l=(await drive.listar()).filter(a=>RX_BK.test(a.nome)).sort((a,b)=>b.nome.localeCompare(a.nome));for(const a of l.slice(guarda))await drive.apagar(a.id)}catch(e){}
+    try{const l=(await drive.listar()).filter(a=>RX_BK.test(a.nome)&&doCelular(a.nome)).sort((a,b)=>b.nome.localeCompare(a.nome));for(const a of l.slice(guarda))await drive.apagar(a.id)}catch(e){}
     return'ok'}
   catch(e){return e.cheio?'cheio':'pendente'}}
 var _bkRodando=false;
@@ -5095,6 +5325,28 @@ window.popupDeNovo=()=>{if(MODO_POPUP)iniciarPopup()};
 function ppPor(){const c=document.querySelector('#pp .ppc');if(!c)return;const H=innerHeight,h=c.offsetHeight,y=_pp.y>0?_pp.y:H*.35;
   c.style.top=Math.max(12,Math.min(H-h-12,y-56))+'px';if(_pp.esq){c.style.left='12px';c.style.right=''}else{c.style.right='12px';c.style.left=''}}
 addEventListener('resize',()=>{if(MODO_POPUP)ppPor()});
+// v1.29: com outro celular na conta, o pop-up envia na hora e só fecha quando terminar, mostrando as etapas.
+// Se demorar, a pessoa pode fechar: o app anota antes de enviar, e o envio termina quando ele for aberto.
+var _ppEnviando=false,_ppSujo=false;
+function ppPodeSinc(){const c=cfgSinc();return!!contaGoogle()&&c.on&&!c.pendente&&!!baseSinc()&&celsAtivos(c).length>=2&&(!!window.__driveFalso||googlePronto()&&!!plugin('TokenGoogle'))}// sem o módulo do token, deixa para o app
+async function ppEnviar(t0){
+  const fim=ms=>{clearTimeout(_ppT);_ppT=setTimeout(ppFechar,Math.max(ms,4000-(Date.now()-t0)))};// fica no mínimo os 4 s de antes (dá tempo do Desfazer)
+  if(_ppEnviando){_ppSujo=true;return}
+  if(!ppPodeSinc()){fim(0);return}
+  const box=document.querySelector('#pp .ppc');if(!box)return;
+  let el=document.getElementById('ppSinc');if(!el){el=document.createElement('div');el.id='ppSinc';box.appendChild(el)}
+  const eu=esteCel(),o=celsAtivos().filter(x=>x.id!==eu.id).sort((a,b)=>(b.visto||0)-(a.visto||0))[0],outro=esc(o?o.nome:'outro celular');
+  const mostra=(pct,txt,cls='')=>{el.className='ppsinc '+cls;el.innerHTML=`<div class="ppsb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><div class="ppst" aria-live="polite">${txt}</div>`;ppPor()};
+  if(navigator.onLine===false){mostra(100,`Sem internet: vai para o ${outro} quando você abrir o app`,'off');fim(2500);return}
+  const ET={1:[25,'Conferindo o Drive…'],2:[55,`Trazendo as mudanças do ${outro}…`],3:[85,`Enviando para o ${outro}…`]};
+  clearTimeout(_ppT);_ppEnviando=true;mostra(8,'Preparando o envio…');_sincAoEtapa=k=>{if(ET[k])mostra(ET[k][0],ET[k][1])};
+  const lento=setTimeout(()=>{if(el.isConnected&&!el.querySelector('.pplento'))el.insertAdjacentHTML('beforeend','<div class="ppst pplento" style="display:block">Está demorando. Pode fechar no ✕: o envio termina quando você abrir o app.</div>')},20000);
+  let r=null;
+  try{do{_ppSujo=false;_sincNoPopup=true;try{r=await sincronizar({forcar:true})}finally{_sincNoPopup=false}}while(_ppSujo&&r&&r.ok)}
+  catch(e){r={ok:false}}
+  finally{clearTimeout(lento);_sincAoEtapa=null;_ppEnviando=false}
+  if(r&&r.ok){mostra(100,`✓ Enviado para o ${outro}`,'ok');fim(1200)}
+  else{mostra(100,`${r&&r.erro==='offline'?'Sem internet':'Não deu agora'}: vai para o ${outro} quando você abrir o app`,'off');fim(2500)}}
 function ppMostrar(k,pf){
   let pp=document.getElementById('pp');if(!pp){pp=document.createElement('div');pp.id='pp';document.body.appendChild(pp)}
   pp.onclick=e=>{if(e.target===pp)ppFechar()};pp._ini=pp._calc=null;
@@ -5196,8 +5448,8 @@ function ppMostrar(k,pf){
   const ok=$('ppOk');if(ok)ok.onclick=()=>{const r=lista?fazer([...sel]):fazer();if(!r)return;try{LS_.setItem('cobrancas_popup','1')}catch(e){}ppGravar();if(document.activeElement)document.activeElement.blur();
     pp.querySelector('.ppc').innerHTML=`<div class="ppm"><i>D</i>Domicash<button class="ppx" id="ppX" aria-label="Fechar">✕</button></div><div class="ppfeito"><span class="ok">✓</span><div class="grow"><b>Registrado</b><div class="pps" style="margin:2px 0 0">${esc(r.msg)}</div></div><button class="chip" id="ppDesf">Desfazer</button></div>`;
     $('ppX').onclick=ppFechar;ppPor();
-    $('ppDesf').onclick=()=>{clearTimeout(_ppT);r.desf();ppGravar();pp.querySelector('.ppfeito').innerHTML='<div class="pps" style="margin:4px 2px">Desfeito. Nada foi registrado.</div>';_ppT=setTimeout(ppFechar,1500)};
-    _ppT=setTimeout(ppFechar,4000)};
+    $('ppDesf').onclick=()=>{clearTimeout(_ppT);r.desf();ppGravar();pp.querySelector('.ppfeito').innerHTML='<div class="pps" style="margin:4px 2px">Desfeito. Nada foi registrado.</div>';ppEnviar(Date.now()-2500)};
+    ppEnviar(Date.now())};
   ppPor();setTimeout(ppPor,60)}
 if(MODO_POPUP){
   (function(){const A=plugin('App');if(A)A.addListener('backButton',()=>ppFechar())})();
@@ -5221,6 +5473,11 @@ ofertarRestauracao().then(achou=>{if(!achou&&!db.dividas.length&&!guiaEstado().b
 backupAutoDepois();
 // backup automático também ao sair do app e ao voltar para ele
 (function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{if(isActive)backupAutoDepois();else backupAuto(false).catch(()=>{})})})();
+// v1.29: sincronização com os outros celulares da conta: ao abrir, ao voltar, ao sair, quando a internet volta e a cada 15 s com o app na frente
+sinalSinc();sincDepois(1500);
+(function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{sincDepois(isActive?900:0)})})();
+addEventListener('online',()=>sincDepois(500));
+setInterval(()=>{if(document.visibilityState==='visible')sincDepois(0)},15e3);// 15 s: o Guia promete "em poucos segundos"; sem mudança, só pergunta a versão ao Drive
 }// fim do app principal (o pop-up da bolha não roda o que está acima)
 </script>
 <script>

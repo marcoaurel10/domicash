@@ -31,7 +31,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
 <div class="wrap">
 <header>
   <div class="logo" aria-hidden="true">D</div>
-  <div><h1>Política de Privacidade</h1><p class="sub">Domicash · Aurothon Studio · Vigente desde 23 de novembro de 2026 · <a href="termos.html">Termos de Uso</a></p></div>
+  <div><h1>Política de Privacidade</h1><p class="sub">Domicash · Aurothon Studio · Vigente desde 23 de novembro de 2026 · Atualizada em dezembro de 2026 · <a href="termos.html">Termos de Uso</a></p></div>
 </header>
 
 <div class="resumo">
@@ -39,6 +39,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
   <ul>
     <li>Seus dados ficam <b>no seu celular</b>. Nós não temos servidor e não recebemos nenhuma informação sua.</li>
     <li>Se você entrar com a conta do Google, o backup vai para uma <b>pasta oculta do app no seu próprio Google Drive</b>. O app não vê seus outros arquivos.</li>
+    <li>Com a mesma conta do Google em mais de um celular, os dados ficam iguais nos dois <b>por essa mesma pasta do seu Drive</b>. Eles não passam por nenhum servidor nosso.</li>
     <li>A assinatura do <b>Domicash Pro</b> é paga pelo <b>Google Play</b>. Nós não recebemos os dados do seu cartão nem do seu pagamento.</li>
     <li>Não há anúncios, rastreamento, venda ou compartilhamento de dados.</li>
   </ul>
@@ -68,9 +69,15 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
 <table>
   <tr><th>Informação</th><th>Para que é usada</th></tr>
   <tr><td>Seu nome, e-mail e foto de perfil</td><td>Mostrar qual conta está conectada (Ajustes › Meus dados) e confirmar sua identidade em "Esqueci a senha" do app.</td></tr>
-  <tr><td>Acesso à pasta de dados do app no seu Google Drive (<code>drive.appdata</code>)</td><td>Salvar e restaurar os backups do Domicash. É uma pasta <b>oculta e exclusiva do app</b>: o Domicash <b>não consegue ver, abrir ou alterar seus outros arquivos</b> do Drive.</td></tr>
+  <tr><td>Acesso à pasta de dados do app no seu Google Drive (<code>drive.appdata</code>)</td><td>Salvar e restaurar os backups do Domicash e manter iguais os celulares que usam a mesma conta. É uma pasta <b>oculta e exclusiva do app</b>: o Domicash <b>não consegue ver, abrir ou alterar seus outros arquivos</b> do Drive.</td></tr>
 </table>
 <p>Os backups vão <b>direto do seu celular para o seu Drive</b>, sem passar por nenhum servidor nosso. Você pode desconectar a conta a qualquer momento em Ajustes › Meus dados.</p>
+<p><b>Celulares com a mesma conta (sincronização):</b> com a conta conectada, o app guarda nessa pasta oculta um arquivo com uma cópia dos seus dados, sempre atualizada. Os outros celulares com a mesma conta leem esse arquivo para mostrar o que você lançou em qualquer um deles. Junto vão:</p>
+<ul>
+  <li>o <b>modelo de cada celular</b> (por exemplo, "Samsung SM-N975F") e um código sorteado pelo app, para mostrar a lista "Celulares nesta conta";</li>
+  <li>a hora em que cada coisa mudou, para saber qual mudança é a mais recente quando a mesma coisa é alterada em dois celulares.</li>
+</ul>
+<p>Isso acontece só entre os seus celulares e o seu Drive. Para parar, toque em "Desligada" em Ajustes › Meus dados › Sincronizar os celulares, ou saia da conta do Google. Os dados que já estão em cada celular continuam nele.</p>
 <p>O uso das informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
 
 <h2>4. Domicash Pro (assinatura)</h2>
@@ -85,7 +92,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
 <h2>5. Backups</h2>
 <ul>
   <li><b>No celular:</b> o app pode salvar cópias em <code>Documentos › Domicash</code>, ou na pasta que você escolher.</li>
-  <li><b>No Google Drive:</b> se você entrar com a conta do Google, como descrito acima.</li>
+  <li><b>No Google Drive:</b> se você entrar com a conta do Google, como descrito acima. O nome de cada backup leva 4 letras do celular que o fez, para um celular não apagar os backups do outro.</li>
   <li><b>Backup do Android:</b> o próprio Android pode incluir os dados do app no backup da sua conta Google, se essa opção estiver ligada nas configurações do seu celular.</li>
   <li><b>Envio manual:</b> quando você toca em "Enviar backup", "Compartilhar resumo" ou "Cobrar pelo WhatsApp", o conteúdo vai para o app que <b>você</b> escolher (WhatsApp, e-mail etc.).</li>
 </ul>
@@ -98,7 +105,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
   <tr><td>Sobrepor a outros apps (se você ligar a bolha flutuante)</td><td>Desenhar a bolha do Domicash por cima dos outros apps, com o livre do mês, as contas atrasadas e os atalhos. Ela lê o mesmo resumo dos widgets, guardado só no aparelho; os valores aparecem escondidos até você tocar em "Mostrar" e, com o bloqueio do app ligado, não aparecem. Enquanto a bolha está na tela, o Android exige uma notificação fixa. Nada é enviado para fora do aparelho, e você desliga quando quiser.</td></tr>
   <tr><td>Digital ou bloqueio de tela</td><td>Bloquear o app. A verificação é feita pelo Android: <b>o Domicash nunca tem acesso à sua digital</b>.</td></tr>
   <tr><td>Arquivos (pasta escolhida)</td><td>Salvar e ler os backups na pasta que você escolher.</td></tr>
-  <tr><td>Internet</td><td>Usada apenas para o login do Google, o backup no seu Drive (se você ativar) e para consultar no Google Play a situação da assinatura Pro.</td></tr>
+  <tr><td>Internet</td><td>Usada apenas para o login do Google, o backup no seu Drive (se você ativar), a sincronização entre os seus celulares pelo seu Drive e para consultar no Google Play a situação da assinatura Pro.</td></tr>
 </table>
 
 <h2>7. O que não fazemos</h2>
@@ -121,7 +128,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
 <li><b>Apagar do celular:</b> desinstale o app ou limpe os dados dele nas configurações do Android. Os backups em <code>Documentos › Domicash</code> podem ser apagados pelo gerenciador de arquivos.</li>
   <li><b>Passo a passo para excluir a conta e os dados:</b> <a href="excluir-dados.html">Excluir sua conta e seus dados</a>.</li>
   <li><b>Assinatura e pagamentos:</b> o histórico de compras e a forma de pagamento ficam na sua conta Google, em Play Store › Pagamentos e assinaturas.</li>
-  <li><b>Apagar do Google Drive:</b> no Drive pela web, abra Configurações › Gerenciar apps › Domicash › "Excluir dados ocultos do app". Também pode remover o acesso em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+  <li><b>Apagar do Google Drive:</b> no Drive pela web, abra Configurações › Gerenciar apps › Domicash › "Excluir dados ocultos do app". Isso apaga os backups e a cópia usada para sincronizar os celulares; cada celular continua com os dados que já tem. Também pode remover o acesso em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
 </ul>
 
 <h2>10. Crianças</h2>
@@ -133,7 +140,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
 <h2>12. Contato</h2>
 <p>Dúvidas sobre privacidade: <a href="mailto:aurothon.studio@gmail.com">aurothon.studio@gmail.com</a></p>
 
-<footer>Domicash · Aurothon Studio · Política de Privacidade · atualizada em 06/12/2026 (inclui a bolha flutuante) · <a href="termos.html">Termos de Uso</a></footer>
+<footer>Domicash · Aurothon Studio · Política de Privacidade · atualizada em 08/12/2026 (inclui a sincronização entre celulares) · <a href="termos.html">Termos de Uso</a></footer>
 </div>
 </body>
 </html>
