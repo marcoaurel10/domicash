@@ -303,18 +303,26 @@ body{overflow-x:clip}
 .dz-meses{display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:22px;padding-bottom:24px}
 .dz-meses div{flex:1;position:relative;border-radius:8px 8px 3px 3px;min-height:4px;background:linear-gradient(180deg,var(--verde),var(--verde2,#2D6A3E));transition:height .6s cubic-bezier(.2,.8,.2,1)}
 .dz-meses div.q{background:linear-gradient(180deg,var(--ouro,#E2B04A),#9c7424)}.dz-meses span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--tx2)}
-.dz-pin{display:grid;grid-template-columns:1fr 300px;gap:56px}
-.dz-fixo{align-self:start;position:sticky;top:110px;height:calc(100vh - 140px);display:grid;place-items:center;align-content:center;gap:14px}
-.dz-cel{position:relative;width:270px;aspect-ratio:1/2}.dz-cel img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:30px;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}.dz-cel img.on{opacity:1}
-.dz-pontos{display:flex;gap:7px;justify-content:center}.dz-pontos i{width:8px;height:8px;border-radius:5px;background:var(--bd);transition:.3s}.dz-pontos i.on{background:var(--verde);width:22px}
-.dz-passo{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .4s}.dz-passo.on{opacity:1}
-.dz-passo h3{font-size:clamp(26px,3.6vw,40px);margin:6px 0 10px;line-height:1.15}.dz-num{color:var(--verde);font-weight:700;font-size:14px}.dz-mini{display:none}
+.vt{display:grid;grid-template-columns:1fr 250px;gap:56px;align-items:center}
+.vt-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vt-item{position:relative;display:block;width:100%;text-align:left;font:inherit;color:var(--tx);background:none;border:0;border-radius:16px;padding:12px 16px 14px;cursor:pointer;overflow:hidden;transition:background .3s}
+.vt-item:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}.vt-item.on{background:var(--card)}
+.vt-num{display:block;color:var(--verde);font-weight:700;font-size:13px}.vt-item b{display:block;font-size:clamp(17px,1.9vw,21px);line-height:1.25}
+.vt-tx{display:block;color:var(--tx2);font-size:15px;max-height:0;opacity:0;transition:max-height .4s,opacity .4s,margin .4s}.vt-item.on .vt-tx{max-height:80px;opacity:1;margin-top:3px}
+.vt-barra{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--verde),var(--ouro,#E2B04A))}.vt.gira .vt-item.on .vt-barra{animation:vtEnche 4.5s linear forwards}
+@keyframes vtEnche{to{width:100%}}
+/* celular no formato de um S24 Ultra: cantos quase retos, borda preta fina, câmera em furo e moldura de titânio */
+.ultra{position:relative;width:100%;max-width:250px;margin:0 auto;padding:5px;border-radius:22px;background:#060708;box-shadow:var(--sombra),0 0 0 2px #5d5f62,0 0 0 3px #2b2c2e}
+.ultra::before,.ultra::after{content:"";position:absolute;right:-5px;width:3px;border-radius:0 2px 2px 0;background:#5d5f62}.ultra::before{top:21%;height:9%}.ultra::after{top:33%;height:5%}
+.ultra-tela{position:relative;border-radius:17px;overflow:hidden;aspect-ratio:9/19.5;background:#000}
+.ultra-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}.ultra-tela img.on{opacity:1}
+.ultra-cam{position:absolute;top:1.6%;left:50%;width:4.2%;aspect-ratio:1;border-radius:50%;background:#050505;box-shadow:0 0 0 1px #1d1f22;transform:translateX(-50%);z-index:2}
 .dz-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.dz-nums div{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;text-align:center}
 .dz-nums b{display:block;font-size:40px;font-weight:800;color:var(--verde)}.dz-nums span{color:var(--tx2);font-size:14px}
 .rec{position:relative;overflow:hidden;transition:transform .3s,border-color .3s}.rec:hover{transform:translateY(-5px);border-color:var(--verde)}
 .rec::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(63,164,99,.18),transparent 45%);opacity:0;transition:opacity .3s}.rec:hover::after{opacity:1}
-@media(max-width:860px){.dz-simu,.dz-pin{grid-template-columns:1fr}.dz-fixo{display:none}.dz-passo{min-height:0;padding:34px 0;opacity:1}
- .dz-mini{display:block;width:220px;margin:20px auto 0;border-radius:24px;border:6px solid #050807}.dz-nums{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.dz-simu{grid-template-columns:1fr}.vt{grid-template-columns:1fr;gap:22px}.ultra{order:-1;max-width:210px}
+ .dz-nums{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.dz-trilho,.dz-rot,.heroi h1 .dz-p{animation:none!important;opacity:1;transform:none}}
 </style></head>
 <body>
@@ -497,10 +505,8 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
 <!-- TELAS -->
 <section style="padding-top:24px">
   <div class="wrap">
-    <div class="cab surge"><span class="tag">Por dentro do app</span><h2>Simples de usar, todo dia.</h2><p class="sub">Role a página: o celular troca de tela com o texto. Os nomes e valores são de exemplo.</p></div>
-    <div class="dz-pin">
-      <div class="dz-passos"><div class="dz-passo on" data-i="0"><div class="dz-num">01 · Início</div><h3>Quanto fica livre, atalhos e próximos pagamentos</h3><p class="sub">O que entra, o que sai e o que sobra, com os próximos pagamentos logo abaixo.</p><img class="dz-mini" src="img/1-inicio.jpg" alt="Tela inicial" loading="lazy"></div><div class="dz-passo" data-i="1"><div class="dz-num">02 · Visão do mês</div><h3>Saldo e dia a dia</h3><p class="sub">Saldo previsto dia a dia, para saber quando o dinheiro aperta.</p><img class="dz-mini" src="img/4-mes.jpg" alt="Visão do mês" loading="lazy"></div><div class="dz-passo" data-i="2"><div class="dz-num">03 · Contas</div><h3>Salário e para onde vai o dinheiro</h3><p class="sub">Seu salário e para onde vai cada parte dele.</p><img class="dz-mini" src="img/5-pessoal.jpg" alt="Contas pessoais" loading="lazy"></div><div class="dz-passo" data-i="3"><div class="dz-num">04 · Agenda</div><h3>Contas fora do cartão</h3><p class="sub">Academia, aluguel e o que vence fora do cartão, no dia certo.</p><img class="dz-mini" src="img/6-agenda.jpg" alt="Agenda de lembretes" loading="lazy"></div><div class="dz-passo" data-i="4"><div class="dz-num">05 · Pessoas</div><h3>Quem usa o seu cartão</h3><p class="sub">Quanto cada pessoa deve, as parcelas e quem está atrasado.</p><img class="dz-mini" src="img/2-devedores.jpg" alt="Lista de pessoas" loading="lazy"></div><div class="dz-passo" data-i="5"><div class="dz-num">06 · Ficha da pessoa</div><h3>Parcelas, placar e cobrança</h3><p class="sub">As parcelas, o placar de pontualidade e a cobrança com o Pix pronto.</p><img class="dz-mini" src="img/3-ficha.jpg" alt="Ficha de uma pessoa" loading="lazy"></div></div>
-      <div class="dz-fixo"><div class="cel dz-cel"><img class="on" src="img/1-inicio.jpg" alt="Tela inicial"><img src="img/4-mes.jpg" alt="Visão do mês"><img src="img/5-pessoal.jpg" alt="Contas pessoais"><img src="img/6-agenda.jpg" alt="Agenda de lembretes"><img src="img/2-devedores.jpg" alt="Lista de pessoas"><img src="img/3-ficha.jpg" alt="Ficha de uma pessoa"></div><div class="dz-pontos"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cab surge"><span class="tag">Por dentro do app</span><h2>Simples de usar, todo dia.</h2><p class="sub">O celular troca de tela sozinho; toque num item para ir direto. Os nomes e valores são de exemplo.</p></div>
+    <div class="vt" id="vt"><ol class="vt-lista"><li><button class="vt-item on" data-i="0" aria-pressed="true"><span class="vt-num">01 · Início</span><b>Quanto fica livre, atalhos e próximos pagamentos</b><span class="vt-tx">O que entra, o que sai e o que sobra, com os próximos pagamentos logo abaixo.</span><i class="vt-barra"></i></button></li><li><button class="vt-item" data-i="1" aria-pressed="false"><span class="vt-num">02 · Visão do mês</span><b>Saldo e dia a dia</b><span class="vt-tx">Saldo previsto dia a dia, para saber quando o dinheiro aperta.</span><i class="vt-barra"></i></button></li><li><button class="vt-item" data-i="2" aria-pressed="false"><span class="vt-num">03 · Contas</span><b>Salário e para onde vai o dinheiro</b><span class="vt-tx">Seu salário e para onde vai cada parte dele.</span><i class="vt-barra"></i></button></li><li><button class="vt-item" data-i="3" aria-pressed="false"><span class="vt-num">04 · Agenda</span><b>Contas fora do cartão</b><span class="vt-tx">Academia, aluguel e o que vence fora do cartão, no dia certo.</span><i class="vt-barra"></i></button></li><li><button class="vt-item" data-i="4" aria-pressed="false"><span class="vt-num">05 · Pessoas</span><b>Quem usa o seu cartão</b><span class="vt-tx">Quanto cada pessoa deve, as parcelas e quem está atrasado.</span><i class="vt-barra"></i></button></li><li><button class="vt-item" data-i="5" aria-pressed="false"><span class="vt-num">06 · Ficha da pessoa</span><b>Parcelas, placar e cobrança</b><span class="vt-tx">As parcelas, o placar de pontualidade e a cobrança com o Pix pronto.</span><i class="vt-barra"></i></button></li></ol><div class="ultra" aria-hidden="true"><div class="ultra-tela"><span class="ultra-cam"></span><img class="on" src="img/1-inicio.jpg" alt="Tela inicial"><img src="img/4-mes.jpg" alt="Visão do mês" loading="lazy"><img src="img/5-pessoal.jpg" alt="Contas pessoais" loading="lazy"><img src="img/6-agenda.jpg" alt="Agenda de lembretes" loading="lazy"><img src="img/2-devedores.jpg" alt="Lista de pessoas" loading="lazy"><img src="img/3-ficha.jpg" alt="Ficha de uma pessoa" loading="lazy"></div></div></div>
     </div></div>
   </div>
 </section>
@@ -685,10 +691,11 @@ function calc(){const s=+$('#iS').value,p=+$('#iP').value,f=+$('#iF').value,m=+$
  const t=Math.max(s,p+f);$('#bP').style.flexBasis=p/t*100+'%';$('#bF').style.flexBasis=f/t*100+'%';$('#bL').style.flexBasis=Math.max(l,0)/t*100+'%';
  $('#vM').textContent=m+(m>1?' meses':' mês');const mx=Math.max(s-f,1);$$('#dzMeses div').forEach((d,i)=>{const sem=i>=m,v=Math.max(s-f-(sem?0:p),0);d.style.height=Math.max(v/mx*100,2)+'%';d.classList.toggle('q',sem);d.title=NM[i]+': '+brl(v)})}
 ['iS','iP','iF','iM'].forEach(i=>$('#'+i).oninput=calc);calc();
-// celular que acompanha a rolagem
-const im=$$('.dz-cel img'),pt=$$('.dz-pontos i');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;$$('.dz-passo').forEach(p=>p.classList.toggle('on',p===e.target));im.forEach((m,j)=>m.classList.toggle('on',j===i));pt.forEach((p,j)=>p.classList.toggle('on',j===i))}),{rootMargin:'-45% 0px -45% 0px'});
-$$('.dz-passo').forEach(p=>io.observe(p));
+// lista que avança sozinha e o celular troca junto (toque: vai direto e para de girar)
+{const vt=$('#vt');if(vt){const bt=[...vt.querySelectorAll('.vt-item')],im=[...vt.querySelectorAll('.ultra-tela img')];let at=0,tm=0,parado=calmo,visto=false;
+  const vai=i=>{at=i;bt.forEach((b,j)=>{const on=j===i;b.classList.remove('on');if(on){void b.offsetWidth;b.classList.add('on')}b.setAttribute('aria-pressed',on)});im.forEach((m,j)=>m.classList.toggle('on',j===i));clearTimeout(tm);if(!parado&&visto)tm=setTimeout(()=>vai((at+1)%bt.length),4500)};
+  bt.forEach((b,j)=>b.onclick=()=>{parado=true;vt.classList.remove('gira');vai(j)});
+  new IntersectionObserver(es=>{visto=es[0].isIntersecting;vt.classList.toggle('gira',visto&&!parado);if(visto)vai(at);else clearTimeout(tm)},{threshold:.35}).observe(vt)}}
 // números que contam
 const ion=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ion.unobserve(e.target);e.target.querySelectorAll('[data-conta]').forEach(el=>{const a=+el.dataset.conta;if(calmo||!a)return;let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(a*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)})}),{threshold:.3});
 ion.observe($('.dz-nums'));
