@@ -99,6 +99,20 @@ header .ponto{position:absolute;top:8px;right:7px;width:9px;height:9px;border-ra
 @keyframes cutuca{0%,60%,100%{transform:translateX(0)}70%{transform:translateX(5px)}78%{transform:translateX(0)}86%{transform:translateX(3px)}92%{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.gaveta .sv.cutuca svg{animation:none}}
 .gaveta .bdg{margin-left:auto;background:#E24B4A;color:#fff;border-radius:10px;font-size:12px;font-weight:700;padding:1px 7px}
+.gaveta .gsec{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);padding:12px 20px 6px}
+.gaveta .gsec.lin{border-top:1px solid var(--bd);margin-top:6px;padding-top:14px}
+.gaveta .gsec:empty{padding:2px 0 0}
+.gaveta .ggrade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:2px 14px 6px}
+.gaveta .gqw{position:relative;min-width:0}
+.gaveta button.gq{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-height:86px;padding:12px;border:0;border-radius:16px;background:var(--inbg);color:var(--tx);text-align:left}
+.gaveta button.gq svg{color:var(--tx2)}
+.gaveta button.gq b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.gaveta button.gq small{font-size:12px;color:var(--tx2);line-height:1.2}
+.gaveta button.gq.on{background:var(--pri-l);color:var(--pri-tx)}
+.gaveta button.gq.on svg,.gaveta button.gq.on small{color:var(--pri-tx)}
+.gaveta button.gqs{position:absolute;top:8px;right:8px;border:0;width:30px;height:30px}
+.gaveta button.gqs svg{color:var(--pri-tx);transition:transform .25s}
+.gaveta button.gqs.aberta svg{transform:rotate(90deg)}
 .card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--pri);border-radius:3px;padding:16px;margin-bottom:16px}
 .big{font-size:26px;font-weight:700}
 .lbl{font-size:13px;color:var(--tx2);margin-bottom:4px}
@@ -715,6 +729,13 @@ html[data-barra=neutra] .vnmes .nav button{background:var(--pri-l);color:var(--p
 .vnnav button>span{display:flex;width:52px;height:30px;border-radius:999px;align-items:center;justify-content:center}
 .vnnav button.on{color:var(--pri-tx)}
 .vnnav button.on>span{background:var(--pri-l)}
+.vnnav button.casa>span{width:60px;height:34px;background:var(--pri);color:#fff;box-shadow:0 3px 10px rgba(91,79,214,.35)}
+.vnnav button.casa{color:var(--pri-tx)}
+.vnnav button.casa.on>span{background:linear-gradient(135deg,var(--pri),var(--pri-d));box-shadow:0 0 0 3px var(--pri-l),0 3px 10px rgba(91,79,214,.4)}
+.cabas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px 2px}
+.cabas::-webkit-scrollbar{display:none}
+.cabas button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx2);font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.cabas button.on{background:var(--pri-l);color:var(--pri-tx);border-color:transparent}
 .vnnav em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .vnnav .bdg{position:absolute;top:0;left:calc(50% + 6px);background:#E24B4A;color:#fff;border-radius:10px;font-size:10px;font-weight:800;padding:0 5px;line-height:16px}
 html.letra-gr .vnnav em{display:none}
@@ -801,6 +822,7 @@ const CHAVE='cobrancas_v1',CHAVE_TEMA='cobrancas_tema';
 const MESES_FUTUROS_REC=5;
 // Ícones de linha (estilo único, desenhados com traço) — ic('nome', tamanho)
 const ICONES={
+  familia:'<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M12 17.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z"/>',
   bolha:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>',
   users:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/>',
   user:'<circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>',
@@ -901,7 +923,7 @@ function carregar(){
 }
 function salvar(){if(typeof emExemplo==='function'&&emExemplo())return;// exemplo do tour: nada é gravado
   let antes=null;try{antes=LS_.getItem(CHAVE)}catch(e){}
-  LS_.setItem(CHAVE,JSON.stringify(db));if(typeof marcarSinc==='function')marcarSinc(antes);if(typeof sincDepois==='function'&&!_sincAplicando)sincDepois();if(typeof agendarDepois==='function')agendarDepois();if(typeof copiaInternaDepois==='function')copiaInternaDepois();if(typeof widgetDepois==='function')widgetDepois()}
+  LS_.setItem(CHAVE,JSON.stringify(db));if(typeof marcarSinc==='function')marcarSinc(antes);if(typeof sincDepois==='function'&&!_sincAplicando)sincDepois();if(typeof agendarDepois==='function')agendarDepois();if(typeof copiaInternaDepois==='function')copiaInternaDepois();if(typeof widgetDepois==='function')widgetDepois();if(typeof famDepois==='function')famDepois()}
 // ---- Widget na tela inicial (Pro): o app manda o resumo pronto. Com o bloqueio do app ligado, os valores ficam ocultos ----
 var _wTimer=null;
 function widgetDepois(){clearTimeout(_wTimer);_wTimer=setTimeout(atualizarWidget,1500)}
@@ -1291,10 +1313,13 @@ function infoChave(k){const[id,r]=k.split('|');const L=loja(id);return{nome:L.no
 
 // ---- Navegação: menu lateral (☰), voltar e tela inicial ----
 const SUB_AJUSTES=['lojas','cats','aparencia','lembretes','seguranca','backup'];
-const MENU=[['inicio','home','Início'],['pessoal','user','Contas'],['agenda','agenda','Agenda'],['mes','calendar','Visão do mês'],['guia','guia','Guia e novidades'],['historico','clock','Histórico'],['devedores','users','Pessoas'],['ajustes','settings','Ajustes']];
+const MENU=[['inicio','home','Início'],['pessoal','user','Contas'],['familia','familia','Família'],['agenda','agenda','Agenda'],['mes','calendar','Visão do mês'],['guia','guia','Guia e novidades'],['historico','clock','Histórico'],['devedores','users','Pessoas'],['ajustes','settings','Ajustes']];
+const SUB_FAMILIA=['familiar','famdet','famadd','famconvite'];
+const MENU_GRADE=[['pessoal','user','Contas','as suas contas'],['familia','familia','Família','vocês juntos'],['mes','calendar','Visão do mês','quanto sobra'],['agenda','agenda','Agenda','lembretes']];
+const MENU_SECOES=[['Quem me deve',['devedores']],['O app',['historico','guia','ajustes']]];
 let ultimaTela={aba:'inicio',devedor:null};
 const SUB_PESSOAL=['ganhos','renda','metas','retro','conquistas'];
-function ehSubtela(){return!!estado.devedor||SUB_AJUSTES.includes(estado.aba)||SUB_PESSOAL.includes(estado.aba)||estado.aba==='nova'||estado.aba==='jornada'||estado.aba==='pro'}
+function ehSubtela(){return!!estado.devedor||SUB_AJUSTES.includes(estado.aba)||SUB_FAMILIA.includes(estado.aba)||estado.aba==='nova'||estado.aba==='jornada'||estado.aba==='pro'}
 // v1.25.4: pela barra de baixo e pelo menu, a tela abre no mês atual e sem busca
 function irLimpo(k){estado.proxTodos=false;estado.mesP=estado.mesV=estado.mesI=mesAtual();estado.diaSel=null;estado.busca='';ir(k)}
 // O app pode ficar dias aberto em segundo plano: ao voltar (e a cada minuto), se o dia virou, a tela é refeita. Com algo aberto ou digitado, espera terminar.
@@ -1313,16 +1338,18 @@ function voltar(sair){
   if(estado.devedor){estado.devedor=null;if(!['mes','inicio'].includes(estado.aba))estado.aba='devedores'}
   else if(SUB_AJUSTES.includes(estado.aba))estado.aba='ajustes';
   else if(SUB_PESSOAL.includes(estado.aba))estado.aba='pessoal';
+  else if(estado.aba==='famdet'&&estado.famPes&&estado.famPes!=='eu'&&famMembros().some(m=>m.id===estado.famPes)){estado.famSel=estado.famPes;estado.aba='familiar'}
+  else if(SUB_FAMILIA.includes(estado.aba)){estado.famConvite=null;estado.aba='familia'}
   else if(estado.aba==='nova'){estado.editando=null;estado.prefill=null;estado.novoDev=null;estado.aba=ultimaTela.aba;estado.devedor=ultimaTela.devedor}
   else estado.aba='inicio';
   render();
 }
-function abaDoMenu(){return SUB_AJUSTES.includes(estado.aba)?'ajustes':SUB_PESSOAL.includes(estado.aba)?'pessoal':estado.devedor&&estado.aba!=='mes'&&estado.aba!=='inicio'?'devedores':estado.aba}
+function abaDoMenu(){return SUB_FAMILIA.includes(estado.aba)?'familia':SUB_AJUSTES.includes(estado.aba)?'ajustes':SUB_PESSOAL.includes(estado.aba)?'pessoal':estado.devedor&&estado.aba!=='mes'&&estado.aba!=='inicio'?'devedores':estado.aba}
 // Grupos do menu (Pessoal e Ajustes): abrem e fecham pela seta. A seta "cutuca" até a pessoa abrir o grupo uma vez.
 let _menuAb={};
 function menuVistos(){try{return JSON.parse(LS_.getItem('cobrancas_menu_aberto')||'[]')}catch(e){return[]}}
 function subsMenu(k){
-  if(k==='pessoal')return db.eu?[['pessoal','user','Minhas contas'],['ganhos','money','Meus ganhos'],['renda','pencil','Minha renda'],['metas','flag','Minhas metas'],['conquistas','trophy','Conquistas'],['retro','sparkle','Retrospectiva']]:[];
+  // v2.0: as telas de Contas viraram abas no topo da própria tela Contas (esboço Z); no menu, Contas é um botão só
   if(k==='ajustes')return[['ajustes','settings','Todos os ajustes'],...subAjustes().map(([s,i,n])=>[s,i,n])];
   return[]}
 function abrirMenu(){
@@ -1336,10 +1363,14 @@ function desenharMenu(){
       :`<div class="topo">${LOGO_SVG(40)}<span>Domicash</span></div>`)+
     // Conhecer o Pro: no topo do menu, acima de Início, separado por uma linha
     (MODO_PRO&&estadoPro()!=='pro'?`<button class="gi" data-ir="pro" style="color:#C88A1E">${ic('trophy',24)}<span>Conhecer o Pro</span></button><div style="border-top:1px solid var(--bd);margin:0 0 8px"></div>`:'')+
-    MENU.map(([k,i,n])=>{const subs=subsMenu(k),ab=!!_menuAb[k];
+    // v2.0: menu em grupos. "Meu dinheiro" em quatro botões grandes e, abaixo, seções com título (esboço D, 09/12/2026)
+    `<div class="gsec">Meu dinheiro</div><div class="ggrade">`+MENU_GRADE.map(([k,i,n,d])=>{const subs=subsMenu(k),ab=!!_menuAb[k];
+      return`<div class="gqw"><button class="gq${k===atual&&!ab?' on':''}" data-ir="${k}">${ic(i,24)}<b>${n}</b><small>${d}</small>${k==='agenda'?cadPro():''}</button>${subs.length?`<button class="sv gqs${ab?' aberta':''}${vistos.includes(k)?'':' cutuca'}" data-grupo="${k}" aria-expanded="${ab}" aria-label="Mais telas de ${n}">${ic('chevron',18)}</button>`:''}</div>`}).join('')+`</div>`+
+    MENU_GRADE.filter(([k])=>_menuAb[k]).map(([k])=>subsMenu(k).map(([s,si,sn])=>`<button class="gs${estado.aba===s?' on':''}" data-ir="${s}">${ic(si,20)}<span>${sn}</span></button>`).join('')).join('')+
+    MENU_SECOES.map(([titulo,itens])=>(titulo?`<div class="gsec${titulo==='Meu dinheiro'?'':' lin'}">${titulo==='Meu dinheiro'?'':titulo}</div>`:'')+itens.map(k=>{const [,i,n]=MENU.find(x=>x[0]===k),subs=subsMenu(k),ab=!!_menuAb[k];
       if(subs.length)return`<button class="gi${k===atual&&!ab?' on':''}" data-grupo="${k}" aria-expanded="${ab}">${ic(i,24)}<span>${n}</span><span class="sv${ab?' aberta':''}${vistos.includes(k)?'':' cutuca'}">${ic('chevron',20)}</span></button>`+
         (ab?subs.map(([s,si,sn])=>`<button class="gs${estado.aba===s?' on':''}" data-ir="${s}">${ic(si,20)}<span>${sn}</span></button>`).join(''):'');
-      return`<button class="gi${k===atual?' on':''}" data-ir="${k}">${ic(i,24)}<span>${n}</span>${k==='agenda'?cadPro():''}${k==='devedores'&&nAtr?`<span class="bdg">${nAtr}</span>`:''}${k==='guia'?(novidadesNaoLidas()?'<span class="bdg" style="background:#7F77DD">novo</span>':progressoGuia().pct<100?`<span style="margin-left:auto;font-size:12px;color:var(--tx2)">${progressoGuia().pct}%</span>`:''):''}</button>`}).join('');
+      return`<button class="gi${k===atual?' on':''}" data-ir="${k}">${ic(i,24)}<span>${n}</span>${k==='agenda'?cadPro():''}${k==='devedores'&&nAtr?`<span class="bdg">${nAtr}</span>`:''}${k==='guia'?(novidadesNaoLidas()?'<span class="bdg" style="background:#7F77DD">novo</span>':progressoGuia().pct<100?`<span style="margin-left:auto;font-size:12px;color:var(--tx2)">${progressoGuia().pct}%</span>`:''):''}</button>`}).join('')).join('');
   document.querySelectorAll('#gavPainel [data-ir]').forEach(b=>b.onclick=()=>{if(b.dataset.ir==='meus'){fecharMenu();meusDados();return}irLimpo(b.dataset.ir)});
   document.querySelectorAll('#gavPainel [data-grupo]').forEach(b=>b.onclick=()=>{const k=b.dataset.grupo;_menuAb[k]=!_menuAb[k];
     const v=menuVistos();if(!v.includes(k)){v.push(k);try{LS_.setItem('cobrancas_menu_aberto',JSON.stringify(v))}catch(e){}}desenharMenu();
@@ -1365,7 +1396,7 @@ document.getElementById('fab').onclick=()=>{
 // O + some ao rolar para baixo e volta ao rolar para cima (para não ficar sobre as informações)
 {let yAnt=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-yAnt)<6)return;
   document.getElementById('fab').classList.toggle('escondido',y>yAnt&&y>60);yAnt=y},{passive:true})}
-const TITULOS={inicio:'Início',devedores:'Pessoas',pessoal:'Contas',mes:'Visão do mês',agenda:'Agenda',guia:'Guia e novidades',ajustes:'Ajustes',lojas:'Bancos e lojas',cats:'Categorias',aparencia:'Aparência',lembretes:'Avisos e lembretes',seguranca:'Segurança',backup:'Backup',pro:'Domicash Pro',ganhos:'Meus ganhos',renda:'Minha renda',metas:'Minhas metas',retro:'Retrospectiva',conquistas:'Conquistas'};
+const TITULOS={inicio:'Início',devedores:'Pessoas',pessoal:'Contas',mes:'Visão do mês',agenda:'Agenda',guia:'Guia e novidades',ajustes:'Ajustes',lojas:'Bancos e lojas',cats:'Categorias',aparencia:'Aparência',lembretes:'Avisos e lembretes',seguranca:'Segurança',backup:'Backup',pro:'Domicash Pro',ganhos:'Meus ganhos',renda:'Minha renda',metas:'Minhas metas',retro:'Retrospectiva',conquistas:'Conquistas',familia:'Família',familiar:'Família',famdet:'Gastos detalhados',famadd:'Adicionar familiar',famconvite:'Convite'};
 
 // ---- Domicash Pro (assinatura: mensal ou anual, com 30 dias grátis pelo app) ----
 // (DEMO_PRO, MODO_PRO, PRO_DIAS_TESTE e CHAVE_PRO ficam lá em cima, antes do tema)
@@ -1400,6 +1431,7 @@ const RECURSOS_PRO={
   temas:['palette','Temas extras','Claro suave, Areia, Grafite e Azul noite.',1],
   previsao:['money','Previsão dos ganhos','A média dos seus ganhos mostra quanto deve entrar e sobrar nos próximos meses.',1],
   metas:['flag','Metas sem limite','Várias metas de juntar, meta de ganho no mês, aviso mensal e "Quero antes" para ficar livre das parcelas mais cedo. No grátis: 1 meta de juntar.',1],
+  familia:['familia','Família','Convide quem mora com você: cada um vê o do outro (do jeito que cada um deixar) e, se os dois quiserem, a renda é somada. Quem recebe o convite não precisa do Pro.',1],
   retro:['sparkle','Retrospectiva do ano','Seu ano em cartões: o que pagou, quitou, recebeu e ganhou, o mês mais folgado e o que vem pela frente.',1]};
 function proInfo(){return lerJSONLocal(CHAVE_PRO,{assinatura:null,teste:0})}
 // assinatura ativa: {plano:'anual'|'mensal', ate:ms}. No app, quem confirma é o Google Play; aqui fica a última situação conhecida
@@ -1536,19 +1568,33 @@ function render(){
   else if(estado.aba==='nova'){titulo(estado.editando?'Editar dívida':'Nova dívida');t.innerHTML=telaNova();ligarNova()}
   else if(estado.aba==='lojas'){titulo('Bancos e lojas');t.innerHTML=telaLojas();ligarLojas()}
   else if(estado.aba==='cats'){titulo('Categorias');t.innerHTML=telaCategorias();ligarCategorias()}
+  else if(estado.aba==='familia'){titulo(TITULOS.familia);t.innerHTML=telaFamilia();ligarFamilia()}
+  else if(estado.aba==='familiar'){const fm=famMembros().find(x=>x.id===estado.famSel);titulo(fm?fm.nome:'Família');t.innerHTML=telaFamiliar();ligarFamiliar()}
+  else if(estado.aba==='famdet'){titulo(TITULOS.famdet);t.innerHTML=telaFamDet();ligarFamDet()}
+  else if(estado.aba==='famadd'){titulo(TITULOS.famadd);t.innerHTML=telaFamAdd();ligarFamAdd()}
+  else if(estado.aba==='famconvite'){titulo(TITULOS.famconvite);t.innerHTML=telaFamConvite();ligarFamConvite()}
   else{titulo('Ajustes');t.innerHTML=telaAjustes();ligarAjustes()}
+  if(db.eu&&!estado.devedor&&(estado.aba==='pessoal'||SUB_PESSOAL.includes(estado.aba)))abasContas(t);
   ligarOrdem();badgeAtrasados();badgeGuia();marcaPro();visualDaTela();
   window.scrollTo(0,yR);
 }
 // ---- v1.24: barra de baixo e topo colorido ----
 // A barra de cima fica na "Cor do topo" (Aparência, verde por padrão); no Início e na Visão do mês ela continua num bloco com os números principais.
 // A barra de baixo leva às 5 telas mais usadas; nas subtelas (ficha, Nova dívida, ajustes…) ela some e o + volta para baixo.
-const BARRA_BAIXO=[['inicio','home','Início'],['mes','calendar','Mês'],['pessoal','user','Contas'],['devedores','users','Pessoas'],['agenda','agenda','Agenda']];
+// v2.0: Início no centro, com a pílula sempre visível (barra 3 do esboço)
+const CASA_CHEIA='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.3 2.7a1 1 0 0 1 1.4 0l8.6 8.6a1 1 0 0 1-.7 1.7H19v7a2 2 0 0 1-2 2h-2.5v-5.5a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2V22H7a2 2 0 0 1-2-2v-7H3.4a1 1 0 0 1-.7-1.7z"/></svg>';
+const BARRA_BAIXO=[['mes','calendar','Mês'],['pessoal','user','Contas'],['inicio','home','Início'],['devedores','users','Pessoas'],['agenda','agenda','Agenda']];
+// v2.0: abas no topo de Contas (Minhas contas, Ganhos, Renda, Metas, Conquistas, Retrospectiva)
+const ABAS_CONTAS=[['pessoal','Minhas contas'],['ganhos','Ganhos'],['renda','Renda'],['metas','Metas'],['conquistas','Conquistas'],['retro','Retrospectiva']];
+function abasContas(t){const d=document.createElement('div');d.className='cabas';d.setAttribute('role','tablist');
+  d.innerHTML=ABAS_CONTAS.map(([k,n])=>`<button role="tab" data-cab="${k}" aria-selected="${k===estado.aba}" class="${k===estado.aba?'on':''}">${n}</button>`).join('');t.prepend(d);
+  d.querySelectorAll('[data-cab]').forEach(b=>b.onclick=()=>{if(b.dataset.cab!==estado.aba)ir(b.dataset.cab)});
+  const on=d.querySelector('.on');if(on)d.scrollLeft=Math.max(0,on.offsetLeft-d.clientWidth/2+on.offsetWidth/2)}
 function visualDaTela(){
   const a=estado.aba,dev=!!estado.devedor,sub=ehSubtela(),B=document.body;
-  B.classList.toggle('vn-cor',!dev&&(a==='inicio'||a==='mes'));B.classList.toggle('vn-ini',!dev&&a==='inicio');B.classList.toggle('vn-semnav',sub);
+  B.classList.toggle('vn-cor',!dev&&(a==='inicio'||a==='mes'||['familia','familiar','famdet','famconvite'].includes(a)));B.classList.toggle('vn-ini',!dev&&a==='inicio');B.classList.toggle('vn-semnav',sub);
   const n=document.getElementById('barraBaixo'),atual=dev?'':abaDoMenu(),nAtr=devedoresAtrasados().length;
-  n.innerHTML=`<div class="bbw" id="bbw">`+BARRA_BAIXO.map(([k,i,t])=>`<button data-bb="${k}" class="${k===atual?'on':''}"${k===atual?' aria-current="page"':''}${k==='agenda'?attrPro('agenda'):''} aria-label="${t}"><span>${ic(i,22)}</span><em>${t}</em>${k==='devedores'&&nAtr?`<b class="bdg">${nAtr}</b>`:''}</button>`).join('')+`</div>`;
+  n.innerHTML=`<div class="bbw" id="bbw">`+BARRA_BAIXO.map(([k,i,t])=>`<button data-bb="${k}" class="${k===atual?'on':''}${k==='inicio'?' casa':''}"${k===atual?' aria-current="page"':''}${k==='agenda'?attrPro('agenda'):''} aria-label="${t}"><span>${k==='inicio'?CASA_CHEIA:ic(i,22)}</span><em>${t}</em>${k==='devedores'&&nAtr?`<b class="bdg">${nAtr}</b>`:''}</button>`).join('')+`</div>`;
   n.querySelectorAll('[data-bb]').forEach(b=>b.onclick=()=>{const k=b.dataset.bb;if(k===estado.aba&&!estado.devedor){scrollTo({top:0,behavior:'smooth'});return}irLimpo(k)});
 }
 // Olho do Início: esconde os valores principais (Início e Visão do mês). Fica guardado neste celular.
@@ -3790,9 +3836,11 @@ function formLembrete(l,dataPadrao){
 
 // ---- Guia e novidades: boas-vindas, tour com destaque, missões e novidades de cada versão ----
 // Estado em LS_ 'cobrancas_guia' (deste celular): {vistas:[ids], novLida:'1.6', bv:true}
-const VERSAO_APP='1.29';
+const VERSAO_APP='2.0',VERSAO_BETA=false;// true: versão de teste (selo Beta na Família); o 2.0-beta (52) foi só para o Teste interno da Play
+const versaoTxt=()=>VERSAO_APP+(VERSAO_BETA?' beta':'');
 // No Guia aparece só a 1ª (a versão atual); as anteriores ficam só como registro (o histórico completo está nas Releases e em versoes/)
 const NOVIDADES=[
+  ['2.0','dez 2026','Família',['Novo no menu ☰: Família. Convide quem mora com você pelo e-mail da conta Google. Vinculados, cada um vê o Domicash do outro, só para ver, do jeito que cada um deixar: tudo detalhado, por categoria, só os totais ou nada.','Se os dois confirmarem, a renda é somada: o que cada um ganha, gasta e quanto sobra para a família no mês.','Em Gastos detalhados, cada gasto de cada um, por dia ou pelos maiores, com as categorias e como pagou.','Quem te deve e as cobranças nunca vão para a família. Convidar é Pro; aceitar é grátis.','O Início agora fica no meio da barra de baixo, em destaque.','Contas ganhou abas no topo: Minhas contas, Ganhos, Renda, Metas, Conquistas e Retrospectiva.','O menu ☰ ficou em grupos: Contas, Família, Visão do mês e Agenda em botões grandes no topo; depois, Quem me deve e O app.'],'familia'],
   ['1.29','8 dez 2026','Dois celulares, os mesmos dados',['Com a mesma conta do Google em dois celulares, o que você lança num aparece no outro em poucos segundos, sem apertar nada. Grátis.','Sem internet, cada celular funciona sozinho e junta tudo quando a conexão volta. Mudou a mesma coisa nos dois? Vale a mais recente, e a outra fica no Histórico com Desfazer.','Pela bolha também: depois de registrar, o pop-up mostra o envio para o outro celular e fecha quando termina.','Em Meus dados: ligar ou desligar, "Sincronizar agora" e os celulares da conta. Os backups agora levam o nome do celular: um não apaga mais os do outro.'],'ajustes'],
   ['1.28','8 dez 2026','Bolha: registre sem abrir o app',['Na bolha flutuante (Pro), Paguei, Recebi, Ganho, Nova dívida e E se eu comprar? abrem um pop-up pequeno por cima do app em que você está. Registrou, ficou salvo no Domicash, sem abrir o app.','Na Nova dívida do pop-up dá para escolher a categoria: o app sugere pela descrição e mostra as que você mais usa. No E se eu comprar?, "Cadastrar" já leva para a Nova dívida preenchida.','Depois de registrar, aparece o Desfazer por alguns segundos. Com o bloqueio do app ligado, os atalhos continuam abrindo o app, que pede a digital.'],'aparencia'],
   ['1.27','6 dez 2026','Bolha flutuante',['Uma bolha do Domicash por cima de qualquer app (Pro). Ao tocar, mostra o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash.','Três estilos de menu para escolher: Lista, Leque e Painel. Também o tamanho e o número de contas atrasadas na bolha.','Os valores aparecem escondidos até tocar em "Mostrar". Para tirar, arraste até o ✕. Em Ajustes › Aparência.'],'aparencia'],
@@ -3840,7 +3888,7 @@ const MISSOES=[
   ['divida','Primeiros passos','Cadastre a primeira dívida','Sua ou de alguém que te deve',()=>db.dividas.length>0,[PT('inicio','#fab','Botão +','Toque aqui para cadastrar uma dívida: quem deve, em qual banco, o valor e quantas parcelas faltam.'),PT('nova','#fDevChips','De quem é a dívida','Toque em "Eu" para as suas contas ou em "Escolher outra pessoa": abre uma roleta com todos os nomes, de A a Z. Para alguém novo, é só digitar o nome.')]],
   ['checklist','Primeiros passos','Marque um pagamento no checklist','O que você pagou ou recebeu no mês',temPag,[PT('inicio','.cal','Calendário do mês','Os pontos mostram os dias de pagar (vermelho), de receber (verde) e os lembretes (laranja). Toque num dia para filtrar.'),PT('inicio','.ckb','Checklist','Toque na caixinha quando pagar ou receber. O app registra e tira dos avisos.')]],
   ['recebi','Primeiros passos','Registre quando alguém te pagar','Atalho "Recebi" no Início',()=>(db.pagamentos||[]).some(p=>!ehEu(p.dev)),[PT('inicio','[data-atalho=recebi]','Recebi','Escolha a pessoa e o app marca as parcelas do mês dela como recebidas. Os atalhos redondos rolam para o lado: tem também Nova dívida, Cobrar, Agenda, Ganhos e Metas.')]],
-  ['olho','Primeiros passos','Esconda os valores do app','Para abrir o app perto de outras pessoas',()=>lsTem(CHAVE_OCULTO),[PT('inicio','#vnOlho','Esconder valores','Toque no olho para esconder os valores em todo o app. Toque de novo para mostrar. O app lembra a sua escolha.'),PT('inicio','#bbw','Barra de baixo','As telas mais usadas ficam aqui: Início, Mês, Contas, Pessoas e Agenda. O resto continua no menu ☰, no canto de cima.')]],
+  ['olho','Primeiros passos','Esconda os valores do app','Para abrir o app perto de outras pessoas',()=>lsTem(CHAVE_OCULTO),[PT('inicio','#vnOlho','Esconder valores','Toque no olho para esconder os valores em todo o app. Toque de novo para mostrar. O app lembra a sua escolha.'),PT('inicio','#bbw','Barra de baixo','As telas mais usadas ficam aqui: Mês, Contas, Início (no meio, em destaque), Pessoas e Agenda. O resto continua no menu ☰, no canto de cima.')]],
   ['ganho','Primeiros passos','Anote seu primeiro ganho','Uma venda, um serviço, um bico',()=>ganhosLista().length>0,[PT('pessoal','#pGanho','+ Ganho','Toque aqui sempre que receber algo. Escolha ou crie uma tag (ex.: Venda, Freela): ela já preenche o último valor. O app soma tudo o que entrou no mês.')]],
   ['google','Primeiros passos','Conecte sua conta Google','Backup automático no seu Drive',()=>!!contaGoogle(),[PT('ajustes','[data-sub=meus]','Meus dados','Toque em Meus dados e em "Entrar com o Google". O backup passa a ir sozinho para uma pasta oculta do seu Google Drive, e você recupera tudo ao trocar de celular. Com a mesma conta em dois celulares, o que você lança num aparece no outro.')]],
   ['mensal','Contas e cobranças','Cadastre uma mensalidade','Assinaturas e contas que não acabam',()=>db.dividas.some(d=>d.recorrente),[PT('nova','#fTipo','Parcelada ou mensal','Escolha "Mensal (recorrente)" para streaming, academia ou plano de celular. Ela se repete até você encerrar: toque na conta e em "Encerrar mensalidade".')]],
@@ -3897,6 +3945,7 @@ const MISSOES=[
   ['pix','Personalizar e proteger','Cadastre sua chave Pix','Vai nas mensagens de cobrança',()=>!!db.pix,[PT('ajustes','[data-sub=meus]','Meus dados','Guarde aqui sua chave Pix e a cidade. Com elas, a cobrança leva o Pix Copia e Cola e o QR Code já com o valor.')]],
   ['trava','Personalizar e proteger','Proteja com digital ou PIN','Ninguém abre o app sem você',()=>travaLigada(),[PT('seguranca','#travaAtiva','Bloqueio','Ligue para o app pedir sua digital ao abrir e ao voltar depois de 1 minuto. Sem digital nem bloqueio de tela, o app usa uma senha própria de 6 números.')]],
   ['widget','Personalizar e proteger','Coloque um widget na tela inicial','Sete opções, sem abrir o app',()=>lsTem(CHAVE_CORW),[PT('aparencia','#cardWidget [data-wcolocar]','Colocar','Escolha um dos 7 e toque em "Colocar". Ou, na tela inicial do celular, toque e segure num espaço vazio › Widgets › Domicash.'),PT('aparencia','#corW','Cor','Verde, escuro, claro ou transparente. Com o bloqueio ligado, os valores e os nomes não aparecem.')]],
+  ['familia','Compartilhar e backup','Convide alguém da família','Cada um vê o do outro e a renda pode ser somada',()=>famMembros().length>0,[PT('familia','#famAdd','Adicionar familiar','Toque aqui e escreva o nome e o e-mail da conta Google dele(a). Escolha o que ele(a) vai ver do seu e se quer juntar a renda. O convite chega pelo Google Drive.'),PT('familia','#famRec','Recebi um convite','Quem recebe toca aqui e escolhe o arquivo do convite. Depois de aceitar, o app atualiza sozinho.')]],
   ['bolha','Personalizar e proteger','Ligue a bolha flutuante','Atalhos por cima de qualquer app',()=>bolhaLigada()||lsTem(CHAVE_BOLHA),[PT('aparencia','#bolhaLigar','Bolha na tela','Toque para ligar. Na primeira vez, o Android pede para permitir "Sobrepor a outros apps". A bolha aparece quando você sai do Domicash.'),PT('aparencia','#bolhaEstilo','Estilo do menu','Lista, Leque ou Painel: como os atalhos se abrem ao tocar na bolha. Para tirar a bolha, arraste até o ✕.')]],
   ['bolhapopup','Personalizar e proteger','Registre pela bolha sem abrir o app','Paguei, Recebi, Ganho e Nova dívida num pop-up',()=>lsTem('cobrancas_popup'),[PT('aparencia','#bolhaPopup','Registrar pela bolha','Fora do app, toque na bolha e escolha Paguei, Recebi, Ganho, Nova dívida ou E se eu comprar?. Um pop-up pequeno abre por cima do app em que você está: registre e pronto, sem abrir o Domicash.')]],
   ['tema','Personalizar e proteger','Escolha seu tema','Claro, escuro, black…',()=>lsTem(CHAVE_TEMA),[PT('aparencia','#temas','Tema','Escolha as cores do app.')]],
@@ -3909,7 +3958,7 @@ function novidadesNaoLidas(){return guiaEstado().novLida!==VERSAO_APP}
 const passosDe=ms=>ms.flatMap(m=>m[5].map(p=>({...p,mis:m[0]})));
 var _gAbertos={};
 // missões do Guia que são de funções Pro: aparecem com o selo PRO (o Guia é a vitrine de tudo, o tour mostra com dados de exemplo)
-const MIS_PRO={placar:'placar',resumo:'resumo',agenda:'agenda',lembpago:'agenda',simular:'simular',limite:'limcat',limcartao:'limcartao',grafico:'graficos',pixpronto:'pix',multa:'multa',fatura:'fatura',widget:'widget',bolha:'bolha',bolhapopup:'bolha',diacobrar:'diacobrar',queroantes:'metas',google:'drive'};
+const MIS_PRO={placar:'placar',resumo:'resumo',agenda:'agenda',lembpago:'agenda',simular:'simular',limite:'limcat',limcartao:'limcartao',grafico:'graficos',pixpronto:'pix',multa:'multa',fatura:'fatura',widget:'widget',bolha:'bolha',bolhapopup:'bolha',diacobrar:'diacobrar',queroantes:'metas',google:'drive',familia:'familia'};
 function telaGuia(){
   const p=progressoGuia(),C=2*Math.PI*30;
   let h=`<div class="card"><div class="gprog"><svg viewBox="0 0 76 76" width="76" height="76" style="flex:none"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--bd)" stroke-width="8"/><circle cx="38" cy="38" r="30" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Math.max(2,p.pct/100*C)} ${C}" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--tx)">${p.pct}%</text></svg>
@@ -3920,9 +3969,9 @@ function telaGuia(){
     return`<details class="mgr" data-gr="${gr}"${ab?' open':''}><summary><span class="mt">${gr}</span><span class="mbar"><i style="width:${f/ms.length*100}%"></i></span><span class="mn">${f}/${ms.length}</span>${ic('down2',16)}</summary><div class="card" style="padding:2px 14px;margin-top:6px">${ms.map(m=>{const e=estadoMis(m);
       return`<div class="mis${e==='ok'?' ok':''}"><span class="ck ${e}">${e?ic('check',14):''}</span><div class="grow"><div class="t">${m[2]}${MODO_PRO&&MIS_PRO[m[0]]?' '+seloPro():''}</div><div class="s">${e==='ok'?'Feito':e==='vi'?'Visto no tour · falta fazer':m[3]}</div></div><button class="mini" data-mis="${m[0]}">Mostrar</button></div>`}).join('')}</div></details>`}).join('');
   const lida=guiaEstado().novLida;
-  h+=`<div class="msec"><span>${ic('sparkle',14)} Novidades</span><span style="color:var(--tx2)">versão ${VERSAO_APP}</span></div>`;
+  h+=`<div class="msec"><span>${ic('sparkle',14)} Novidades</span><span style="color:var(--tx2)">versão ${versaoTxt()}</span></div>`;
   h+=NOVIDADES.slice(0,1).map(([v,d,t,its,aba],i)=>`<div class="nov${lida===VERSAO_APP||i>0?' lida':''}"><div class="cab"><b>v${v} · ${t}</b>${i===0&&lida!==VERSAO_APP?'<span class="tag" style="background:var(--pri-l);color:var(--pri-tx)">novo</span>':`<span class="lbl" style="margin:0">${d}</span>`}</div><ul>${its.map(x=>`<li>${x}</li>`).join('')}</ul>${aba?`<button class="mini" data-novir="${aba}" style="margin-top:8px">Ver ${ic('chevron',14)}</button>`:''}</div>`).join('');
-  return h+`<div class="lbl" style="text-align:center;margin-top:16px">Domicash ${VERSAO_APP}</div>`+linksLegais();
+  return h+`<div class="lbl" style="text-align:center;margin-top:16px">Domicash ${versaoTxt()}</div>`+linksLegais();
 }
 function ligarGuia(){
   const t=document.getElementById('gTour');if(t)t.onclick=()=>iniciarTour(passosDe(MISSOES.filter(m=>!estadoMis(m))),'guia');
@@ -3935,11 +3984,19 @@ function badgeGuia(){const mb=document.getElementById('menuBtn');if(!mb)return;c
   if(nl&&!d)mb.insertAdjacentHTML('beforeend','<span class="ponto2"></span>');if(!nl&&d)d.remove()}
 // ---- Botão de Dúvida (?): ajuda da tela atual — descrição, tour da tela, funções dali e perguntas comuns ----
 const TELAS_AJUDA={
+  familia:['Família','Veja e some as contas de quem mora com você. Cada um anota as próprias contas no próprio Domicash; vinculados, um vê o do outro, só para ver.',[
+    ['O que o outro vê do meu?','O que você escolher para cada familiar: tudo, detalhado (cada gasto), por categoria, só os totais do mês ou nada. Você muda quando quiser, tocando no familiar.'],
+    ['Quem me deve aparece para a família?','Nunca. A tela Pessoas (quem te deve, os nomes e as cobranças) não sai do seu celular. O que essas pessoas te pagam fora do cartão aparece só como um número, sem nomes.'],
+    ['Como funciona juntar a renda?','Os dois precisam confirmar, cada um no próprio celular. Com a renda somada, o topo mostra quanto sobra para a família: o que cada um ganha menos as contas e metas de cada um.'],
+    ['Como aceito um convite?','Toque em Recebi um convite e escolha o arquivo Domicash Família que o Google te mandou. É preciso estar com a mesma conta Google do e-mail que recebeu o convite.'],
+    ['Preciso do Pro?','Para convidar, sim. Para aceitar um convite, não.'],
+    ['Como desfaço?','Toque no familiar e em Desvincular. Vale na hora, sem precisar do outro, e cada um continua com os próprios dados.'],
+    ['Onde ficam esses dados?','Num arquivo no Google Drive de quem convidou, compartilhado só com o familiar. Ao desvincular, ele vai para a lixeira.']]],
   inicio:['Início','Seu resumo do dia: quanto fica livre no mês, os atalhos redondos, a dica do dia, os próximos pagamentos, o calendário do mês e o checklist para ir marcando.',[
     ['O que é o "Livre" no topo?','É o que entra no mês (rendas, ganhos e o que te pagam fora do cartão), menos as suas contas, os lembretes da Agenda com valor e o que vai para as metas. É o mesmo número da Visão do mês e de Contas. "Por dia" divide esse valor pelos dias que faltam. O anel mostra quantas contas suas já foram pagas.'],
     ['O que aparece em "Próximos pagamentos"?','Os atrasados dos últimos 3 meses (uma linha por pessoa ou conta, até 2; "mais em atraso" mostra os outros) e o que vence em seguida no mês, com os lembretes da Agenda. Num cartão dividido, aparece "sua parte da fatura" com o total dela (no carnê, "sua parte do total"). Se você já pagou uma parte, aparece quanto: "pagou 60,00 de 180,00".'],
     ['Como escondo os valores?','Toque no olho, ao lado do seu nome. Os valores ficam borrados em todo o app até você tocar de novo. O que você estiver digitando continua visível.'],
-    ['Onde ficaram as outras telas?','Na barra de baixo: Início, Mês, Contas, Pessoas e Agenda. O resto (Histórico, Guia, Ajustes…) continua no menu ☰.'],
+    ['Onde ficaram as outras telas?','Na barra de baixo: Mês, Contas, Início (no meio), Pessoas e Agenda. Ganhos, Renda, Metas, Conquistas e Retrospectiva são abas no topo de Contas. O resto (Família, Histórico, Guia, Ajustes…) fica no menu ☰.'],
     ['O que é o cartão "dias sem anotar"?','Aparece para quem ligou "Anoto meus gastos do dia a dia" (Ajustes › Avisos e lembretes). Ele ajuda a colocar em dia os dias da última semana sem nada anotado.'],
     ['O que significam os pontos coloridos?','Vermelho: dia de você pagar. Verde: dia de alguém te pagar. Laranja: lembrete da Agenda. Cinza: já foi tudo marcado.'],
     ['Não há nada neste mês. E agora?','O app abre sempre no mês atual. Se não houver contas nele, toque em "Próximas contas" ou use as setas.'],
@@ -3950,7 +4007,7 @@ const TELAS_AJUDA={
     ['Errei o meu nome, ou não sou essa pessoa. Como troco?','Toque em "Sou eu", logo abaixo do total. Dá para corrigir o nome, escolher outra pessoa da lista ou cadastrar outro nome. O app diz o que muda antes de salvar, e dá para desfazer no Histórico.'],
     ['O que é "entrou"?','É a soma das suas rendas fixas (salário, aposentadoria), das rendas do ano daquele mês (13º, férias) e dos ganhos que você anotou em "+ Ganho". Toque no lápis para ver Minha renda.'],
     ['Sou autônomo. Como uso?','Toque em "+ Ganho" sempre que receber algo: uma venda, um serviço, um bico. Crie tags (ex.: Venda, Freela) para anotar em 2 toques. O extrato fica em Meus ganhos.'],
-    ['O que sai da sobra?','As suas contas do mês, o que vai para as metas (separado ou a separar) e os lembretes da Agenda com valor. É o mesmo número do "Livre" do Início. As metas ficam no menu, em Contas › Minhas metas.'],
+    ['O que sai da sobra?','As suas contas do mês, o que vai para as metas (separado ou a separar) e os lembretes da Agenda com valor. É o mesmo número do "Livre" do Início. As metas ficam em Contas, na aba Metas.'],
     ['Como edito ou apago uma conta?','Toque na conta: abre uma gaveta com Registrar pagamento, Editar, Encerrar (nas mensais) e, no fim, Apagar. O "Dar baixa" ao lado do valor registra o pagamento. Paga a parcela do mês, a conta fica apagada, com "✓ Paga em" e o mês, e mostra quando vem a próxima.']]],
   ganhos:['Meus ganhos','O extrato de tudo o que entrou no mês: os ganhos anotados, agrupados por dia, e as rendas fixas e do ano.',[
     ['O que é o 4× na lista?','Ganhos iguais no mesmo dia (mesma tag, valor e forma) aparecem numa linha só, com quantas vezes e o total. Toque para ver e editar cada um.'],
@@ -4031,7 +4088,7 @@ const TELAS_AJUDA={
     ['Esqueci a senha do app','Toque em "Esqueci a senha" na tela de bloqueio. Com a conta do Google conectada, entre com a mesma conta e crie outra senha. Sem conta, não há como confirmar que é você: a saída é reinstalar o app e restaurar um backup (Documentos › Domicash).'],
     ['Errei a senha várias vezes','Depois de 5 tentativas erradas, o app pede para esperar 30 segundos antes de tentar de novo, e um pouco mais a cada novo erro.']]],
   jornada:['Sua jornada','Quantos meses faltam para acabar suas parcelas e os próximos marcos.',[]]};
-function chaveAjuda(){return estado.devedor&&!ehEu(estado.devedor)?'ficha':estado.aba}
+function chaveAjuda(){return estado.devedor&&!ehEu(estado.devedor)?'ficha':SUB_FAMILIA.includes(estado.aba)?'familia':estado.aba}
 function missoesDaTela(k){return MISSOES.filter(m=>m[5].some(p=>k==='ficha'?p.dev==='*':(p.aba===k&&!p.dev)))}
 function fecharAjuda(ja){const f=document.getElementById('ajFundo'),s=document.getElementById('ajFolha');if(!s)return;
   if(ja){f.remove();s.remove();return}f.classList.remove('on');s.classList.remove('on');setTimeout(()=>{f.remove();s.remove()},250)}
@@ -4080,9 +4137,20 @@ function dadosExemplo(){
     pagamentos:[...pg('Ana','xnu',10,'Nubank · Tênis',[0,-2,2,0,-1]),...pg('Carlos','xin',15,'Inter · Notebook',[5,1,0,12,0,-3]),...meusPg],
     dividas:[{...d(eu,'xin','Fone',80,0,-4,{cat:'Eletrônicos',pagas:4}),id:'xq1'},d(eu,'xnu','Celular novo',189.9,8,-2,{cat:'Eletrônicos'}),d(eu,'xin','Streaming',39.9,0,-3,{recorrente:true,cat:'Assinaturas'}),d(eu,'xsc','Academia',99.9,0,0,{recorrente:true,cat:'Academia'}),d(eu,'xmp','Mercado',412.35,1,0,{cat:'Mercado'}),
       d('Ana','xnu','Tênis',120,3,-1,{cat:'Roupas'}),d('Carlos','xin','Notebook',289.9,6,-1,{cat:'Eletrônicos'}),d('Carlos','xmp','Pix crédito',150,2,0),d('Bia','xnu','Passagem',98.5,4,0,{cat:'Viagem'})],
+    familia:{eu:'xeu',membros:[{id:'xfam1',arq:null,dono:true,lado:'a',nome:'Marina',papel:'Esposa',email:'',nivel:'tudo',renda:true,desde:Date.now()-40*864e5,estado:'vinculado',ficticio:famOutroExemplo('Marina','Marido','tudo',true)}]},
     agenda:[{id:'xl1',criado:1,desc:'Pix do aluguel',para:'Dona Rosa',data:k(3),valor:850,forma:'Pix',obs:null,avisar:true,pago:false,pagoEm:null},{id:'xl2',criado:2,desc:'Presente da Ana',para:'Ana',data:k(9),valor:null,forma:null,obs:null,avisar:true,pago:false,pagoEm:null}],
     log:[]};
 }
+// Família fictícia (tour, demonstração e celular de teste): o lado do outro, no mesmo formato que vem do Drive. Valores de 1 mês; cada mês muda um pouco.
+function famOutroExemplo(nome,papel,nivel,renda,base=1){const m0=mesAtual(),hj=new Date().getDate(),meses={},cats={},itens={},n=nivel==='nada'&&renda?'totais':nivel,R=v=>r2(v*base);
+  const lista=M=>{const k=M-m0,o=[[5,'Aluguel','Casa','Pix · dia 5',0,1,'',1200],[10,'Mercado','Alimentação','Nubank',1,0,'',540+((k+9)%4)*45],[15,'Plano de saúde','Saúde','Débito · dia 15',0,1,'',180],[20,'Curso de inglês','Educação','Itaú',1,1,'',260]];
+    if(k>=-1&&k<=2)o.splice(2,0,[10,'Tênis','Compras','Nubank',1,0,(k+2)+'/4',95]);
+    return o.map(([dia,nm,cat,lj,cartao,mensal,parc,v])=>({dia,nm,cat,lj,cartao:!!cartao,mensal:!!mensal,parc,v:R(v),pago:M<m0||(M===m0&&dia<hj)}))};
+  for(let M=m0-5;M<=m0+1;M++){const it=lista(M),contas=r2(it.reduce((s,x)=>s+x.v,0)),en=R(3400),fora=(M-m0)%2?0:R(150),metas=M>m0?0:R(200);meses[M]={en,fora,contas,metas,livre:r2(en+fora-contas-metas)};
+    if(M>=m0-1){cats[M]={};it.forEach(x=>cats[M][x.cat]=r2((cats[M][x.cat]||0)+x.v));itens[M]=it}}
+  const o={nivel:n};if(n!=='nada')o.meses=meses;if(n==='categorias'||n==='tudo')o.cats=cats;
+  if(n==='tudo'){o.itens=itens;o.prox=lista(m0).filter(x=>!x.pago).map(x=>({rot:x.lj+' · '+x.nm,dia:x.dia,v:x.v}));o.metas=[{nome:'Viagem de férias',alvo:R(3000),g:R(1150)}]}
+  return{id:'xfam-'+nome,nome,email:'',papel,nivel,renda:!!renda,dados:o,at:Date.now()}}
 function entrarExemplo(){if(_real)return;_real=db;db=dadosExemplo();estado.mesI=undefined;estado.diaSel=null;estado.mesA=undefined}
 function sairExemplo(){if(!_real)return;db=_real;_real=null;estado.mesI=undefined;estado.diaSel=null;estado.mesA=undefined}
 // ---- Tour: escurece a tela, destaca o objeto com contorno que "respira" e trava a rolagem ----
@@ -4210,7 +4278,7 @@ function boasVindas(){
       `<button class="btn sec" id="bvAddB" style="margin:0">${ic('plus',16)} Adicionar banco ou cartão</button><div class="err" id="bvErr" style="min-height:18px"></div>`}
     if(k===3){const rs=rendasFixas();corpo=cab('Quanto entra todo mês?','Salário, aposentadoria, um aluguel. Entra sozinho todo mês, e o app mostra quanto sobra.')+
       (rs.length?`<div class="card" style="padding:2px 14px;margin-bottom:10px">${rs.map((r,i)=>`<div class="row click" data-bvr="${i}"><div class="grow"><div class="t">${esc(r.nome)}</div><div class="s">${r.dia?'Todo dia '+r.dia:'Todo mês'} · ${brl(r.v)}</div></div><button class="mini" type="button">Editar</button></div>`).join('')}</div>`:'')+
-      `<button class="btn sec" id="bvAddR" style="margin:0">${ic('plus',16)} Adicionar renda fixa</button><div class="lbl" style="margin-top:10px">Autônomo? Pule este passo e anote cada ganho em Contas › "+ Ganho".</div>`}
+      `<button class="btn sec" id="bvAddR" style="margin:0">${ic('plus',16)} Adicionar renda fixa</button><div class="lbl" style="margin-top:10px">Autônomo? Pule este passo e anote cada ganho em Contas, na aba Ganhos ("+ Ganho").</div>`}
     if(k===4)corpo=cab('Quer que o celular avise?','O app avisa antes de cada vencimento e insiste até você marcar como pago.')+
       `<div class="card"><div class="sw"><div><div class="t">Ligar os avisos</div><div class="s">Se o Android pedir, toque em Permitir</div></div><button class="mini${c.ativo&&!avBloq?' ok':''}" id="bvAv" style="flex:none">${c.ativo&&!avBloq?'Ligado':'Desligado'}</button></div></div>`+
       (avBloq?`<div class="avisoruim">As notificações do Domicash estão desligadas no Android. Toque no botão abaixo, ligue <b>Permitir notificações</b> e volte para o app: você continua daqui.</div><button class="btn" id="bvAbrirPerm" style="margin:0">${ic('bell',18)} Abrir as notificações do Android</button>`:'');
@@ -4900,6 +4968,279 @@ async function ofertarRestauracao(){
     const c=document.getElementById('mCancelar');if(c)c.onclick=()=>{fecharModal();if(!guiaEstado().bv)boasVindas()}});
   return true;
 }
+// ==== v2.0 Família (ramo feature/familia) ====
+// Cada familiar vinculado tem um arquivo no Google Drive de quem convidou ("par"), compartilhado como editor com o outro.
+// No arquivo, cada um escreve só o seu lado (a = quem convidou, b = quem aceitou), com o que o outro pode ver (nível).
+// Quem recebe o convite escolhe o arquivo uma vez no seletor do Google (permissão drive.file); depois o app lê sozinho.
+// Nunca vai para a família: a tela Pessoas (quem te deve, nomes, cobranças). O que essas pessoas pagam fora do cartão vai como um número só.
+const ESCOPO_ARQ='https://www.googleapis.com/auth/drive.file',CHAVE_FAM='cobrancas_familia',FAM_APP='domicash-familia';
+const FAM_PAPEIS=['Esposa','Marido','Cônjuge','Namorado(a)','Filho','Filha','Mãe','Pai','Irmão(ã)','Primo(a)','Avó/Avô','Outro'];
+const FAM_INVERSO={Esposa:'Marido',Marido:'Esposa','Cônjuge':'Cônjuge','Namorado(a)':'Namorado(a)','Irmão(ã)':'Irmão(ã)','Primo(a)':'Primo(a)'};
+const FAM_NIVEIS=[['tudo','Tudo, detalhado'],['categorias','Por categoria'],['totais','Só totais'],['nada','Nada']];
+const FAM_CORES=['#7B70F0','#3FD69A','#FFC861','#FF7A90','#5B8DEF','#A78BFA','#F59E0B','#38BDF8','#F472B6','#C2410C','#8BC34A','#9E9E9E'];
+const nivelTxt=n=>(FAM_NIVEIS.find(x=>x[0]===n)||['','Nada'])[1];
+function famMembros(){return(db.familia&&db.familia.membros)||[]}
+function famDb(){if(!db.familia)db.familia={membros:[]};if(!db.familia.eu)db.familia.eu=uid();return db.familia}
+function famMeuNome(){return db.eu||((contaGoogle()||{}).nome)||'Eu'}
+function famCache(){const c=lerJSONLocal(CHAVE_FAM,{});famMembros().forEach(m=>{if(m.ficticio)c[m.id]=typeof m.ficticio==='object'?{outro:m.ficticio,lido:Date.now()-18e4}:{}});return c}// {[par]:{outro, lido, erro}} só neste celular (não vai no backup); m.ficticio: dados de exemplo, sem Drive
+function famGuardarCache(c){try{LS_.setItem(CHAVE_FAM,JSON.stringify(c))}catch(e){}}
+function famDadosDe(m){const c=famCache()[m.id];return c&&c.outro&&!c.outro.saiu?c.outro.dados||null:null}
+function tempoAtras(ms){if(!ms)return'ainda não atualizado';const s=Math.round((Date.now()-ms)/1000);if(s<60)return'agora';const mi=Math.round(s/60);if(mi<60)return`há ${mi} min`;const h=Math.round(mi/60);if(h<24)return`há ${h} h`;const d=Math.round(h/24);return`há ${d} dia${d>1?'s':''}`}
+
+// ---- Drive (no PC dos testes: window.__famDriveFalso, com a mesma cara) ----
+async function tokenArq(interativo){
+  const T=plugin('TokenGoogle');if(!T||!contaGoogle())throw new Error('Entre com a sua conta Google primeiro (Ajustes › Backup).');
+  try{return(await T.token({escopos:[ESCOPO_DRIVE,ESCOPO_ARQ]})).accessToken}
+  catch(e){if(!/precisa_autorizar/.test(String(e.message||e))||!interativo)throw e;
+    const G=plugin('GoogleSignIn');await G.initialize({clientId:GOOGLE_CLIENTE_WEB,scopes:[ESCOPO_DRIVE,ESCOPO_ARQ]});_gIni=true;
+    const r=await G.signIn();if(r.email&&contaGoogle()&&r.email.toLowerCase()!==contaGoogle().email.toLowerCase())throw new Error('Escolha a mesma conta Google do app: '+contaGoogle().email);
+    return(await T.token({escopos:[ESCOPO_DRIVE,ESCOPO_ARQ]})).accessToken}}
+async function famReq(url,op={},inter,tentou){
+  const tk=await tokenArq(inter);let r;
+  try{r=await fetch(url,{...op,headers:{...(op.headers||{}),Authorization:'Bearer '+tk}})}catch(e){const er=new Error('Sem internet');er.offline=true;throw er}
+  if(r.status===401&&!tentou){const T=plugin('TokenGoogle');if(T)await T.limpar({token:tk}).catch(()=>{});return famReq(url,op,inter,true)}
+  return r}
+const famDrive={
+  async ler(id){const r=await famReq(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);
+    if(r.status===404||r.status===403){const e=new Error('O arquivo da família não está mais disponível');e.sumiu=true;throw e}
+    if(!r.ok)throw new Error('HTTP '+r.status);return r.json()},
+  async gravar(id,obj){const r=await famReq(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
+    if(r.status===404||r.status===403){const e=new Error('O arquivo da família não está mais disponível');e.sumiu=true;throw e}if(!r.ok)throw new Error('HTTP '+r.status)},
+  async criar(nome,obj){const b='fam'+Date.now(),meta={name:nome,mimeType:'application/json',description:'Domicash › Família. Usado pelo app para mostrar o que cada um compartilha. Não apague.'};
+    const corpo=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(obj)}\r\n--${b}--`;
+    const r=await famReq('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:corpo},true);
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'HTTP '+r.status);return j.id},
+  async compartilhar(id,email,msg){const r=await famReq(`https://www.googleapis.com/drive/v3/files/${id}/permissions?sendNotificationEmail=true&emailMessage=${encodeURIComponent(msg)}&fields=id`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'writer',type:'user',emailAddress:email})},true);
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'HTTP '+r.status)},
+  async lixeira(id){const r=await famReq(`https://www.googleapis.com/drive/v3/files/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});if(!r.ok&&r.status!==404)throw new Error('HTTP '+r.status)},
+  async escolher(){const T=plugin('TokenGoogle');if(!T||!T.escolher)throw new Error('Disponível no app instalado');
+    const r=await T.escolher({tipos:'application/json'});const ids=String((r.params||{}).picked_file_ids||'').split(',').filter(Boolean);
+    if(!ids.length){const e=new Error('Nenhum arquivo escolhido');e.cancelou=true;throw e}return ids[0]}};
+function FD(){return window.__famDriveFalso||famDrive}
+function famPreparar(){return window.__famDriveFalso?Promise.resolve():tokenArq(true)}
+function famPossivel(){return typeof MODO_POPUP!=='undefined'&&!MODO_POPUP&&!emExemplo()&&(!!window.__famDriveFalso||(!!contaGoogle()&&googlePronto()))}
+
+// ---- O que eu mostro (conforme o nível que escolhi para cada familiar) ----
+function famItensMes(M){const eu=db.eu,out=[],dm=new Date(Math.floor(M/12),M%12+1,0).getDate();
+  const item=(d,v,pago,p)=>{const L=loja(d?d.lojaId:p&&p.lj),fat=temFatura(L);let dia=0;
+    if(d&&d.dia&&mesDeISO(d.dia)===M)dia=+d.dia.slice(8,10);else if(L.venc)dia=Math.min(L.venc,dm);
+    const tot=d&&!d.recorrente?(d.pagas||0)+d.parcelas:0,parc=!pago&&tot>1?`${(d.pagas||0)+(M-d.inicio)+1}/${tot}`:'';
+    return{dia,nm:d?partes(d).nome:(p.nm||'Conta'),cat:d?categoria(d):(p.cat||'Outros'),lj:L.nome,cartao:!!(fat&&L.venc),mensal:!!(d&&d.recorrente),parc,v:r2(v),pago:!!pago}};
+  if(!eu)return out;
+  ativas().forEach(d=>{if(d.devedor!==eu)return;const v=vMes(d,M);if(v>0.004)out.push(item(d,v,false))});
+  (db.pagamentos||[]).forEach(p=>{if(p.dev!==eu||p.m!==M)return;out.push(item(db.dividas.find(x=>x.id===p.d),p.v,true,p))});
+  return out.sort((a,b)=>(a.dia||99)-(b.dia||99)||b.v-a.v)}
+function famMeses(){const m0=mesAtual(),o={};for(let M=m0-5;M<=m0+1;M++){const l=livreDoMes(M);o[M]={en:l.renda,fora:l.fora,contas:l.contas,metas:l.metas,livre:l.livre}}return o}
+function famResumoMeu(nivel,renda){
+  const n=nivel==='nada'&&renda?'totais':nivel;if(n==='nada')return{nivel:'nada'};
+  const m0=mesAtual(),o={nivel:n,meses:famMeses()};
+  if(n==='categorias'||n==='tudo'){o.cats={};[m0-1,m0,m0+1].forEach(M=>{o.cats[M]={};famItensMes(M).forEach(x=>o.cats[M][x.cat]=r2((o.cats[M][x.cat]||0)+x.v))})}
+  if(n==='tudo'){o.itens={};[m0-1,m0,m0+1].forEach(M=>o.itens[M]=famItensMes(M));
+    o.prox=(db.eu?checklistMes(m0):[]).filter(x=>x.tipo==='p'&&!x.feito).slice(0,6).map(x=>({rot:x.rot,dia:x.dia,v:r2(x.pend)}));
+    o.metas=metasLista().filter(x=>x.tipo==='juntar').map(x=>({nome:x.nome||'Meta',alvo:x.alvo||0,g:guardadoMeta(x)}))}
+  return o}
+function famLado(m){return{id:famDb().eu,nome:famMeuNome(),email:(contaGoogle()||{}).email||'',papel:m.papel||'',nivel:m.nivel,renda:!!m.renda,dados:famResumoMeu(m.nivel,!!m.renda)}}
+const semHora=x=>x?JSON.stringify({...x,at:0}):'';
+
+// ---- Atualização: lê o lado do outro e publica o meu quando mudou ----
+var _fam={rodando:false,timer:null,erro:''};
+function famDepois(ms=8000){if(typeof MODO_POPUP==='undefined'||MODO_POPUP||!famMembros().some(m=>!m.ficticio))return;clearTimeout(_fam.timer);_fam.timer=setTimeout(()=>{famSinc().catch(()=>{})},ms)}
+async function famSinc(op={}){
+  if(!famPossivel()||_fam.rodando||!famMembros().length)return;_fam.rodando=true;let mudou=false;const cache=famCache();
+  try{for(const m of famMembros()){if(m.ficticio||!['pendente','vinculado'].includes(m.estado))continue;
+    try{const f=await FD().ler(m.arq);const ou=f[m.lado==='a'?'b':'a'],eu=f[m.lado];
+      cache[m.id]={outro:ou||null,lido:Date.now()};
+      let est=m.estado;if(ou&&ou.saiu)est='desfeito';else if(ou&&ou.recusou)est='recusado';else if(ou)est='vinculado';
+      if(est!==m.estado){m.estado=est;mudou=true}
+      if(ou&&ou.nome&&m.lado==='b'&&ou.nome!==m.nome){m.nome=ou.nome;mudou=true}
+      if(est==='vinculado'||est==='pendente'){const meu=famLado(m);if(semHora(eu)!==semHora(meu)){f[m.lado]={...meu,at:Date.now()};await FD().gravar(m.arq,f)}}
+    }catch(e){if(e.sumiu){cache[m.id]={...(cache[m.id]||{}),erro:'sumiu',lido:Date.now()};if(m.estado!=='desfeito'){m.estado='desfeito';mudou=true}}
+      else{cache[m.id]={...(cache[m.id]||{}),erro:e.offline?'offline':'falhou'};_fam.erro=e.message}}}
+  }finally{_fam.rodando=false;famGuardarCache(cache)}
+  if(mudou)salvar();
+  if(op.redesenhar!==false&&['familia','familiar','famdet'].includes(estado.aba)&&!ocupada()){const y=scrollY;render();scrollTo(0,y)}}
+
+// ---- Convidar, receber, aceitar, desfazer ----
+async function famConvidar({nome,papel,email,nivel,renda}){
+  famDb();const par=uid(),m={id:par,arq:null,dono:true,lado:'a',nome,papel,email:email.trim().toLowerCase(),nivel,renda:!!renda,desde:Date.now(),estado:'pendente'};
+  const arq={app:FAM_APP,v:1,par,criado:Date.now(),a:{...famLado(m),at:Date.now()},b:null};
+  const id=await FD().criar(`Domicash Família - ${famMeuNome()} e ${nome}.json`,arq);m.arq=id;
+  await FD().compartilhar(id,m.email,`${famMeuNome()} quer se vincular a você no Domicash. Abra o app › Família › Recebi um convite e escolha este arquivo.`);
+  famDb().membros.push(m);salvar();return m}
+async function famReceber(){
+  const id=await FD().escolher(),f=await FD().ler(id);
+  if(!f||f.app!==FAM_APP||!f.a)throw new Error('Esse arquivo não é um convite da Família do Domicash.');
+  if(f.a.id===famDb().eu)throw new Error('Esse convite foi você que enviou. Ele precisa ser aberto no celular da outra pessoa.');
+  if(famMembros().some(m=>m.id===f.par&&m.estado==='vinculado'))throw new Error('Vocês já estão vinculados.');
+  if(f.b&&f.b.id&&f.b.id!==famDb().eu&&!f.b.saiu)throw new Error('Esse convite já foi aceito por outra pessoa.');
+  estado.famConvite={id,f};return f}
+async function famAceitar({papel,nivel,renda},aceitar=true){
+  const {id,f}=estado.famConvite,m={id:f.par,arq:id,dono:false,lado:'b',nome:f.a.nome,papel,email:f.a.email,nivel,renda:!!renda,desde:Date.now(),estado:aceitar?'vinculado':'recusado'};
+  const atual=await FD().ler(id);
+  atual.b=aceitar?{...famLado(m),at:Date.now()}:{id:famDb().eu,nome:famMeuNome(),recusou:true,at:Date.now()};await FD().gravar(id,atual);
+  if(aceitar){const ms=famDb().membros,i=ms.findIndex(x=>x.id===m.id);if(i>=0)ms[i]=m;else ms.push(m);
+    const c=famCache();c[m.id]={outro:atual.a,lido:Date.now()};famGuardarCache(c);salvar()}
+  estado.famConvite=null;return m}
+async function famDesfazer(m){
+  if(m.ficticio)return famRemover(m);
+  try{if(m.dono)await FD().lixeira(m.arq);else{const f=await FD().ler(m.arq);f[m.lado]={id:famDb().eu,nome:famMeuNome(),saiu:true,at:Date.now()};await FD().gravar(m.arq,f)}}
+  catch(e){if(!e.sumiu)throw e}
+  famRemover(m)}
+function famRemover(m){const ms=famDb().membros,i=ms.findIndex(x=>x.id===m.id);if(i>=0)ms.splice(i,1);const c=famCache();delete c[m.id];famGuardarCache(c);salvar()}
+function famAvisarTexto(m){return`Oi, ${primeiroNome(m.nome)}! Te convidei para a Família do Domicash. Para aceitar: abra o Domicash › menu › Família › "Recebi um convite" e escolha o arquivo "Domicash Família - ${famMeuNome()} e ${m.nome}". O Google também te mandou um e-mail.`}
+function famAvisar(m){const t=famAvisarTexto(m),S=plugin('Share');
+  if(S)S.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Mensagem copiada')).catch(()=>{})}
+
+// ---- Números da família ----
+function famMesDe(quem,M){if(quem==='eu'){const l=livreDoMes(M);return{en:l.renda,fora:l.fora,contas:l.contas,metas:l.metas,livre:l.livre}}
+  const d=famDadosDe(quem);return d&&d.meses&&d.meses[M]||null}
+function famRendaEstado(m){const c=famCache()[m.id],ou=c&&c.outro;const ele=!!(ou&&ou.renda&&!ou.saiu);
+  return m.estado!=='vinculado'?'nao':m.renda&&ele?'sim':m.renda?'voce':ele?'ele':'nao'}
+function famNaSoma(){return famMembros().filter(m=>famRendaEstado(m)==='sim')}
+function famBeta(){return' <span style="font-size:11px;font-weight:800;letter-spacing:.06em;vertical-align:middle;background:#FFC861;color:#3d2c00;border-radius:6px;padding:2px 7px">BETA</span>'}
+function famCor(i){return FAM_CORES[i%FAM_CORES.length]}
+// texto da bolinha: branco ou escuro, o que contrastar mais com a cor (as cores claras pedem texto escuro)
+function famTx(c){const v=[1,3,5].map(i=>{const x=parseInt(c.slice(i,i+2),16)/255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4}),L=.2126*v[0]+.7152*v[1]+.0722*v[2];return 1.05/(L+.05)>=(L+.05)/.0596?'#fff':'#1b1530'}
+const famCurto=v=>{const a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(1).replace('.',',')+' mi':a>=1e4?Math.round(v/1e3)+' mil':String(Math.round(v))};
+function famAv(nome,i,t=36){return`<span class="av" style="width:${t}px;height:${t}px;background:${famCor(i)};color:${famTx(famCor(i))};font-size:${Math.round(t*.38)}px">${esc(iniciais(nome||'?'))}</span>`}
+const famLin=(a,b,c,cor)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0"><span style="min-width:0">${a}${c?`<div class="s" style="font-size:12px;color:var(--tx2)">${c}</div>`:''}</span><b style="color:${cor||'var(--tx)'};white-space:nowrap">${b}</b></div>`;
+const sgn=v=>(v<0?'− ':'+ ')+num(Math.abs(v));
+
+// ---- Telas ----
+function famNavMes(M,ant,prox){return`<div class="nav"><button id="${ant}" aria-label="Mês anterior">${ic('left',20)}</button><b>${MESES_LONGOS[M%12]} ${Math.floor(M/12)}</b><button id="${prox}" aria-label="Próximo mês">${ic('right',20)}</button></div>`}
+function telaFamilia(){
+  const ms=famMembros(),m0=mesAtual(),M=estado.mesF??(estado.mesF=m0);
+  const botoes=`<div style="display:grid;gap:10px;margin-top:6px"><button class="btn" id="famAdd"${attrPro('familia')}>${ic('plus',18)} Adicionar familiar${cadPro()}</button><button class="btn sec" id="famRec">Recebi um convite</button></div>`;
+  if(!ms.length)return`<div class="vnmes"><div style="padding:18px 0 6px"><div style="font-size:40px" aria-hidden="true">👪</div><div class="sv" style="font-size:24px">Família</div><div class="sl">veja e some as contas de quem mora com você</div></div></div>
+    <div class="card vnmesc"><b>Como funciona</b><div class="lbl" style="margin:6px 0 0;line-height:1.55">Cada um anota as próprias contas no próprio Domicash. Vinculados, vocês veem o do outro, só para ver, do jeito que cada um deixar: tudo detalhado, por categoria, só os totais ou nada. Se os dois quiserem, a renda é somada: o que cada um ganha, gasta e quanto sobra para a família.</div>
+    <div class="lbl" style="margin:10px 0 0;line-height:1.55">Nunca vai para a família: a tela Pessoas (quem te deve e as cobranças).</div>${botoes}</div>`;
+  const soma=famNaSoma(),quem=[{k:'eu',nome:famMeuNome(),i:0},...soma.map(m=>({k:m,nome:m.nome,i:ms.indexOf(m)+1}))];
+  const dados=quem.map(q=>({...q,d:famMesDe(q.k,M)})),com=dados.filter(x=>x.d),tot=r2(com.reduce((s,x)=>s+x.d.livre,0));
+  const temSoma=soma.length>0,semDado=dados.filter(x=>!x.d).map(x=>primeiroNome(x.nome));
+  let h=`<div class="vnmes">${famNavMes(M,'fAnt','fProx')}<div style="padding:12px 0 2px"><div class="sv">${tot<0?'− ':''}${brl(Math.abs(tot))}</div><div class="sl">${temSoma?(tot<0?'falta para a família no mês':'sobra da família no mês'):'seu livre no mês'}</div></div></div>
+  <div class="card vnmesc"><div class="lbl" style="margin:0">Entra</div>${com.map(x=>famLin(`<span style="display:inline-flex;align-items:center;gap:8px">${famAv(x.nome,x.i,24)}${esc(primeiroNome(x.nome))}</span>`,sgn(r2(x.d.en+x.d.fora)),x.d.fora?`renda ${num(x.d.en)} · recebido de outras pessoas ${num(x.d.fora)}`:'renda','var(--ok)')).join('')}
+  <div class="lbl" style="margin:10px 0 0">Sai</div>${com.map(x=>famLin(`<span style="display:inline-flex;align-items:center;gap:8px">${famAv(x.nome,x.i,24)}${esc(primeiroNome(x.nome))}</span>`,sgn(-r2(x.d.contas+x.d.metas)),`contas ${num(x.d.contas)}${x.d.metas?` · metas ${num(x.d.metas)}`:''}`,'var(--bad)')).join('')}
+  ${semDado.length?`<div class="lbl" style="margin:8px 0 0">Sem dados deste mês: ${esc(semDado.join(', '))}.</div>`:''}
+  ${temSoma?'':`<div class="dicaok">Para somar a renda, os dois precisam confirmar "Juntar a renda", cada um no próprio celular. Toque no familiar para pedir.</div>`}</div>`;
+  const cache=famCache(),ESTADO={pendente:['pendente','esperando aceitar'],vinculado:['vinculado',''],recusado:['recusou','não aceitou o convite'],desfeito:['desfeito','o vínculo foi desfeito']};
+  h+=`<h2>Cada um</h2><div class="card" style="padding:4px 14px">`+ms.map((m,i)=>{const c=cache[m.id]||{},[tg,sub]=ESTADO[m.estado]||['',''],r=famRendaEstado(m);
+    const linha=m.estado==='vinculado'?[m.papel,c.outro&&c.outro.nivel?`mostra: ${nivelTxt(c.outro.nivel).toLowerCase()}`:'',r==='sim'?'renda somada':'',tempoAtras(c.lido)].filter(Boolean).join(' · '):[m.papel,sub].filter(Boolean).join(' · ');
+    return`<div class="row click" data-fam="${esc(m.id)}" style="${i===ms.length-1?'border-bottom:0':''}">${famAv(m.nome,i+1)}<div class="grow"><div class="t">${esc(m.nome)}</div><div class="s">${esc(linha)}</div></div>${m.estado!=='vinculado'?`<span class="tag" style="${m.estado==='pendente'?'background:#3d3214;color:#FFC861':'background:var(--bad-l);color:var(--bad)'}">${tg}</span>`:ic('chevron',16)}</div>`}).join('')+`</div>`;
+  const lido=Math.max(0,...ms.map(m=>(cache[m.id]||{}).lido||0));
+  h+=`<div class="lbl" style="text-align:center;margin:-6px 0 12px">Atualizado ${tempoAtras(lido)} · <button class="tslink" id="famAtual" style="padding:8px 4px;margin:-8px -4px;font-size:13px">atualizar agora</button></div>`;
+  if(ms.some(m=>m.estado==='vinculado'&&famDadosDe(m)&&famDadosDe(m).cats)||famMembros().length)h+=`<button class="btn sec" id="famDet" style="margin-bottom:12px">${ic('table',18)} Gastos detalhados de cada um</button>`;
+  return h+botoes}
+function ligarFamilia(){const t=document.getElementById('tela'),m0=mesAtual();if(VERSAO_BETA){const ti=document.getElementById('titulo');if(ti&&!ti.querySelector('span'))ti.insertAdjacentHTML('beforeend',famBeta())}
+  const nav=(d)=>{estado.mesF=Math.max(m0-5,Math.min(m0+1,(estado.mesF??m0)+d));render()};
+  const a=document.getElementById('fAnt'),p=document.getElementById('fProx');if(a)a.onclick=()=>nav(-1);if(p)p.onclick=()=>nav(1);
+  const ad=document.getElementById('famAdd');if(ad)ad.onclick=()=>{estado.famForm={papel:'',nivel:'tudo',renda:false};ir('famadd')};
+  const rc=document.getElementById('famRec');if(rc)rc.onclick=famReceberUI;
+  const at=document.getElementById('famAtual');if(at)at.onclick=()=>{toast('Atualizando a família…');famSinc().catch(e=>toast(e.message))};
+  const dt=document.getElementById('famDet');if(dt)dt.onclick=()=>{estado.famPes='eu';estado.famCat=null;estado.famAb=null;estado.mesD=mesAtual();ir('famdet')};
+  t.querySelectorAll('[data-fam]').forEach(r=>r.onclick=()=>{const m=famMembros().find(x=>x.id===r.dataset.fam);if(!m)return;
+    if(m.estado==='vinculado'){estado.famSel=m.id;ir('familiar');return}famFolhaEstado(m)})}
+function famFolhaEstado(m){
+  const txt=m.estado==='pendente'?`<b>${esc(m.nome)}</b> ainda não aceitou. O Google mandou um e-mail para ${esc(m.email)}. Para aceitar, ${esc(primeiroNome(m.nome))} abre o Domicash › Família › "Recebi um convite" e escolhe o arquivo.`
+    :m.estado==='recusado'?`<b>${esc(m.nome)}</b> não aceitou o convite.`:`O vínculo com <b>${esc(m.nome)}</b> foi desfeito. Nada mais é compartilhado entre vocês.`;
+  sobrepor({titulo:esc(m.nome),corpo:`<div class="sbtxt">${txt}</div>${m.estado==='pendente'?`<button class="btn sec" id="famZap" style="margin-top:12px">${ic('chat',18)} Avisar pelo WhatsApp</button>`:''}`,
+    okTxt:m.estado==='pendente'?'Cancelar o convite':'Tirar da lista',cancelTxt:'Fechar',
+    aoAbrir(){const z=document.getElementById('famZap');if(z)z.onclick=()=>famAvisar(m)},
+    aoOk(){famDesfazer(m).then(()=>{toast(m.estado==='pendente'?'Convite cancelado':'Tirado da lista');render()}).catch(e=>avisarApp(e.message))}})}
+async function famReceberUI(){try{toast('Abrindo o seletor do Google…');await famPreparar();await famReceber();ir('famconvite')}catch(e){if(!e.cancelou)avisarApp(e.message,'Convite')}}
+function telaFamAdd(){const F=estado.famForm||(estado.famForm={papel:'',nivel:'tudo',renda:false});
+  return`<div class="card"><div class="lbl">Nome</div><input id="faNome" placeholder="Ex.: Marina" maxlength="40" value="${esc(F.nome||'')}" autocomplete="off">
+  <div class="lbl" style="margin-top:14px">Quem é para você</div><div class="chips">${FAM_PAPEIS.map(p=>`<button class="chip${F.papel===p?' on':''}" data-fpap="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+  <div class="lbl" style="margin-top:14px">E-mail da conta Google dele(a)</div><input id="faEmail" type="email" inputmode="email" placeholder="nome@gmail.com" value="${esc(F.email||'')}" autocomplete="off">
+  <div class="lbl" style="margin:6px 0 0">O convite chega por esse e-mail, pelo Google Drive.</div></div>
+  <h2>O que ele(a) vai ver do seu</h2><div class="seg" style="flex-wrap:wrap">${FAM_NIVEIS.map(([k,n])=>`<button data-fniv="${k}" class="${F.nivel===k?'on':''}">${n}</button>`).join('')}</div>
+  <div class="lbl" style="margin:-6px 0 14px">Ele(a) escolhe, no celular dele(a), o que você vê do dele(a). Quem te deve e as cobranças nunca aparecem.</div>
+  <h2>Juntar a renda?</h2><div class="seg"><button data-fren="1" class="${F.renda?'on':''}">Sim, pedir</button><button data-fren="0" class="${F.renda?'':'on'}">Agora não</button></div>
+  <div class="lbl" style="margin:-6px 0 14px">Somando a renda, vocês veem o que cada um ganha, gasta e quanto sobra para os dois. Só vale se ele(a) também confirmar.</div>
+  <button class="btn" id="faEnviar">Enviar convite</button>`}
+function ligarFamAdd(){const F=estado.famForm,t=document.getElementById('tela');
+  const guarda=()=>{F.nome=document.getElementById('faNome').value;F.email=document.getElementById('faEmail').value};
+  t.querySelectorAll('[data-fpap]').forEach(b=>b.onclick=()=>{guarda();F.papel=b.dataset.fpap;render()});
+  t.querySelectorAll('[data-fniv]').forEach(b=>b.onclick=()=>{guarda();F.nivel=b.dataset.fniv;render()});
+  t.querySelectorAll('[data-fren]').forEach(b=>b.onclick=()=>{guarda();F.renda=b.dataset.fren==='1';render()});
+  document.getElementById('faEnviar').onclick=async()=>{guarda();const nome=(F.nome||'').trim(),email=(F.email||'').trim();
+    if(!nome)return avisarApp('Escreva o nome do familiar.');if(!F.papel)return avisarApp('Escolha quem ele(a) é para você.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return avisarApp('Confira o e-mail da conta Google dele(a).');
+    if(contaGoogle()&&email.toLowerCase()===contaGoogle().email.toLowerCase())return avisarApp('Esse é o seu próprio e-mail. Use o da conta Google do familiar.');
+    if(famMembros().some(m=>m.email===email.toLowerCase()&&['pendente','vinculado'].includes(m.estado)))return avisarApp('Já existe um convite ou vínculo com esse e-mail.');
+    const b=document.getElementById('faEnviar');b.disabled=true;b.textContent='Enviando…';
+    try{await famPreparar();const m=await famConvidar({nome,papel:F.papel,email,nivel:F.nivel,renda:F.renda});estado.famForm=null;ir('familia');
+      sobrepor({titulo:'Convite enviado',corpo:`<div class="sbtxt">O Google mandou um e-mail para <b>${esc(m.email)}</b>. ${esc(primeiroNome(m.nome))} abre o Domicash › Família › "Recebi um convite" e escolhe o arquivo <b>Domicash Família - ${esc(famMeuNome())} e ${esc(m.nome)}</b>. Até lá, fica "pendente".</div>`,okTxt:'Avisar pelo WhatsApp',cancelTxt:'Fechar',aoOk(){famAvisar(m)}})}
+    catch(e){b.disabled=false;b.textContent='Enviar convite';avisarApp(e.offline?'Sem internet. Tente de novo quando a conexão voltar.':e.message,'Não foi possível enviar')}}}
+function telaFamConvite(){const C=estado.famConvite;if(!C)return'<div class="empty">Nenhum convite aberto.</div>';const a=C.f.a,F=estado.famForm2||(estado.famForm2={papel:FAM_INVERSO[a.papel]||'',nivel:'tudo',renda:!!a.renda});
+  return`<div class="vnmes"><div style="padding:14px 0 4px"><div class="sv" style="font-size:24px">${esc(a.nome)} quer se vincular a você</div><div class="sl">${a.papel?`cadastrou você como ${esc(a.papel.toLowerCase())}`:''}</div></div></div>
+  <div class="card vnmesc">${famLin(`Você vai ver do ${esc(primeiroNome(a.nome))}`,nivelTxt(a.nivel))}${famLin('Juntar a renda',a.renda?`${esc(primeiroNome(a.nome))} pediu`:'não pedido')}</div>
+  <h2>${esc(primeiroNome(a.nome))} é para você</h2><div class="chips" style="margin-bottom:14px">${FAM_PAPEIS.map(p=>`<button class="chip${F.papel===p?' on':''}" data-fpap="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+  <h2>E ${esc(primeiroNome(a.nome))}, vai ver o seu?</h2><div class="seg" style="flex-wrap:wrap">${FAM_NIVEIS.map(([k,n])=>`<button data-fniv="${k}" class="${F.nivel===k?'on':''}">${n}</button>`).join('')}</div>
+  <h2>Juntar a renda?</h2><div class="seg"><button data-fren="1" class="${F.renda?'on':''}">Sim</button><button data-fren="0" class="${F.renda?'':'on'}">Agora não</button></div>
+  <div class="lbl" style="margin:-6px 0 14px">Quem te deve e as cobranças nunca vão para a família. Você muda ou desfaz quando quiser.</div>
+  <button class="btn ok2" id="fcAceitar">Aceitar</button><button class="btn sec" id="fcRecusar" style="margin-top:10px">Agora não</button>`}
+function ligarFamConvite(){const F=estado.famForm2,t=document.getElementById('tela');if(!F)return;
+  t.querySelectorAll('[data-fpap]').forEach(b=>b.onclick=()=>{F.papel=b.dataset.fpap;render()});
+  t.querySelectorAll('[data-fniv]').forEach(b=>b.onclick=()=>{F.nivel=b.dataset.fniv;render()});
+  t.querySelectorAll('[data-fren]').forEach(b=>b.onclick=()=>{F.renda=b.dataset.fren==='1';render()});
+  const fazer=async ac=>{if(ac&&!F.papel)return avisarApp('Escolha quem ele(a) é para você.');try{await famAceitar(F,ac);estado.famForm2=null;ir('familia');toast(ac?'Vinculados!':'Convite recusado')}catch(e){avisarApp(e.offline?'Sem internet. Tente de novo.':e.message)}};
+  document.getElementById('fcAceitar').onclick=()=>fazer(true);document.getElementById('fcRecusar').onclick=()=>fazer(false)}
+function telaFamiliar(){const m=famMembros().find(x=>x.id===estado.famSel);if(!m)return'<div class="empty">Familiar não encontrado.</div>';
+  const i=famMembros().indexOf(m)+1,c=famCache()[m.id]||{},d=famDadosDe(m),m0=mesAtual(),x=d&&d.meses&&d.meses[m0],r=famRendaEstado(m),nm=primeiroNome(m.nome);
+  let h=`<div class="vnmes"><div style="padding:8px 0 2px"><div class="sl">${esc(m.papel||'')} · só para ver · ${tempoAtras(c.lido)}</div>${x?`<div class="sv">${x.livre<0?'− ':''}${brl(Math.abs(x.livre))}</div><div class="sl">livre de ${esc(nm)} em ${MESES_LONGOS[m0%12].toLowerCase()}</div>`:`<div class="sv" style="font-size:24px">${esc(m.nome)}</div>`}</div></div>`;
+  if(!x)h+=`<div class="card vnmesc"><div class="lbl" style="margin:0;line-height:1.5">${esc(nm)} não compartilha os números dele(a) com você${c.lido?'':' (ou ainda não atualizou)'}. Cada um escolhe o que mostra.</div></div>`;
+  else{h+=`<div class="card vnmesc"><div class="lbl" style="margin:0">Entra</div>${famLin('Renda',sgn(x.en),'','var(--ok)')}${x.fora?famLin('Recebido de outras pessoas',sgn(x.fora),'sem nomes','var(--ok)'):''}
+    <div class="lbl" style="margin:10px 0 0">Sai</div>${famLin('Contas',sgn(-x.contas),'','var(--bad)')}${x.metas?famLin('Metas',sgn(-x.metas),'','var(--bad)'):''}</div>`;
+    if(d.prox&&d.prox.length)h+=`<h2>Próximos pagamentos de ${esc(nm)}</h2><div class="card" style="padding:6px 14px">${d.prox.map(p=>famLin(esc(p.rot),num(p.v),p.dia?`dia ${p.dia}`:'')).join('')}</div>`;
+    if(d.metas&&d.metas.length)h+=`<h2>Metas de ${esc(nm)}</h2><div class="card" style="padding:6px 14px">${d.metas.map(t=>{const p=t.alvo?Math.min(100,Math.round(t.g/t.alvo*100)):0;return famLin(esc(t.nome),p+'%',`${num(t.g)} de ${num(t.alvo)}`)+`<div style="height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:-2px 0 6px"><div style="width:${p}%;height:100%;background:var(--ok)"></div></div>`}).join('')}</div>`;
+    const ms=Object.keys(d.meses).map(Number).filter(M=>M<=m0).sort((a,b)=>a-b),mx=Math.max(1,...ms.map(M=>Math.abs(d.meses[M].livre)));
+    h+=`<h2>Mês a mês</h2><div class="card"><div style="display:flex;align-items:flex-end;gap:8px;height:110px">${ms.map(M=>{const v=d.meses[M].livre;return`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px;font-size:11px;color:var(--tx2)"><span style="white-space:nowrap">${famCurto(v)}</span><div style="width:100%;height:${Math.max(3,Math.abs(v)/mx*80)}%;border-radius:6px 6px 2px 2px;background:${v<0?'var(--bad)':'var(--ok)'}"></div>${MESES[M%12]}</div>`}).join('')}</div><div class="lbl" style="margin:6px 0 0">Quanto ficou livre em cada mês.</div></div>`;
+    if(d.cats)h+=`<button class="btn" id="fmDet" style="margin-bottom:14px">${ic('table',18)} Ver os gastos detalhados</button>`}
+  h+=`<h2>O que você mostra para ${esc(nm)}</h2><div class="seg" style="flex-wrap:wrap">${FAM_NIVEIS.map(([k,n])=>`<button data-fniv="${k}" class="${m.nivel===k?'on':''}">${n}</button>`).join('')}</div>`;
+  const rt={sim:'Vocês dois confirmaram. A renda está somada na Família.',voce:`Você confirmou. Falta ${esc(nm)} confirmar no celular dele(a).`,ele:`${esc(nm)} pediu. Falta você confirmar.`,nao:'Desligada. Cada um vê só o que o outro mostra.'}[r];
+  h+=`<h2>Juntar a renda</h2><div class="card">${famLin('Situação',r==='sim'?'somada':r==='nao'?'desligada':'pendente','',r==='sim'?'var(--ok)':'var(--tx2)')}<div class="lbl" style="margin:4px 0 10px">${rt}</div><button class="btn ${m.renda?'sec':''}" id="fmRenda">${m.renda?'Sair da renda conjunta':r==='ele'?'Confirmar':'Pedir para juntar'}</button></div>`;
+  h+=`<h2>Vínculo</h2><div class="card">${famLin('Desde',dataBR(m.desde))}${famLin(`${esc(nm)} é para você`,`<button class="tslink" id="fmPapel" style="padding:8px 4px;margin:-8px -4px">${esc(m.papel||'escolher')}</button>`)}${famLin(`${esc(nm)} mostra para você`,nivelTxt(c.outro&&c.outro.nivel||'nada'))}
+    <button class="btn sec" id="fmSair" style="margin-top:10px;color:var(--bad);border-color:var(--bad)">Desvincular</button><div class="lbl" style="margin:8px 0 0">Vale na hora, sem precisar do outro. Cada um continua com os próprios dados.</div></div>`;
+  return h}
+function ligarFamiliar(){const m=famMembros().find(x=>x.id===estado.famSel);if(!m)return;const t=document.getElementById('tela'),nm=primeiroNome(m.nome);
+  const dt=document.getElementById('fmDet');if(dt)dt.onclick=()=>{estado.famPes=m.id;estado.famCat=null;estado.famAb=null;estado.mesD=mesAtual();ir('famdet')};
+  t.querySelectorAll('[data-fniv]').forEach(b=>b.onclick=()=>{m.nivel=b.dataset.fniv;salvar();famDepois(500);render();toast(`${nm} passa a ver: ${nivelTxt(m.nivel).toLowerCase()}`)});
+  document.getElementById('fmRenda').onclick=()=>{m.renda=!m.renda;salvar();famDepois(500);render()};
+  document.getElementById('fmPapel').onclick=()=>sobrepor({titulo:`${esc(nm)} é para você`,corpo:`<div class="chips">${FAM_PAPEIS.map(p=>`<button class="chip${m.papel===p?' on':''}" data-fpap2="${esc(p)}">${esc(p)}</button>`).join('')}</div>`,okTxt:'Fechar',cancelTxt:'',
+    aoAbrir(){document.querySelectorAll('[data-fpap2]').forEach(b=>b.onclick=()=>{m.papel=b.dataset.fpap2;salvar();famDepois(500);fecharModal();render()})}});
+  document.getElementById('fmSair').onclick=()=>perguntar(`Desvincular de ${m.nome}?`,`Vocês deixam de ver os dados um do outro, e a renda deixa de ser somada. Para voltar, é preciso um convite novo.`,'Desvincular',()=>{famDesfazer(m).then(()=>{estado.famSel=null;ir('familia');toast('Vínculo desfeito')}).catch(e=>avisarApp(e.offline?'Sem internet. Tente de novo.':e.message))})}
+// Gastos detalhados: eu ou um familiar, mês a mês (o mês anterior, o atual e o próximo)
+function famDetDe(k,M){if(k==='eu'){const it=famItensMes(M),cats={};it.forEach(x=>cats[x.cat]=r2((cats[x.cat]||0)+x.v));return{nome:famMeuNome(),itens:it,cats,nivel:'tudo'}}
+  const m=famMembros().find(x=>x.id===k),d=m&&famDadosDe(m);if(!d)return null;
+  return{nome:m.nome,itens:d.itens?d.itens[M]||[]:null,cats:d.cats?d.cats[M]||{}:null,nivel:d.nivel}}
+function telaFamDet(){const m0=mesAtual(),M=estado.mesD??(estado.mesD=m0),pes=['eu',...famMembros().filter(m=>{const d=famDadosDe(m);return m.estado==='vinculado'&&d&&d.cats}).map(m=>m.id)];
+  if(!pes.includes(estado.famPes))estado.famPes='eu';const k=estado.famPes,D=famDetDe(k,M)||{nome:'',itens:[],cats:{}},cats=Object.entries(D.cats||{}).sort((a,b)=>b[1]-a[1]),T=r2(cats.reduce((s,x)=>s+x[1],0));
+  const corDe=c=>famCor(Math.max(0,cats.findIndex(x=>x[0]===c))),pc=v=>T?Math.round(v/T*100):0,cat=estado.famCat;
+  const chips=`<div class="chips" style="justify-content:center;margin-top:8px">${pes.map((p,i)=>{const nome=p==='eu'?'Você':primeiroNome(famMembros().find(x=>x.id===p).nome);return`<button class="chip${p===k?' on':''}" data-fpes="${esc(p)}" style="border-radius:999px;padding:5px 12px 5px 5px">${famAv(p==='eu'?famMeuNome():nome,p==='eu'?0:famMembros().findIndex(x=>x.id===p)+1,24)} ${esc(nome)}</button>`}).join('')}</div>`;
+  let h=`<div class="vnmes">${famNavMes(M,'dAnt','dProx')}${chips}<div style="padding:10px 0 2px"><div class="sv">${brl(T)}</div><div class="sl">gastos de ${k==='eu'?'você':esc(primeiroNome(D.nome))} em ${MESES_LONGOS[M%12].toLowerCase()}</div></div></div>`;
+  if(!cats.length)return h+`<div class="card vnmesc"><div class="lbl" style="margin:0">Nenhum gasto em ${MESES_LONGOS[M%12].toLowerCase()}.</div></div>`;
+  h+=`<div class="card vnmesc"><div style="display:flex;gap:3px;height:14px;border-radius:7px;overflow:hidden">${cats.map(([c,v])=>`<i style="flex:${v};background:${corDe(c)};opacity:${!cat||cat===c?1:.25}"></i>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 10px;margin-top:8px">${cats.map(([c,v])=>`<button data-fcat="${esc(c)}" style="min-width:0;display:flex;align-items:center;gap:7px;background:${cat===c?'var(--pri-l)':'none'};border:0;padding:6px 4px;border-radius:6px;text-align:left;color:var(--tx);opacity:${!cat||cat===c?1:.5}"><i style="width:10px;height:10px;border-radius:3px;background:${corDe(c)};flex:none"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c)}</span><b style="font-size:13px;color:var(--tx2)">${pc(v)}%</b></button>`).join('')}</div>
+    ${cat?`<button class="mini" data-fcat="${esc(cat)}" style="margin-top:8px">Mostrando só ${esc(cat)} · ${num(D.cats[cat]||0)} ✕</button>`:''}`;
+  if(D.itens){const fp={};D.itens.forEach(x=>{const f=x.cartao?'Cartão':x.lj;fp[f]=r2((fp[f]||0)+x.v)});
+    h+=`<div class="lbl" style="margin:12px 0 4px">Como pagou</div><div style="display:flex;gap:8px;flex-wrap:wrap">${Object.entries(fp).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([n,v])=>`<span style="flex:1;min-width:80px;background:var(--surf);border-radius:10px;padding:7px 9px;font-size:12px;color:var(--tx2)"><b style="display:block;font-size:16px;color:var(--tx)">${pc(v)}%</b>${esc(n)}</span>`).join('')}</div>`}
+  h+=`</div>`;
+  if(!D.itens)return h+`<div class="card"><div class="lbl" style="margin:0">${esc(primeiroNome(D.nome))} mostra só as categorias, sem cada gasto.</div></div>`;
+  const vis=D.itens.filter(x=>!cat||x.cat===cat),ord=estado.famOrd==='maiores';
+  const item=(x,j)=>{const id=k+'|'+M+'|'+j,ab=estado.famAb===id;return`<button class="row" data-fab="${id}" style="width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:var(--tx)"><span class="av" style="background:${corDe(x.cat)};color:${famTx(corDe(x.cat))};border-radius:12px;font-size:13px">${esc(iniciais(x.cat))}</span><div class="grow"><div class="t">${esc(x.nm)}</div><div class="s">${esc([x.cat,x.cartao?'cartão '+x.lj:x.lj,x.parc,x.mensal?'mensal':''].filter(Boolean).join(' · '))}</div></div><b style="white-space:nowrap${x.pago?';color:var(--ok)':''}">${x.pago?ic('check',13)+' ':''}${num(x.v)}</b></button>`+
+    (ab?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surf);border-radius:10px;padding:9px 11px;margin:4px 0 8px;font-size:13.5px">${[['Categoria',x.cat],['Pagamento',x.cartao?'Cartão '+x.lj:x.lj],['Parcela',x.parc||(x.mensal?'mensal':'à vista')],['Situação',x.pago?'pago':'a pagar'],['Dia',x.dia?`dia ${x.dia}`:'sem dia']].map(([a,b])=>`<div><span style="display:block;color:var(--tx2);font-size:11.5px">${a}</span>${esc(b)}</div>`).join('')}</div>`:'')};
+  h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px"><h2 style="margin:0">Gastos</h2><div class="seg" style="margin:0;width:170px"><button data-ford="dia" class="${ord?'':'on'}">Por dia</button><button data-ford="maiores" class="${ord?'on':''}">Maiores</button></div></div>`;
+  if(ord)h+=`<div class="card" style="padding:4px 14px">${[...vis].sort((a,b)=>b.v-a.v).map(x=>item(x,D.itens.indexOf(x))).join('')}</div>`;
+  else{const dias=[...new Set(vis.map(x=>x.dia))];h+=dias.map(dd=>{const g=vis.filter(x=>x.dia===dd);return`<div class="lbl" style="display:flex;justify-content:space-between;margin:12px 4px 4px;font-weight:700"><span>${dd?new Date(Math.floor(M/12),M%12,dd).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric'}).replace('.','').replace(/^./,c=>c.toUpperCase()):'Sem dia'}</span><span>${num(r2(g.reduce((s,x)=>s+x.v,0)))}</span></div><div class="card" style="padding:4px 14px;margin-bottom:6px">${g.map(x=>item(x,D.itens.indexOf(x))).join('')}</div>`}).join('')}
+  return h+`<div class="lbl" style="margin:10px 2px 16px">${k==='eu'?'É assim que a família vê os seus gastos, para quem você mostra "Tudo, detalhado".':'Só para ver: nada aqui pode ser mudado.'} Toque num gasto para ver mais.</div>`}
+function ligarFamDet(){const t=document.getElementById('tela'),m0=mesAtual(),y=()=>{const v=scrollY;render();scrollTo(0,v)};
+  const nav=d=>{estado.mesD=Math.max(m0-1,Math.min(m0+1,(estado.mesD??m0)+d));estado.famCat=null;estado.famAb=null;render()};
+  document.getElementById('dAnt').onclick=()=>nav(-1);document.getElementById('dProx').onclick=()=>nav(1);
+  t.querySelectorAll('[data-fpes]').forEach(b=>b.onclick=()=>{estado.famPes=b.dataset.fpes;estado.famCat=null;estado.famAb=null;render()});
+  t.querySelectorAll('[data-fcat]').forEach(b=>b.onclick=()=>{estado.famCat=estado.famCat===b.dataset.fcat?null:b.dataset.fcat;estado.famAb=null;y()});
+  t.querySelectorAll('[data-ford]').forEach(b=>b.onclick=()=>{estado.famOrd=b.dataset.ford;estado.famAb=null;y()});
+  t.querySelectorAll('[data-fab]').forEach(b=>b.onclick=()=>{estado.famAb=estado.famAb===b.dataset.fab?null:b.dataset.fab;y()})}
+// ==== fim da Família ====
 function telaBackup(){
   const c=cfgBackup(),est=estBackup(),tem=!!pb();
   const bt=(id,icone,txt,sec)=>`<button class="btn${sec?' sec':''}" id="${id}" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px">${ic(icone,19)} ${txt}</button>`;
@@ -5478,6 +5819,10 @@ sinalSinc();sincDepois(1500);
 (function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{sincDepois(isActive?900:0)})})();
 addEventListener('online',()=>sincDepois(500));
 setInterval(()=>{if(document.visibilityState==='visible')sincDepois(0)},15e3);// 15 s: o Guia promete "em poucos segundos"; sem mudança, só pergunta a versão ao Drive
+// v2.0 Família: ao abrir, ao voltar para o app e a cada 60 s com o app na frente (só quem tem familiar)
+famDepois(3000);
+(function(){const A=plugin('App');if(A)A.addListener('appStateChange',({isActive})=>{if(isActive)famDepois(1200)})})();
+setInterval(()=>{if(document.visibilityState==='visible')famDepois(0)},60e3);
 }// fim do app principal (o pop-up da bolha não roda o que está acima)
 </script>
 <script>
