@@ -41,7 +41,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
     <li>Se você entrar com a conta do Google, o backup vai para uma <b>pasta oculta do app no seu próprio Google Drive</b>. O app não vê seus outros arquivos.</li>
     <li>Com a mesma conta do Google em mais de um celular, os dados ficam iguais nos dois <b>por essa mesma pasta do seu Drive</b>. Eles não passam por nenhum servidor nosso.</li>
     <li>A assinatura do <b>Domicash Pro</b> é paga pelo <b>Google Play</b>. Nós não recebemos os dados do seu cartão nem do seu pagamento.</li>
-    <li>Não há anúncios, rastreamento, venda ou compartilhamento de dados.</li>
+    <li>Não há anúncios, rastreamento nem venda de dados. Seus dados só vão para outra pessoa se você usar a <b>Família</b>: você convida (ou aceita) e escolhe o que ela vê.</li>
   </ul>
 </div>
 
@@ -70,6 +70,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
   <tr><th>Informação</th><th>Para que é usada</th></tr>
   <tr><td>Seu nome, e-mail e foto de perfil</td><td>Mostrar qual conta está conectada (Ajustes › Meus dados) e confirmar sua identidade em "Esqueci a senha" do app.</td></tr>
   <tr><td>Acesso à pasta de dados do app no seu Google Drive (<code>drive.appdata</code>)</td><td>Salvar e restaurar os backups do Domicash e manter iguais os celulares que usam a mesma conta. É uma pasta <b>oculta e exclusiva do app</b>: o Domicash <b>não consegue ver, abrir ou alterar seus outros arquivos</b> do Drive.</td></tr>
+  <tr><td>Acesso aos arquivos do Drive criados ou escolhidos no app (<code>drive.file</code>)</td><td>Só na Família: criar o arquivo do vínculo e compartilhá-lo com o familiar, ou abrir o arquivo do convite que você recebeu. O Domicash <b>só enxerga esses arquivos</b>, nunca os seus outros arquivos do Drive.</td></tr>
 </table>
 <p>Os backups vão <b>direto do seu celular para o seu Drive</b>, sem passar por nenhum servidor nosso. Você pode desconectar a conta a qualquer momento em Ajustes › Meus dados.</p>
 <p><b>Celulares com a mesma conta (sincronização):</b> com a conta conectada, o app guarda nessa pasta oculta um arquivo com uma cópia dos seus dados, sempre atualizada. Os outros celulares com a mesma conta leem esse arquivo para mostrar o que você lançou em qualquer um deles. Junto vão:</p>
@@ -78,6 +79,15 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
   <li>a hora em que cada coisa mudou, para saber qual mudança é a mais recente quando a mesma coisa é alterada em dois celulares.</li>
 </ul>
 <p>Isso acontece só entre os seus celulares e o seu Drive. Para parar, toque em "Desligada" em Ajustes › Meus dados › Sincronizar os celulares, ou saia da conta do Google. Os dados que já estão em cada celular continuam nele.</p>
+<p><b>Família (ver as contas junto com quem mora com você):</b> é opcional e só começa quando você convida alguém ou aceita um convite.</p>
+<ul>
+  <li>Quem convida cria, no <b>próprio Google Drive</b>, um arquivo "Domicash Família" e o compartilha <b>só com o e-mail do familiar</b>. Quem recebe escolhe esse arquivo uma vez, na janela do Google.</li>
+  <li>Daí em diante, cada celular lê a parte do outro e grava a sua nesse arquivo, direto entre o celular e o Drive, <b>sem passar por nenhum servidor nosso</b>.</li>
+  <li>O que vai para o familiar é o que <b>você escolhe para cada pessoa</b>: tudo, detalhado (cada conta, com nome, categoria, banco, valor e dia), por categoria, só os totais do mês, ou nada. Vão também o seu nome, o e-mail da sua conta Google e o papel que você deu a ele (por exemplo, "Esposa").</li>
+  <li>Se os dois confirmarem a <b>renda conjunta</b>, vão os totais do que entra e sai em cada mês, para somar a renda da casa.</li>
+  <li><b>Nunca vão:</b> a tela Pessoas (quem te deve, os nomes e as cobranças), o seu backup, o bloqueio e as senhas.</li>
+  <li>Para parar, toque no familiar e em <b>Desvincular</b>: vale na hora, sem precisar do outro, e o arquivo vai para a lixeira do Drive de quem convidou. O que o familiar já viu antes disso o app não tem como desfazer.</li>
+</ul>
 <p>O uso das informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
 
 <h2>4. Domicash Pro (assinatura)</h2>
@@ -140,7 +150,7 @@ footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(
 <h2>12. Contato</h2>
 <p>Dúvidas sobre privacidade: <a href="mailto:aurothon.studio@gmail.com">aurothon.studio@gmail.com</a></p>
 
-<footer>Domicash · Aurothon Studio · Política de Privacidade · atualizada em 08/12/2026 (inclui a sincronização entre celulares) · <a href="termos.html">Termos de Uso</a></footer>
+<footer>Domicash · Aurothon Studio · Política de Privacidade · atualizada em 09/12/2026 (inclui a Família) · <a href="termos.html">Termos de Uso</a></footer>
 </div>
 </body>
 </html>
