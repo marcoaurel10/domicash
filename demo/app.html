@@ -3836,11 +3836,11 @@ function formLembrete(l,dataPadrao){
 
 // ---- Guia e novidades: boas-vindas, tour com destaque, missões e novidades de cada versão ----
 // Estado em LS_ 'cobrancas_guia' (deste celular): {vistas:[ids], novLida:'1.6', bv:true}
-const VERSAO_APP='2.0.1',VERSAO_BETA=false;// true: versão de teste (selo Beta na Família); o 2.0-beta (52) foi só para o Teste interno da Play
+const VERSAO_APP='2.0.2',VERSAO_BETA=false;// true: versão de teste (selo Beta na Família); o 2.0-beta (52) foi só para o Teste interno da Play
 const versaoTxt=()=>VERSAO_APP+(VERSAO_BETA?' beta':'');
 // No Guia aparece só a 1ª (a versão atual); as anteriores ficam só como registro (o histórico completo está nas Releases e em versoes/)
 const NOVIDADES=[
-  ['2.0.1','dez 2026','Família',['Novo no menu ☰: Família. Convide quem mora com você pelo e-mail da conta Google. Vinculados, cada um vê o Domicash do outro, só para ver, do jeito que cada um deixar: tudo detalhado, por categoria, só os totais ou nada.','Se os dois confirmarem, a renda é somada: o que cada um ganha, gasta e quanto sobra para a família no mês.','Em Gastos detalhados, cada gasto de cada um, por dia ou pelos maiores, com as categorias e como pagou.','Quem te deve e as cobranças nunca vão para a família. Convidar é Pro; aceitar é grátis.','O Início agora fica no meio da barra de baixo, em destaque.','Contas ganhou abas no topo: Minhas contas, Ganhos, Renda, Metas, Conquistas e Retrospectiva.','O menu ☰ ficou em grupos: Contas, Família, Visão do mês e Agenda em botões grandes no topo; depois, Quem me deve e O app.','Ajustes por dentro para o Android 15 e os mais novos.'],'familia'],
+  ['2.0.2','dez 2026','Família',['Novo no menu ☰: Família. Convide quem mora com você pelo e-mail da conta Google. Vinculados, cada um vê o Domicash do outro, só para ver, do jeito que cada um deixar: tudo detalhado, por categoria, só os totais ou nada.','Se os dois confirmarem, a renda é somada: o que cada um ganha, gasta e quanto sobra para a família no mês.','Em Gastos detalhados, cada gasto de cada um, por dia ou pelos maiores, com as categorias e como pagou.','Quem te deve e as cobranças nunca vão para a família. Convidar é Pro; aceitar é grátis.','O Início agora fica no meio da barra de baixo, em destaque.','Contas ganhou abas no topo: Minhas contas, Ganhos, Renda, Metas, Conquistas e Retrospectiva.','O menu ☰ ficou em grupos: Contas, Família, Visão do mês e Agenda em botões grandes no topo; depois, Quem me deve e O app.','Ajustes por dentro para o Android 15 e os mais novos.','Se o Google tirar a permissão do seu Drive, o Backup e a sincronização avisam e mostram “Entrar de novo” (antes diziam “sem internet”).'],'familia'],
   ['1.29','8 dez 2026','Dois celulares, os mesmos dados',['Com a mesma conta do Google em dois celulares, o que você lança num aparece no outro em poucos segundos, sem apertar nada. Grátis.','Sem internet, cada celular funciona sozinho e junta tudo quando a conexão volta. Mudou a mesma coisa nos dois? Vale a mais recente, e a outra fica no Histórico com Desfazer.','Pela bolha também: depois de registrar, o pop-up mostra o envio para o outro celular e fecha quando termina.','Em Meus dados: ligar ou desligar, "Sincronizar agora" e os celulares da conta. Os backups agora levam o nome do celular: um não apaga mais os do outro.'],'ajustes'],
   ['1.28','8 dez 2026','Bolha: registre sem abrir o app',['Na bolha flutuante (Pro), Paguei, Recebi, Ganho, Nova dívida e E se eu comprar? abrem um pop-up pequeno por cima do app em que você está. Registrou, ficou salvo no Domicash, sem abrir o app.','Na Nova dívida do pop-up dá para escolher a categoria: o app sugere pela descrição e mostra as que você mais usa. No E se eu comprar?, "Cadastrar" já leva para a Nova dívida preenchida.','Depois de registrar, aparece o Desfazer por alguns segundos. Com o bloqueio do app ligado, os atalhos continuam abrindo o app, que pede a digital.'],'aparencia'],
   ['1.27','6 dez 2026','Bolha flutuante',['Uma bolha do Domicash por cima de qualquer app (Pro). Ao tocar, mostra o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash.','Três estilos de menu para escolher: Lista, Leque e Painel. Também o tamanho e o número de contas atrasadas na bolha.','Os valores aparecem escondidos até tocar em "Mostrar". Para tirar, arraste até o ✕. Em Ajustes › Aparência.'],'aparencia'],
@@ -4068,7 +4068,7 @@ const TELAS_AJUDA={
   lembretes:['Avisos e lembretes','Quando e quantas vezes o celular avisa antes de vencer, os avisos automáticos e o "Colocar em dia".',[
     ['Quais são os avisos automáticos?','Limite da categoria (em 80% e ao passar), resumo da semana no domingo e pessoas atrasadas a cada 7 dias. Cada um pode ser desligado aqui.'],
     ['Para que serve "Anoto meus gastos do dia a dia"?','Ligado, o Início mostra os dias da última semana sem nada anotado e ajuda a colocar em dia, um dia por vez.'],['Por que o aviso se repete?','Para você não esquecer se fechar a notificação. Ele para quando você marca como pago. Ajuste em "Repetir no dia".']]],
-  backup:['Backup','Cópias dos seus dados: automática no celular, pelo Google e manual.',[['Onde ficam os backups?','Em Documentos › Domicash (ou na pasta escolhida). Continuam lá mesmo se desinstalar o app. Com a conta do Google conectada, também no seu Google Drive.'],['Como guardar no Google Drive?','Entre com o Google em Ajustes › Meus dados. O app só usa uma pasta oculta dele no seu Drive e não vê seus outros arquivos. Em "Onde salvar" você escolhe Drive, Drive e celular, ou só o celular.'],['E se o Drive estiver cheio?','O backup é salvo no celular na hora e o app avisa. Nada se perde.'],['Uso o app em dois celulares. Os backups se misturam?','Não. Cada backup leva no nome 4 letras do celular, e cada celular só apaga os próprios backups antigos. Para os dois mostrarem os mesmos dados, use a mesma conta do Google: veja Meus dados › Sincronizar os celulares.']]],
+  backup:['Backup','Cópias dos seus dados: automática no celular, pelo Google e manual.',[['Onde ficam os backups?','Em Documentos › Domicash (ou na pasta escolhida). Continuam lá mesmo se desinstalar o app. Com a conta do Google conectada, também no seu Google Drive.'],['Como guardar no Google Drive?','Entre com o Google em Ajustes › Meus dados. O app só usa uma pasta oculta dele no seu Drive e não vê seus outros arquivos. Em "Onde salvar" você escolhe Drive, Drive e celular, ou só o celular.'],['E se o Drive estiver cheio?','O backup é salvo no celular na hora e o app avisa. Nada se perde.'],['Apareceu "perdeu o acesso ao seu Google Drive"?','O Google tirou a permissão do Domicash (por exemplo, o acesso foi removido na sua conta Google). Toque em "Entrar de novo" e escolha a mesma conta: o backup e a sincronização voltam na hora. Enquanto isso, os backups ficam no celular.'],['Uso o app em dois celulares. Os backups se misturam?','Não. Cada backup leva no nome 4 letras do celular, e cada celular só apaga os próprios backups antigos. Para os dois mostrarem os mesmos dados, use a mesma conta do Google: veja Meus dados › Sincronizar os celulares.']]],
   aparencia:['Aparência','Cores do app, cor do topo, widgets, bolha flutuante, tamanho do texto e estilo do gráfico.',[
     ['O que é a bolha flutuante?','Um botão redondo do Domicash que fica por cima de qualquer app. Ao tocar, abre o livre do mês e os atalhos Recebi, Paguei, Ganho, Nova dívida, E se eu comprar?, Agenda e Abrir o Domicash. Dá para escolher entre três estilos de menu: Lista, Leque e Painel.'],
     ['Dá para registrar sem abrir o app?','Sim. Na bolha, Paguei, Recebi, Ganho, Nova dívida e E se eu comprar? abrem um pop-up pequeno por cima do app em que você está. Toque em "Registrar" e fica salvo no Domicash; o Desfazer aparece logo depois. Para outro valor, outra data ou outra pessoa, toque em "Mais opções no app". Com o bloqueio do app ligado, o atalho abre o app e pede a digital.'],
@@ -4659,7 +4659,9 @@ const resumoDados=d=>`${d.dividas.length} dívida${d.dividas.length===1?'':'s'} 
 // aoFim(r): r = 'restaurou' | 'zero' | 'conectou'
 async function conectarGoogle(aoFim){
   const u=await entrarGoogle();if(!u)return false;
-  gravarConta(u);const fim=r=>{if(aoFim)aoFim(r);else render();sincDepois(2500)};
+  gravarConta(u);_tkG=null;const fim=r=>{if(aoFim)aoFim(r);else render();sincDepois(2500)};
+  // 2.0.2: entrou de novo depois de perder o acesso: o backup que ficou só no celular vai para o Drive
+  if(estBackup().drive==='autorizar')setTimeout(()=>backupAuto(true).then(()=>{if(estado.aba==='backup')render()}).catch(()=>{}),1500);
   // v1.29: a conta já é usada em outro celular (tem sincronia.json): a sincronização cuida (traz tudo ou pergunta como juntar)
   if(cfgSinc().on){let tem=false;try{tem=(await driveS().listar()).some(a=>a.nome===ARQ_SINC)}catch(e){}
     if(tem){if(!temDadosLocais()){toast('Trazendo seus dados do outro celular…');const r=await sincronizar({forcar:true});fim(r.ok&&r.recebidas?'restaurou':'conectou')}
@@ -4859,7 +4861,7 @@ async function sincronizar(op={}){
       res={ok:true,recebidas:n,conflitos:conf.length};break}
     if(!res.ok&&!res.motivo&&!res.nada)res={ok:false,motivo:'concorrencia'};
     sinalSinc(res.ok||res.motivo==='pendente'?'ok':'off');
-  }catch(e){c=cfgSinc();c.ultimo=Date.now();c.erro=e.offline?'offline':String(e.message||e).slice(0,120);gravarCfgSinc(c);sinalSinc('off');res={ok:false,erro:c.erro}}
+  }catch(e){c=cfgSinc();c.ultimo=Date.now();c.erro=e.offline?'offline':semAcessoDrive(e)?'autorizar':String(e.message||e).slice(0,120);gravarCfgSinc(c);sinalSinc('off');res={ok:false,erro:c.erro}}
   finally{_sinc.rodando=false;if(_sinc.deNovo){_sinc.deNovo=false;sincDepois(800)}}
   return res}
 // Primeira vez neste celular, com dados aqui e outros no Drive (de outro celular da mesma conta)
@@ -4877,7 +4879,7 @@ function primeiraVezSinc(){const c=cfgSinc();if(!c.pendente)return;
         if(esc2!=='juntar'){const P=pb();if(P){try{await P.gravar({uri:cfgBackup().uri,nome:'antes-de-sincronizar-'+nomeBackup().slice(7),texto:JSON.stringify(db,null,1)})}catch(e){}}}
         const r=await sincronizar({escolha:esc2});
         if(r.ok){toast(esc2==='juntar'?'Pronto: os dois celulares estão juntos':esc2==='drive'?'Pronto: dados trazidos do outro celular':'Pronto: o outro celular recebe estes dados');if(esc2==='juntar')setTimeout(repetidasSinc,1200)}
-        else toast(r.erro==='offline'?'Sem internet. Tente de novo quando conectar.':'Não foi possível sincronizar agora. Tente de novo.')};
+        else toast(r.erro==='offline'?'Sem internet. Tente de novo quando conectar.':r.erro==='autorizar'?'Sem acesso ao Google Drive. Entre de novo com o Google.':'Não foi possível sincronizar agora. Tente de novo.')};
       document.getElementById('svJuntar').onclick=()=>vai('juntar');document.getElementById('svDrive').onclick=()=>vai('drive');document.getElementById('svCel').onclick=()=>vai('cel')}})}
 // Depois de juntar: dívidas iguais (mesma pessoa, banco, nome, valor, parcelas e início) cadastradas nos dois celulares
 function repetidasSinc(){const g=new Map();db.dividas.forEach(d=>{const k=[d.devedor,d.lojaId,d.desc||'',d.valor,d.parcelas,d.inicio,!!d.recorrente].join('|');if(!g.has(k))g.set(k,[]);g.get(k).push(d)});
@@ -4889,27 +4891,32 @@ function repetidasSinc(){const g=new Map();db.dividas.forEach(d=>{const k=[d.dev
 // Meus dados: o cartão da sincronização (com a conta conectada)
 function blocoSinc(){if(!contaGoogle()||!(googlePronto()||window.__driveFalso))return'';const c=cfgSinc(),eu=esteCel(),cs=celsAtivos(c);
   const hr=ms=>new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  const st=!c.on?'Desligada: este celular não envia nem recebe.':c.pendente?'':c.erro==='offline'?`<span style="color:#EF9F27">Sem internet: as mudanças esperam e vão quando a conexão voltar.</span>`
+  const semAc=c.on&&!c.pendente&&semAcessoDrive(c.erro||'');
+  const st=!c.on?'Desligada: este celular não envia nem recebe.':c.pendente?'':semAc?`<span style="color:#EF9F27">Sem acesso ao Google Drive: entre de novo com o Google para voltar a sincronizar.</span>`:c.erro==='offline'?`<span style="color:#EF9F27">Sem internet: as mudanças esperam e vão quando a conexão voltar.</span>`
     :c.erro?`<span style="color:#EF9F27">Não sincronizou da última vez. Tente "Sincronizar agora".</span>`:c.ultimoOk?`<span style="color:var(--ok)">Sincronizado ${quandoBk(c.ultimoOk).replace(/^Hoje, /,'às ').replace(/^Ontem/,'ontem')}</span>`:'Ainda não sincronizou.';
   const velho=c.on&&cs.length>=2&&c.ultimoOk&&Date.now()-c.ultimoOk>3*864e5;
   return`<div class="card" style="margin:0 0 14px"><div class="sw"><div><div class="t">Sincronizar os celulares</div><div class="s">O que você lança aqui aparece nos outros celulares com esta conta, e o contrário também.</div></div><button class="mini${c.on?' ok':''}" id="mdSinc" style="flex:none" aria-pressed="${!!c.on}">${c.on?'Ligada':'Desligada'}</button></div>
     ${c.pendente?`<button class="tslink" id="mdSincPend" style="padding:0;margin-top:8px;color:#EF9F27">Escolha como ficam os dados deste celular e do outro</button>`:`<div class="lbl" style="margin:8px 0 0">${st}</div>`}
     ${velho?`<div class="faixaam" style="margin-top:8px;padding:8px 10px;font-size:13px">${ic('alert',15)} Há mais de 3 dias sem sincronizar. Confira a internet.</div>`:''}
-    ${c.on&&!c.pendente?`<button class="btn sec" id="mdSincAgora" style="margin:10px 0 0">Sincronizar agora</button>`:''}
+    ${semAc?`<button class="btn sec" id="mdSincEntrar" style="margin:10px 0 0">Entrar de novo</button>`:c.on&&!c.pendente?`<button class="btn sec" id="mdSincAgora" style="margin:10px 0 0">Sincronizar agora</button>`:''}
     ${cs.length?`<div class="lbl" style="margin:12px 0 2px;color:var(--tx)"><b>Celulares nesta conta</b></div>${cs.sort((a,b)=>(b.id===eu.id)-(a.id===eu.id)||b.visto-a.visto).map(x=>`<div class="row" style="padding:7px 0"><div class="grow"><div class="t" style="font-size:14px">${ic('phone',15)} ${esc(x.nome)}${x.id===eu.id?' <span class="lbl" style="margin:0">(este)</span>':''}</div><div class="s">${x.id===eu.id?'agora':'visto '+quandoBk(x.visto).toLowerCase()}</div></div>${x.id===eu.id?'':`<button class="mini" data-tirarcel="${esc(x.id)}" aria-label="Tirar ${esc(x.nome)} da lista">Tirar</button>`}</div>`).join('')}`:''}</div>`}
 function ligarSinc(){const $=id=>document.getElementById(id);
   if($('mdSinc'))$('mdSinc').onclick=()=>{const c=cfgSinc();c.on=!c.on;gravarCfgSinc(c);fecharModal();meusDados();sinalSinc();if(c.on)sincDepois(300);toast(c.on?'Sincronização ligada':'Sincronização desligada neste celular')};
   if($('mdSincPend'))$('mdSincPend').onclick=()=>{fecharModal();primeiraVezSinc()};
+  if($('mdSincEntrar'))$('mdSincEntrar').onclick=()=>{fecharModal();conectarGoogle()};
   if($('mdSincAgora'))$('mdSincAgora').onclick=async()=>{const b=$('mdSincAgora');b.disabled=true;b.textContent='Sincronizando…';const r=await sincronizar({forcar:true});// forcar: a própria janela Meus dados conta como "ocupada"
-    toast(r.ok?(r.recebidas?`Sincronizado: ${r.recebidas} mudança${r.recebidas>1?'s':''} recebida${r.recebidas>1?'s':''}`:'Sincronizado'):r.erro==='offline'?'Sem internet agora':r.motivo==='ocupada'?'Tente de novo em instantes':'Não foi possível sincronizar agora');
+    toast(r.ok?(r.recebidas?`Sincronizado: ${r.recebidas} mudança${r.recebidas>1?'s':''} recebida${r.recebidas>1?'s':''}`:'Sincronizado'):r.erro==='offline'?'Sem internet agora':r.erro==='autorizar'?'Sem acesso ao Google Drive. Entre de novo com o Google.':r.motivo==='ocupada'?'Tente de novo em instantes':'Não foi possível sincronizar agora');
     if(document.getElementById('mdSincAgora')){fecharModal();meusDados()}};
   document.querySelectorAll('[data-tirarcel]').forEach(b=>b.onclick=()=>{const c=cfgSinc();c.tirados=[...new Set([...(c.tirados||[]),b.dataset.tirarcel])];if(c.cels)delete c.cels[b.dataset.tirarcel];gravarCfgSinc(c);fecharModal();meusDados();sinalSinc();sincDepois(500);toast('Celular tirado da lista. Se ele ainda usar esta conta, volta a aparecer.')})}
-// Tenta o Drive. Devolve 'ok', 'cheio' (Drive sem espaço) ou 'pendente' (sem internet/outro erro: tenta de novo depois).
+// 2.0.2: o Google tirou a permissão do Drive (precisa_autorizar): não é falta de internet; a pessoa precisa entrar de novo
+function semAcessoDrive(e){return!!e&&(e.autorizar===true||/autorizar/.test(String(e.message||e)))}
+function avisoSemAcessoDrive(id,txt){return`<div class="card" style="border-top-color:#EF9F27"><b>${ic('alert',16)} O Domicash perdeu o acesso ao seu Google Drive</b><div class="lbl" style="margin-top:4px">${txt}</div><button class="btn sec" id="${id}" style="margin-top:10px">Entrar de novo</button></div>`}
+// Tenta o Drive. Devolve 'ok', 'cheio' (Drive sem espaço), 'autorizar' (sem permissão: só volta entrando de novo) ou 'pendente' (sem internet/outro erro: tenta de novo depois).
 async function backupDrive(nome,txt,guarda){
   try{await drive.gravar(nome,txt);
     try{const l=(await drive.listar()).filter(a=>RX_BK.test(a.nome)&&doCelular(a.nome)).sort((a,b)=>b.nome.localeCompare(a.nome));for(const a of l.slice(guarda))await drive.apagar(a.id)}catch(e){}
     return'ok'}
-  catch(e){return e.cheio?'cheio':'pendente'}}
+  catch(e){return e.cheio?'cheio':semAcessoDrive(e)?'autorizar':'pendente'}}
 var _bkRodando=false;
 // Faz o backup em arquivo se estiver na hora (ou se forcar). Devolve {ok,nome,erro,drive}.
 async function backupAuto(forcar){
@@ -5251,6 +5258,7 @@ function telaBackup(){
     if(googlePronto()&&!g)h+=`<div class="card" style="display:flex;gap:12px;align-items:center"><span style="color:var(--pri-tx)">${ic('cloud',22)}</span><div style="flex:1;min-width:0"><div class="t">Guarde também no Google Drive</div><div class="s lbl" style="margin:2px 0 0">Entre com o Google e o backup volta sozinho num celular novo.</div></div><button class="mini" id="bkEntrar">Entrar</button></div>`;
     if(g&&g.pendente)h+=`<div class="card" style="border-top-color:#EF9F27"><b>${ic('alert',16)} Falta escolher qual dos dados vale</b><div class="lbl" style="margin-top:4px">Seu Drive tem um backup diferente deste celular. Até você escolher, o backup fica só no celular.</div><button class="btn sec" id="bkPend" style="margin-top:10px">Escolher agora</button></div>`;
     if(destinoBk()!=='cel'&&est.drive==='cheio')h+=`<div class="card" style="border-top-color:#EF9F27"><b>${ic('alert',16)} Seu Google Drive está cheio</b><div class="lbl" style="margin-top:4px">O último backup foi salvo no celular, em Documentos › Domicash. Libere espaço no Drive ou escolha "Só no celular" em Onde salvar.</div></div>`;
+    else if(destinoBk()!=='cel'&&est.drive==='autorizar'&&g)h+=avisoSemAcessoDrive('bkReautorizar','Os backups estão ficando só no celular. Entre de novo com o Google para voltar a guardar no Drive.');
     else if(destinoBk()!=='cel'&&est.drivePend)h+=`<div class="lbl" style="margin:0 2px 10px">${ic('clock',13)} Sem internet no último backup: ele vai para o Drive quando a conexão voltar. A cópia do celular continua valendo.</div>`;
     h+=`<div class="card"><div class="bkst"><span class="ic${est.quando?'':' off'}">${ic(est.quando?'check':'clock',22)}</span><div style="flex:1;min-width:0"><span class="lbl" style="margin:0">Último backup</span><b>${est.quando?quandoBk(est.quando):'Ainda não feito'}</b><span class="lbl" style="margin:0">${est.quando?`${est.kb} KB · próximo ${prox===0?'hoje':prox===1?'amanhã':`em ${prox} dias`}`:'Toque em "Fazer agora"'}</span></div><button class="mini" id="bkAgora">${ic('repeat',14)} Fazer agora</button></div></div>
     <div class="card" style="padding:2px 14px">
@@ -5310,6 +5318,7 @@ function ligarBackup(){
   const c=cfgBackup(),grava=n=>{gravarCfgBackup(n);const y=scrollY;render();scrollTo(0,y)};
   document.getElementById('bkAtivo').onclick=()=>{grava({...c,ativo:!c.ativo});if(!c.ativo)backupAutoDepois()};
   const be=document.getElementById('bkEntrar');if(be)be.onclick=()=>conectarGoogle();
+  const bra=document.getElementById('bkReautorizar');if(bra)bra.onclick=()=>conectarGoogle();
   const bpd=document.getElementById('bkPend');if(bpd)bpd.onclick=resolverPendente;
   const ag=document.getElementById('bkAgora');if(ag)ag.onclick=async()=>{ag.disabled=true;const r=await backupAuto(true);
     toast(r.ok?`Backup salvo em ${cfgBackup().pastaNome||'Documentos › Domicash'}`:'Não foi possível salvar: '+(r.erro||'tente de novo'));const y=scrollY;render();scrollTo(0,y)};
