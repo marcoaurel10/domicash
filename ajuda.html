@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Ajuda · Domicash</title>
+<meta name="description" content="Dúvidas e soluções para os problemas mais comuns do Domicash: assinatura, sincronia, Família, backup e avisos.">
+<style>
+:root{--bg:#0d0f0e;--card:#151917;--tx:#ECEAE3;--tx2:#A9A69D;--bd:#262b28;--pri:#2E7D4F;--pri-l:#1b2a21;--ouro:#D9A441}
+@media (prefers-color-scheme: light){:root{--bg:#F6F5F1;--card:#fff;--tx:#1f1f1d;--tx2:#5f5e59;--bd:#e3e1da;--pri:#2E7D4F;--pri-l:#E8F2EB;--ouro:#9A6B12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--pri);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px;flex:none}
+h1{font-size:28px;line-height:1.2;margin:0}.sub{color:var(--tx2);font-size:14px;margin:2px 0 0}
+.busca{width:100%;font:inherit;padding:13px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:0 0 10px}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.atalhos a{border:1px solid var(--bd);border-radius:999px;padding:5px 12px;text-decoration:none;font-size:14px;color:var(--tx)}
+h2{font-size:19px;margin:30px 0 8px;border-top:1px solid var(--bd);padding-top:22px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:8px 0;padding:0 16px}
+summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:20px;color:var(--ouro);font-weight:800}details[open] summary::before{content:"–"}
+details>div{padding:0 0 14px 20px}
+ol,ul{padding-left:22px;margin:6px 0}li{margin:4px 0}p{margin:6px 0}
+.pro{font-size:11px;font-weight:800;color:#1f1f1d;background:var(--ouro);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.dica{background:var(--pri-l);border-left:4px solid var(--pri);padding:10px 14px;border-radius:6px;margin:8px 0}
+a{color:var(--ouro)}
+.vazio{display:none;color:var(--tx2);padding:12px 0}
+.contato{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-top:30px}
+footer{margin-top:40px;color:var(--tx2);font-size:13px;border-top:1px solid var(--bd);padding-top:16px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo" aria-hidden="true">D</div>
+  <div><h1>Central de Ajuda</h1><p class="sub"><a href="./">Domicash</a> · Aurothon Studio · Dúvidas e soluções para os problemas mais comuns</p></div>
+</header>
+
+<input class="busca" id="busca" type="search" placeholder="Busque: sincronia, cancelar, convite, backup…" aria-label="Buscar na ajuda">
+<nav class="atalhos"><a href="#assinatura">Assinatura e teste grátis</a><a href="#sincronia">Sincronia entre celulares</a><a href="#familia">Família</a><a href="#backup">Backup e troca de celular</a><a href="#avisos">Avisos, widgets e bolha</a><a href="#dados">Seus dados</a><a href="#suporte">Falar com a gente</a></nav>
+<p class="vazio" id="vazio">Nada encontrado. Tente outra palavra ou <a href="#suporte">fale com a gente</a>.</p>
+
+<h2 id="assinatura">Assinatura e teste grátis</h2>
+<details><summary>Como funciona o teste grátis?</summary><div><p>Na primeira assinatura, você usa o Pro por 30 dias sem pagar. A Google Play pede uma forma de pagamento ao começar, mas só cobra quando os 30 dias acabam.</p><p>O app avisa <b>3 dias e 1 dia antes</b> do fim, no Início e por notificação. Cancelando antes, nada é cobrado, e o Pro continua até o fim dos 30 dias.</p><p>O teste vale uma vez por conta Google em cada assinatura (Pro e Pro Família).</p></div></details>
+<details><summary>Como cancelo a assinatura?</summary><div><ol><li>No app, abra <b>Menu › Domicash Pro</b> e toque em <b>Gerenciar na Play Store</b>.</li><li>Na Google Play, toque em <b>Cancelar assinatura</b>.</li></ol><p>Também dá pela Play Store: seu perfil › Pagamentos e assinaturas › Assinaturas › Domicash. O Pro continua até o fim do período já pago. <b>Desinstalar o app não cancela.</b></p></div></details>
+<details><summary>Fui cobrado depois do teste. E agora?</summary><div><p>A cobrança acontece quando o teste termina sem cancelamento. Se você não queria continuar:</p><ol><li>Cancele como no item acima, para não haver nova cobrança.</li><li>Peça o reembolso pela Google Play: play.google.com › seu perfil › Histórico de pedidos › Domicash › Solicitar reembolso. As regras são as da <a href="https://support.google.com/googleplay/answer/2479637?hl=pt-BR" target="_blank" rel="noopener">política de reembolso da Google Play</a>.</li></ol><p>Se a Play não resolver, <a href="#suporte">fale com a gente</a>.</p></div></details>
+<details><summary>Assinei, mas o Pro não liberou</summary><div><ol><li>Confira se o celular está com internet.</li><li>A conta Google do app (Menu › Ajustes › Meus dados) precisa ser a mesma da Play Store que fez a compra.</li><li>Abra <b>Menu › Domicash Pro</b> e toque em <b>Restaurar compra</b>.</li><li>Ainda não? Feche o app, espere alguns minutos e abra de novo. A Play às vezes demora a confirmar.</li></ol></div></details>
+<details><summary>Troquei de celular. Perdi o Pro?</summary><div><p>Não. No celular novo, entre com a mesma conta Google (Menu › Ajustes › Meus dados) e toque em <b>Restaurar compra</b>, em Menu › Domicash Pro. O Pro volta sem pagar de novo.</p></div></details>
+<details><summary>Apareceu "O Pro está pausado"</summary><div><p>O app confere a assinatura de tempos em tempos. Se o celular passa <b>mais de 7 dias sem internet</b>, o Pro pausa até conseguir conferir. Conecte-se à internet e toque em <b>Tentar de novo</b>: o Pro volta sozinho. O grátis e todos os seus dados continuam ali.</p></div></details>
+<details><summary>Apareceu "Este Domicash não veio da Play Store"</summary><div><p>O Pro só funciona no Domicash baixado pela Google Play. Esse aviso aparece em cópias alteradas ou instaladas de outros lugares.</p><ol><li>Faça um backup (Menu › Ajustes › Backup › <b>Enviar backup agora</b>) e guarde o arquivo.</li><li>Desinstale esse Domicash e instale o da Play Store.</li><li>Restaure o backup (Menu › Ajustes › Backup › <b>Restaurar de um arquivo</b>) e toque em <b>Restaurar compra</b>.</li></ol></div></details>
+<details><summary>Qual a diferença entre Pro e Pro Família?</summary><div><p>O <b>Pro</b> é para você e inclui 1 pessoa na Família, que vê o que vocês compartilham sem ganhar o Pro. No <b>Pro Família</b>, você e até 4 pessoas da casa têm o Pro completo, cada uma no próprio celular, e só você paga.</p></div></details>
+<details><summary>O que é o preço de fundador?</summary><div><p>As 100 primeiras assinaturas anuais (Pro e Pro Família somados) pagam menos: R$ 49,90 no Pro e R$ 79,90 no Pro Família, por ano. O preço é mantido em todas as renovações, enquanto a assinatura continuar ativa. Se for cancelada e feita de novo, vale o preço da época.</p></div></details>
+
+<h2 id="sincronia">Sincronia entre celulares <span class="pro">PRO</span></h2>
+<details><summary>Lancei num celular e não apareceu no outro</summary><div><ol><li>Os dois celulares precisam estar com internet e com o Domicash aberto (ou aberto há pouco).</li><li>Em <b>Menu › Ajustes › Meus dados</b>, confira se os dois estão com a <b>mesma conta Google</b>.</li><li>No mesmo lugar, em <b>Sincronizar os celulares</b>, a sincronia tem que estar <b>Ligada</b> nos dois.</li><li>A sincronia é do Pro: se aparecer "Pausada", veja o item abaixo.</li><li>Espere alguns segundos. Sem internet, as mudanças esperam e vão quando a conexão voltar.</li></ol><p>Tema, tamanho do texto, bolha, widgets e bloqueio não passam de um celular para o outro: cada celular tem os seus.</p></div></details>
+<details><summary>A sincronia aparece "Pausada"</summary><div><p>A sincronia é do Pro. Ela pausa quando a assinatura termina ou o Pro está pausado por falta de internet. Assine ou toque em <b>Restaurar compra</b> (Menu › Domicash Pro), e ela volta sozinha. Nada do que já está em cada celular se perde.</p></div></details>
+<details><summary>Sumiu algo depois de sincronizar</summary><div><p>Quando a mesma coisa é mudada em dois celulares, <b>vale a mudança mais recente</b>. A outra não some: fica no <b>Histórico</b>.</p><ol><li>Abra <b>Menu › Histórico</b>.</li><li>Procure a mudança (use os filtros).</li><li>Toque em <b>Desfazer</b>.</li></ol><p>Apagar algo num celular apaga nos outros. A sincronia não é backup: mantenha o backup ligado.</p></div></details>
+<details><summary>Marquei a mesma parcela como paga nos dois celulares</summary><div><p>Conta as duas. Abra <b>Menu › Histórico</b>, encontre um dos pagamentos repetidos e toque em <b>Desfazer</b>.</p></div></details>
+<details><summary>Apareceu um aviso de limite do dia</summary><div><p>Para evitar abuso, cada pessoa tem um limite diário de uso do servidor, muito acima do uso normal. Se ele for atingido, a sincronia volta sozinha no dia seguinte, sem perder nada. Se isso se repetir, pode ser um defeito: <a href="#suporte">fale com a gente</a>.</p></div></details>
+<details><summary>O app trava ou fica lento ao sincronizar</summary><div><ol><li>Feche o app e abra de novo.</li><li>Confira se há atualização do Domicash na Play Store.</li><li>Continua? <a href="#enviar-backup">Envie um backup</a> e conte o que acontece. Com ele, conseguimos reproduzir o problema.</li></ol></div></details>
+
+<h2 id="familia">Família</h2>
+<details><summary>Como convido alguém?</summary><div><p>Convidar é do Pro (no Pro, 1 pessoa; no Pro Família, até 4). Abra <b>Menu › Família</b>, toque em convidar e digite o <b>e-mail da conta Google</b> da pessoa. Aceitar o convite é grátis.</p></div></details>
+<details><summary>Como aceito um convite?</summary><div><ol><li>Entre no app com a <b>mesma conta Google do e-mail que recebeu o convite</b> (Menu › Ajustes › Meus dados).</li><li>Abra <b>Menu › Família</b> e toque em <b>Recebi um convite</b>.</li><li>Escolha o convite de quem te chamou.</li></ol></div></details>
+<details><summary>O convite não aparece</summary><div><ul><li>A conta Google do seu app é a mesma do e-mail convidado? Confira em Menu › Ajustes › Meus dados.</li><li>Peça para quem convidou conferir o e-mail digitado. Se estiver errado, ele desfaz e convida de novo.</li><li>Os dois precisam estar com internet.</li></ul></div></details>
+<details><summary>Apareceu "Família cheia"</summary><div><p>O plano de quem convida já usou todas as vagas: 1 no Pro, 4 no Pro Família. Para chamar outra pessoa, desvincule alguém ou passe para o Pro Família.</p></div></details>
+<details><summary>Eu tinha o Pro pela Família e perdi</summary><div><p>No Pro Família, os convidados têm o Pro enquanto a assinatura de quem convidou estiver ativa. Se ela terminar, ou se você for desvinculado, você volta ao grátis. Seus dados e o vínculo continuam.</p></div></details>
+<details><summary>O que o outro vê do meu? Como desfaço?</summary><div><p>Só o que você escolher para cada familiar: tudo, detalhado, por categoria, só os totais do mês ou nada. Quem te deve e as cobranças <b>nunca</b> vão. Para parar, toque no familiar e em <b>Desvincular</b>: vale na hora, sem precisar do outro.</p></div></details>
+
+<h2 id="backup">Backup e troca de celular</h2>
+<details><summary>Onde ficam os backups?</summary><div><p>Em <b>Documentos › Domicash</b> (ou na pasta que você escolheu). Eles continuam lá mesmo se você desinstalar o app. No Pro, também no seu Google Drive, numa pasta oculta que só o app usa.</p></div></details>
+<details><summary>Vou trocar de celular. Como levo tudo?</summary><div><p><b>Com o Pro:</b> no celular novo, entre com a mesma conta Google. A sincronia ou o backup do Drive trazem tudo.</p><p><b>No grátis:</b></p><ol><li>No celular antigo: Menu › Ajustes › Backup › <b>Enviar backup agora</b>, e mande o arquivo para você mesmo (e-mail, WhatsApp…).</li><li>No celular novo, baixe o arquivo, abra Menu › Ajustes › Backup › <b>Restaurar de um arquivo</b> e escolha-o.</li></ol></div></details>
+<details><summary>Apareceu "perdeu o acesso ao seu Google Drive"</summary><div><p>O Google tirou a permissão do Domicash, por exemplo porque o acesso foi removido na sua conta Google. Toque em <b>Entrar de novo</b> e escolha a mesma conta, e o backup volta na hora. Enquanto isso, os backups ficam no celular.</p></div></details>
+<details><summary>E se o Drive estiver cheio?</summary><div><p>O backup é salvo no celular na hora, e o app avisa. Nada se perde.</p></div></details>
+
+<h2 id="avisos">Avisos, widgets e bolha</h2>
+<details><summary>Os avisos de vencimento não chegam</summary><div><ol><li>No Android: Configurações › Apps › Domicash › <b>Notificações</b>: deixe ligadas.</li><li>Ainda em Apps › Domicash › <b>Bateria</b>: escolha "Sem restrições". Alguns celulares (Samsung, Xiaomi, Motorola) fecham apps em segundo plano para economizar bateria, e os avisos atrasam.</li><li>No app, em Menu › Ajustes › Avisos e lembretes, confira se o aviso está ligado e o horário.</li></ol></div></details>
+<details><summary>O widget mostra "Valores ocultos"</summary><div><p>Com o bloqueio do app ligado, nomes e valores não vão para o widget. Com o olho fechado, os valores não vão. É de propósito, para quem pegar o celular não ver.</p></div></details>
+<details><summary>Como tiro a bolha da tela?</summary><div><p>Arraste a bolha até o <b>✕</b> que aparece embaixo, ou toque em <b>Desligar</b> na notificação fixa. Para ligar de novo: Menu › Ajustes › Aparência › Bolha na tela.</p></div></details>
+
+<h2 id="dados">Seus dados</h2>
+<details><summary>Onde ficam meus dados?</summary><div><p>No grátis, só no seu celular. No Pro, a sincronia e a Família usam o servidor do Domicash, e o backup pode ir para o seu Google Drive. <b>A Aurothon Studio não abre a cópia da sincronia.</b> Detalhes na <a href="privacidade.html">Política de Privacidade</a>.</p></div></details>
+<details><summary>Como apago meus dados do servidor? <span class="pro">PRO</span></summary><div><p>Em <b>Menu › Ajustes › Meus dados › Apagar meus dados do servidor</b>. Isso apaga a cópia da sincronia, a Família e o seu e-mail. Fica só o registro da compra que a lei exige. Isso não cancela a assinatura: o cancelamento é na Play Store.</p><p>Se você não usar mais o Pro, essas cópias são apagadas sozinhas 90 dias depois do fim da assinatura, com aviso antes.</p></div></details>
+<details><summary>Quero apagar tudo</summary><div><p>Siga o passo a passo em <a href="excluir-dados.html">Excluir sua conta e seus dados</a>.</p></div></details>
+
+<h2 id="suporte">Falar com a gente</h2>
+<details id="enviar-backup" open><summary>Como enviar um backup para nos ajudar a resolver um problema</summary><div>
+<p>Como não abrimos os seus dados no servidor, alguns problemas só conseguimos entender com um backup que <b>você</b> escolhe nos mandar.</p>
+<ol><li>No app, abra <b>Menu › Ajustes › Backup</b> e toque em <b>Enviar backup agora</b>.</li><li>Escolha o seu e-mail e envie para <a href="mailto:aurothon.studio@gmail.com">aurothon.studio@gmail.com</a>.</li><li>No e-mail, conte o que aconteceu, em que tela, e o modelo do celular.</li></ol>
+<div class="dica">O backup tem todos os seus dados do app. Só mande se quiser. Usamos o arquivo apenas para resolver o seu problema e o apagamos quando terminamos.</div></div></details>
+<div class="contato"><b>Não achou a resposta?</b><p>Escreva para <a href="mailto:aurothon.studio@gmail.com">aurothon.studio@gmail.com</a>, contando o que aconteceu e o modelo do celular. Respondemos em até 2 dias úteis.</p><p style="margin:0">Problemas com cobrança ou reembolso são resolvidos pela Google Play, mas podemos te orientar.</p></div>
+
+<footer>Domicash · Aurothon Studio · Central de Ajuda · <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></footer>
+</div>
+<script>
+// busca: mostra só as perguntas com a palavra (ignora acentos) e esconde os títulos vazios
+const sa=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+document.getElementById('busca').addEventListener('input',e=>{const q=sa(e.target.value.trim());let n=0;
+  document.querySelectorAll('details').forEach(d=>{const ok=!q||sa(d.textContent).includes(q);d.style.display=ok?'':'none';if(ok)n++;if(q&&ok)d.open=true});
+  document.querySelectorAll('h2').forEach(h=>{let el=h.nextElementSibling,vis=false;while(el&&el.tagName!=='H2'){if(el.tagName==='DETAILS'&&el.style.display!=='none')vis=true;if(el.classList.contains('contato'))vis=true;el=el.nextElementSibling}h.style.display=vis?'':'none'});
+  document.getElementById('vazio').style.display=n?'none':'block'});
+</script>
+</body>
+</html>
