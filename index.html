@@ -54,9 +54,6 @@ nav.menu a{text-decoration:none;color:var(--tx2)}nav.menu a:hover{color:var(--tx
 .btn.play span{text-align:left}
 .btn.sec{background:transparent;border-color:var(--bd);color:var(--tx)}
 .btn.sec:hover{border-color:var(--tx2)}
-/* antes do lançamento na Play: botão sem link; quem tem o convite baixa pelo texto logo abaixo */
-.btn.breve{cursor:default}.btn.breve:hover{transform:none}
-.convite{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--tx2)}.convite a{color:var(--verde);font-weight:600;text-underline-offset:3px}
 .btn.min{padding:9px 15px;font-size:14px;border-radius:12px}
 
 /* herói */
@@ -335,7 +332,7 @@ body{overflow-x:clip}
     <nav class="menu" aria-label="Seções">
       <a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Grátis e Pro</a><a href="#duvidas">Dúvidas</a><a href="ajuda.html">Ajuda</a>
     </nav>
-    <span class="btn play min breve">Em breve</span>
+    <a class="btn play min" data-play href="#">Baixar</a>
   </div>
 <div class="dz-prog" id="dzProg"></div></header>
 
@@ -348,8 +345,7 @@ body{overflow-x:clip}
       <h1>Suas dívidas sob controle. <em>Seu mês sem surpresas.</em></h1>
       <p class="sub">Organize parcelas, faturas e mensalidades. Veja quanto do salário já está comprometido, quando cada dívida acaba e o que muda antes de comprar. E, se alguém usa o seu cartão, o Domicash cobra com o Pix pronto.</p>
       <div class="acoes">
-        <span class="btn play breve"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M2 1.2 14.4 13 2 24.8c-.6-.3-1-1-1-1.8V3c0-.8.4-1.5 1-1.8Zm13.8 13.2 3 2.9-14 8 11-10.9Zm4.6-4.2 2.4 1.4c1.1.6 1.1 2.2 0 2.8l-2.6 1.5-3.2-3.1 3.4-2.6ZM4.8.7l14 8-3 2.9L4.8.7Z"/></svg><span><small>Em breve no</small><b>Google Play</b></span></span>
-        <p class="convite">Já tem acesso antecipado? <a data-teste href="#">Baixe por aqui</a>, com a conta Google que recebeu o convite.</p>
+        <a class="btn play" data-play href="#"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M2 1.2 14.4 13 2 24.8c-.6-.3-1-1-1-1.8V3c0-.8.4-1.5 1-1.8Zm13.8 13.2 3 2.9-14 8 11-10.9Zm4.6-4.2 2.4 1.4c1.1.6 1.1 2.2 0 2.8l-2.6 1.5-3.2-3.1 3.4-2.6ZM4.8.7l14 8-3 2.9L4.8.7Z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
       </div>
       <ul class="selos">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Grátis</li>
@@ -540,7 +536,7 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
   <div class="wrap">
     <div class="cab surge"><span class="tag">Como começar</span><h2>Do download ao primeiro aviso em 5 minutos.</h2></div>
     <div class="passos">
-      <div class="passo surge"><h3>Baixe o app</h3><p>Grátis, em breve na Google Play. Não precisa criar conta nem informar dados do banco.</p></div>
+      <div class="passo surge"><h3>Baixe o app</h3><p>Grátis na Google Play. Não precisa criar conta nem informar dados do banco.</p></div>
       <div class="passo surge"><h3>Cadastre suas contas</h3><p>Na primeira vez, o app te guia: seu nome, os cartões com o dia do vencimento, a sua renda e os avisos. Depois, as parcelas, as mensalidades e os ganhos do dia a dia. Se alguém usa seu cartão, marque de quem é cada compra.</p></div>
       <div class="passo surge"><h3>Acompanhe e planeje</h3><p>Veja quanto sobra no mês, quando cada dívida acaba e deixe os avisos lembrarem dos vencimentos por você.</p></div>
     </div>
@@ -586,7 +582,7 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>2 pessoas que te devem e 3 bancos ou lojas</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Aceitar o convite da Família</li>
         </ul>
-        <span class="btn play breve">Em breve no Google Play</span>
+        <a class="btn play" data-play href="#">Baixar grátis</a>
       </div>
       <div class="plano pro surge">
         <h3>Domicash Pro</h3>
@@ -602,7 +598,7 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Placar, Agenda, widget, bolha flutuante, convidar a família, gráficos e temas extras</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Pro Família:</b> R$ 89,90/ano (fundador R$ 79,90) ou R$ 12,90/mês. Até 4 pessoas da casa com o Pro completo</span></li>
         </ul>
-        <span class="btn sec breve">Em breve no Google Play</span>
+        <a class="btn sec" data-play href="#">Baixar e experimentar</a>
       </div>
     </div>
     <p class="aviso">O teste de 30 dias é pela Google Play. O app avisa antes da primeira cobrança, e o preço de fundador vale para as <b>100 primeiras assinaturas anuais</b>.</p>
@@ -638,9 +634,8 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
       <h2>Pare de fazer conta de cabeça.</h2>
       <p class="sub" style="margin:14px auto 0">Baixe o Domicash e saiba, hoje, quanto sobra do seu salário e quando suas dívidas acabam.</p>
       <div class="acoes">
-        <span class="btn play breve"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M2 1.2 14.4 13 2 24.8c-.6-.3-1-1-1-1.8V3c0-.8.4-1.5 1-1.8Zm13.8 13.2 3 2.9-14 8 11-10.9Zm4.6-4.2 2.4 1.4c1.1.6 1.1 2.2 0 2.8l-2.6 1.5-3.2-3.1 3.4-2.6ZM4.8.7l14 8-3 2.9L4.8.7Z"/></svg><span><small>Em breve no</small><b>Google Play</b></span></span>
+        <a class="btn play" data-play href="#"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M2 1.2 14.4 13 2 24.8c-.6-.3-1-1-1-1.8V3c0-.8.4-1.5 1-1.8Zm13.8 13.2 3 2.9-14 8 11-10.9Zm4.6-4.2 2.4 1.4c1.1.6 1.1 2.2 0 2.8l-2.6 1.5-3.2-3.1 3.4-2.6ZM4.8.7l14 8-3 2.9L4.8.7Z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
         <a class="btn sec" href="mailto:aurothon.studio@gmail.com">Fale com a gente</a>
-        <p class="convite">Já tem acesso antecipado? <a data-teste href="#">Baixe por aqui</a>, com a conta Google que recebeu o convite.</p>
       </div>
     </div>
   </div>
@@ -663,9 +658,6 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
 // Link da Google Play (um só lugar para trocar)
 const PLAY='https://play.google.com/store/apps/details?id=com.aurothon.domicash';
 document.querySelectorAll('[data-play]').forEach(a=>{a.href=PLAY;a.target='_blank';a.rel='noopener'});
-// antes do lançamento: quem recebeu o convite entra e baixa por este link
-const CONVITE='https://play.google.com/apps/testing/com.aurothon.domicash';
-document.querySelectorAll('[data-teste]').forEach(a=>{a.href=CONVITE;a.target='_blank';a.rel='noopener'});
 // cor dos widgets de exemplo
 document.querySelectorAll('[data-cw]').forEach(b=>b.onclick=()=>{document.querySelector('.wpainel').dataset.c=b.dataset.cw;document.querySelectorAll('[data-cw]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 // borda do topo ao rolar
