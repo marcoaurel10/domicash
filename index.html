@@ -405,6 +405,64 @@ body{overflow-x:clip}
 @media (max-height:640px){.fd-fixa{padding-top:70px}.fd-fixa>.tag{display:none}.fd-falas{margin-top:0;height:126px}.fd-fala h2{font-size:25px}.fd-fala p{font-size:14px;line-height:1.45;margin-top:6px}}
 @media (max-height:520px) and (min-width:560px){.fd-fixa{flex-direction:row;gap:20px;padding:66px 24px 8px}.fd-falas{width:44%;height:100%}.fd-fala{display:flex;flex-direction:column;justify-content:center;padding-bottom:36px}.fd-palco{height:100%}.fd-nota{text-wrap:balance;position:absolute;left:24px;bottom:12px;width:42%}}
 @media (prefers-reduced-motion:reduce){.fd *,.oj-olho svg,.oj-tela i{transition:none!important}}
+
+/* o seu mês: as contas soltas viram uma lista e o que fica livre */
+#seumes.fd{height:340vh}#fatura.fd{height:460vh}
+.ms-lista,.ms-livre{width:300px;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sombra)}
+.ms-lista{height:272px}.ms-lista>div{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 16px;border-bottom:1px dashed var(--bd);font-size:13px;color:var(--tx2)}.ms-lista>div b{font-size:16px;color:var(--tx)}
+.ms-livre{z-index:2;height:156px;padding:13px 16px;border-color:color-mix(in srgb,var(--verde) 45%,var(--bd))}
+.ms-livre .l{display:flex;justify-content:space-between;align-items:center;height:78px}
+.ms-livre small{display:block;font-size:13px;color:var(--tx2)}.ms-livre .v{font-size:27px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}.ms-livre .dia{transition:opacity .3s;white-space:nowrap}
+.ms-livre svg{width:78px;height:78px;flex:none}
+.ms-leg{display:flex;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--tx2)}.ms-leg span{display:flex;align-items:center;gap:5px}.ms-leg i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.fd-linha em{font-style:normal;font-size:12px;font-weight:700;color:var(--tx2);width:18px;flex:none;font-variant-numeric:tabular-nums}
+.fd-linha.entra b{color:var(--verde)}
+
+/* o resumo em imagem ou PDF: as mesmas partes e cores do que o app gera */
+.fd-doc{width:250px;height:300px;background:#fff;color:#1f1f1d;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.08);font-size:10.5px;line-height:1.3}
+.fd-doc .h{background:#3C3489;color:#fff;padding:9px 13px 8px}.fd-doc .h b{display:block;font-size:15px;font-weight:600}.fd-doc .h span{color:#CECBF6;font-size:10px}
+.fd-doc .t{background:#F6F5F2;margin:8px 13px 7px;padding:6px 9px;color:#5d5c57}.fd-doc .t b{display:block;font-size:18px;color:#1f1f1d;line-height:1.25}
+.fd-doc h4{margin:0 13px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}.fd-doc h4 span{font-size:10px;font-weight:500;color:#444441;display:flex;align-items:center;gap:4px}.fd-doc h4 span::before{content:"";width:8px;height:8px;border-radius:50%;background:#8A05BE}
+.fd-doc .a{margin:3px 13px 0;color:#3C3489;font-weight:700;font-size:9.5px;display:flex;align-items:center;gap:7px}.fd-doc .a::after{content:"";flex:1;height:1px;background:#e3e1da}
+.fd-doc .m{margin:0 13px;height:16px;display:grid;grid-template-columns:24px 1fr 42px;align-items:center;color:#5d5c57}.fd-doc .m i{height:9px;background:#F1EFE8}.fd-doc .m u{display:block;height:100%;background:#8A05BE;transform-origin:0 50%}.fd-doc .m b{text-align:right;color:#1f1f1d;font-weight:600}
+.fd-doc .d{margin:0 13px;height:19px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #e3e1da}.fd-doc .d::before{content:"";width:8px;height:8px;border-radius:50%;background:#8A05BE}.fd-doc .d b{margin-left:auto;font-weight:600}
+.fd-tipos{display:flex;gap:6px}.fd-tipos span{background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+
+@media (max-width:340px),(max-height:600px) and (max-width:559px){#fatura .fd-fala h2{font-size:22px}}
+
+/* a família: detalhes dourados */
+.fam-sec{position:relative}
+.fam-sec::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side at 50% 52%,color-mix(in srgb,var(--ouro) 17%,transparent),transparent)}
+.fam-sec .tag{color:var(--ouro);background:color-mix(in srgb,var(--ouro) 12%,transparent);border-color:color-mix(in srgb,var(--ouro) 42%,transparent)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .fam-sec .tag{color:#7d560f}}
+.fam-sec h2 em{font-style:normal;background:linear-gradient(90deg,var(--ouro),color-mix(in srgb,var(--ouro) 55%,var(--tx)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);max-width:900px;margin:0 auto;align-items:center}
+.fam-p{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:20px;transition:border-color .5s,box-shadow .5s;align-self:stretch;display:flex;flex-direction:column}
+.fam-p.soma{border-color:color-mix(in srgb,var(--ouro) 65%,transparent);box-shadow:0 0 34px -12px color-mix(in srgb,var(--ouro) 60%,transparent)}
+.fam-q{display:flex;align-items:center;gap:12px;margin-bottom:14px}.fam-q i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--tx);background:var(--card2);border:2px solid var(--ouro)}.fam-q b{display:block;font-size:18px;line-height:1.3}.fam-q small{color:var(--tx2);font-size:13.5px}
+.fam-l{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:15px}.fam-l span{color:var(--tx2)}.fam-l b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fam-v{min-height:124px}.fam-v .fam-l:last-child{border-bottom:0}.fam-v .nada{display:grid;place-items:center;height:124px;color:var(--tx2);font-size:14.5px;text-align:center;text-wrap:balance}
+.fam-n{display:grid;grid-template-columns:repeat(4,auto);gap:4px;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:8px}
+.fam-n button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--tx2);font:600 13.5px/1.1 inherit;font-family:inherit;cursor:pointer;padding:0 4px;-webkit-tap-highlight-color:transparent}.fam-n button[aria-pressed=true]{background:color-mix(in srgb,var(--ouro) 20%,var(--card));color:var(--tx);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ouro) 60%,transparent)}
+.fam-rot{font-size:13.5px;color:var(--tx2);margin:0 0 6px}
+.fam-s{margin-top:auto;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer;padding:12px 0 0;-webkit-tap-highlight-color:transparent}
+.fam-s i{width:50px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none;transition:background .3s}.fam-s i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .3s}
+.fam-s[aria-checked=true] i{background:var(--ouro)}.fam-s[aria-checked=true] i::after{transform:translateX(22px)}
+.fam-n button:focus-visible,.fam-s:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.fam-elo{position:relative;align-self:stretch;min-height:92px;display:grid;place-items:center}
+.fam-fio{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,color-mix(in srgb,var(--ouro) 55%,transparent),var(--ouro),color-mix(in srgb,var(--ouro) 55%,transparent));transform:scaleX(0);transition:transform .8s ease;overflow:hidden}
+.fam.ligado .fam-fio{transform:none}
+.fam-fio::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0}.fam.juntos .fam-fio::after{opacity:.85;animation:famCorre 1.9s linear infinite}
+@keyframes famCorre{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.fam-casa{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--bd);color:var(--tx2);transition:.5s}
+.fam.ligado .fam-casa{border-color:var(--ouro);color:var(--ouro)}.fam.juntos .fam-casa{background:var(--ouro);color:#1a1300;box-shadow:0 0 36px color-mix(in srgb,var(--ouro) 55%,transparent)}
+.fam-t{max-width:520px;margin:26px auto 0;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--ouro) 9%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--ouro) 50%,transparent);border-radius:24px;padding:20px 22px}
+.fam-t small{font-size:14.5px;color:var(--tx2)}.fam-t .v{font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.fam-b{display:flex;gap:3px;height:10px;margin:12px 0 10px;border-radius:99px;overflow:hidden;background:var(--card2)}.fam-b i{background:var(--ouro);transition:flex-grow .7s;flex:1.8 0 0}.fam-b i+i{background:color-mix(in srgb,var(--ouro) 50%,var(--card));flex-grow:0}.juntos+.fam-t .fam-b i+i{flex-grow:1.25}
+.fam-t p{margin:0;font-size:14px;color:var(--tx2);min-height:22px;text-wrap:balance}
+.fam-obs{max-width:640px;margin:20px auto 0;text-align:center;font-size:14.5px;color:var(--tx2);text-wrap:balance}
+@media (max-width:760px){.fam{grid-template-columns:minmax(0,1fr)}.fam-fio{left:50%;right:auto;top:0;bottom:0;width:3px;height:auto;margin:0 0 0 -1.5px;background:var(--ouro);transform:scaleY(0)}.fam-fio::after{width:100%;height:40%;background:linear-gradient(transparent,#fff,transparent)}@keyframes famCorre{from{transform:translateY(-100%)}to{transform:translateY(250%)}}}
+@media (prefers-reduced-motion:reduce){.fam *,.fam-t *{transition:none!important;animation:none!important}}
 </style></head>
 <body>
 
@@ -424,7 +482,7 @@ body{overflow-x:clip}
 <section class="heroi com-olho">
   <div class="wrap">
     <div>
-      <span class="tag">Dívidas, contas e cobranças</span>
+      <span class="tag">Salário, contas e parcelas</span>
       <button class="oj-olho" id="ojOlho" type="button" aria-pressed="false" aria-label="Esconder os valores">
         <svg viewBox="2 26 104 62" aria-hidden="true"><defs>
           <radialGradient id="ojB" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f1f2f4"/><stop offset="1" stop-color="#c9ccd3"/></radialGradient>
@@ -444,7 +502,7 @@ body{overflow-x:clip}
         </svg></button>
       <span class="oj-dica" id="ojDica" aria-live="polite">Toque no olho para esconder os valores</span>
       <h1>Abra o olho <em>no seu dinheiro.</em></h1>
-      <p class="sub">Organize parcelas, faturas e mensalidades. Veja quanto do salário já está comprometido, quando cada dívida acaba e o que muda antes de comprar. E, se alguém usa o seu cartão, o Domicash cobra com o Pix pronto.</p>
+      <p class="sub">Organize parcelas, faturas e mensalidades. Veja quanto do salário já está comprometido, quando cada dívida acaba e o que muda antes de comprar. Tudo num lugar só, sem ligar ao banco.</p>
       <div class="acoes">
         <a class="btn play" data-play href="https://play.google.com/store/apps/details?id=com.aurothon.domicash&amp;utm_source=site&amp;utm_campaign=inicio&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dinicio" target="_blank" rel="noopener"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M2 1.2 14.4 13 2 24.8c-.6-.3-1-1-1-1.8V3c0-.8.4-1.5 1-1.8Zm13.8 13.2 3 2.9-14 8 11-10.9Zm4.6-4.2 2.4 1.4c1.1.6 1.1 2.2 0 2.8l-2.6 1.5-3.2-3.1 3.4-2.6ZM4.8.7l14 8-3 2.9L4.8.7Z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
       </div>
@@ -464,7 +522,7 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<div class="dz-faixa" aria-hidden="true"><div class="dz-trilho"><span>Quanto fica livre</span><span>Quando cada dívida acaba</span><span>Faturas por banco</span><span>Cobrança com Pix</span><span>Saldo dia a dia</span><span>Avisos no celular</span><span>7 widgets</span><span>E se eu comprar?</span><span>Cópia no Drive</span><span>Sem anúncios</span><span>Funciona sem internet</span><span>Letra grande</span><span>Quanto fica livre</span><span>Quando cada dívida acaba</span><span>Faturas por banco</span><span>Cobrança com Pix</span><span>Saldo dia a dia</span><span>Avisos no celular</span><span>7 widgets</span><span>E se eu comprar?</span><span>Cópia no Drive</span><span>Sem anúncios</span><span>Funciona sem internet</span><span>Letra grande</span></div></div>
+<div class="dz-faixa" aria-hidden="true"><div class="dz-trilho"><span>Quanto fica livre</span><span>Quando cada dívida acaba</span><span>Faturas por banco</span><span>Saldo dia a dia</span><span>Avisos no celular</span><span>7 widgets</span><span>E se eu comprar?</span><span>Cópia no Drive</span><span>Cobrança com Pix</span><span>Sem anúncios</span><span>Funciona sem internet</span><span>Letra grande</span><span>Quanto fica livre</span><span>Quando cada dívida acaba</span><span>Faturas por banco</span><span>Saldo dia a dia</span><span>Avisos no celular</span><span>7 widgets</span><span>E se eu comprar?</span><span>Cópia no Drive</span><span>Cobrança com Pix</span><span>Sem anúncios</span><span>Funciona sem internet</span><span>Letra grande</span></div></div>
 <!-- O PROBLEMA -->
 <section style="padding-top:40px">
   <div class="wrap">
@@ -472,23 +530,23 @@ body{overflow-x:clip}
     <div class="dores">
       <div class="dor surge"><q>Quanto do meu salário já está comprometido?</q><p>Fatura, financiamento, mensalidades, empréstimo. Somando tudo de cabeça, o mês sempre termina antes do salário.</p></div>
       <div class="dor surge"><q>Quando essa dívida acaba?</q><p>Parcela 7 de 12, ou era 8? Sem uma visão dos próximos meses, fica difícil planejar a próxima compra ou o próximo passo.</p></div>
-      <div class="dor surge"><q>A fatura chegou e metade não é minha.</q><p>Quem empresta o cartão ainda precisa separar o que é de cada um e lembrar de cobrar.</p></div>
+      <div class="dor surge"><q>Dá para comprar isso agora?</q><p>A parcela até cabe neste mês. E nos próximos? Sem a conta na mão, a resposta só chega junto com a fatura.</p></div>
     </div>
-    <p class="ponte surge">O Domicash junta tudo isso: <b>suas dívidas, o seu mês e os próximos meses</b>, e ainda cobra quem usa o seu cartão.</p>
+    <p class="ponte surge">O Domicash junta tudo isso: <b>suas dívidas, o seu mês e os próximos meses</b>, num lugar só.</p>
   </div>
 </section>
 
-<!-- A FATURA QUE SE DIVIDE -->
-<section class="fd" id="fatura" data-novo aria-label="A fatura dividida por pessoa">
+<!-- O SEU MÊS EM ORDEM -->
+<section class="fd" id="seumes" data-novo aria-label="As contas do mês em ordem">
   <div class="fd-fixa">
-    <span class="tag">Quem usou o seu cartão</span>
+    <span class="tag">O seu mês</span>
     <div class="fd-falas">
-      <div class="fd-fala on"><h2>A fatura chegou. Quanto disso é seu?</h2><p>Sete compras, três pessoas, um cartão só.</p></div>
-      <div class="fd-fala"><h2>Cada compra vai para o dono.</h2><p>Você marca de quem é na hora de anotar. O app soma a parte de cada um.</p></div>
-      <div class="fd-fala"><h2>E a cobrança sai pronta.</h2><p>Dos R$ 1.200,00 da fatura, <b>R$ 640,00 não eram seus</b>.</p></div>
+      <div class="fd-fala on"><h2>Tudo isso cabe na sua cabeça?</h2><p>Salário, aluguel, cartão, parcela. Cada um num lugar, cada um num dia.</p></div>
+      <div class="fd-fala"><h2>Cada conta no seu dia.</h2><p>Você anota uma vez. O app põe em ordem e desconta do salário.</p></div>
+      <div class="fd-fala"><h2>E você sabe quanto pode gastar.</h2><p>Dos R$ 4.800,00 do salário, <b>R$ 1.800,00 estão livres</b>.</p></div>
     </div>
-    <div class="fd-palco" id="fdPalco"><div class="fd-mesa" id="fdMesa"></div></div>
-    <p class="fd-nota" id="fdNota">Valores de exemplo. Pix com valor pronto é do Pro; a cobrança simples é grátis.</p>
+    <div class="fd-palco"><div class="fd-mesa"></div></div>
+    <p class="fd-nota">Valores de exemplo. Tudo isso está no plano grátis.</p>
   </div>
 </section>
 
@@ -565,6 +623,49 @@ body{overflow-x:clip}
 
     <div class="dest surge">
       <div class="txt">
+        <span class="tag">No dia certo</span>
+        <h2>O celular lembra por você.</h2>
+        <ul>
+          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Avisos de vencimento</b> das suas faturas e contas, antes e no dia, do jeito que você escolher. Pagou? Toque em “Paguei”.</span></li>
+          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Dia de cobrar:</b> “Hoje é dia de cobrar Ana”, com o botão “Cobrar agora”.</span></li>
+          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Widgets na tela inicial:</b> sete, em quatro cores: quanto fica livre, o que vence, quem te deve e atalhos.</span></li>
+          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Bolha flutuante:</b> por cima de qualquer app, o livre do mês e os atalhos Recebi, Paguei, Ganho e Nova dívida num pop-up: registre sem abrir o app.</span></li>
+        </ul>
+      </div>
+      <div class="notif">
+        <div class="nt"><div class="app"><img src="img/icone.png" alt="">Domicash · 9:00</div><b>Nubank vence amanhã (dia 10/11)</b><p>Suas contas: R$ 711,56 · Cobrar: Ana R$ 270, Carlos R$ 229,80</p></div>
+        <div class="nt"><div class="app"><img src="img/icone.png" alt="">Domicash · agora</div><b>Hoje é dia de cobrar Ana</b><p>R$ 270,00 · toque em “Cobrar agora” para enviar a mensagem pronta</p><div class="bts"><span>Cobrar agora</span><span>Adiar 1h</span></div></div>
+      </div>
+    </div>
+
+    <div class="wbloco surge" id="widgets">
+      <div class="cab"><span class="tag">Widgets na tela inicial</span><h2>Sete widgets. Escolha os seus.</h2><p class="sub">Veja o mês sem abrir o app e anote com um toque. Escolha uma cor para ver como fica. Nomes e valores são de exemplo.</p>
+        <div class="wcores" role="group" aria-label="Cor dos widgets"><button type="button" data-cw="verde" aria-pressed="true"><i style="background:#2F5F3A"></i>Verde</button><button type="button" data-cw="escuro" aria-pressed="false"><i style="background:#22262A"></i>Escuro</button><button type="button" data-cw="claro" aria-pressed="false"><i style="background:#FFFFFF"></i>Claro</button><button type="button" data-cw="vidro" aria-pressed="false"><i style="background:rgba(255,255,255,.25)"></i>Transparente</button></div></div>
+      <div class="wpainel" data-c="verde"><div class="wgrade" tabindex="0" aria-label="Os sete widgets do Domicash"><figure class="w-livre"><div class="widget"><div class="wt"><div><small>Livre em novembro</small><div class="v">R$ 3.257,95</div><small>R$ 148,08 por dia até o dia 30</small></div><svg class="wa" width="76" height="76" viewBox="0 0 72 72" role="img" aria-label="3 de 4 contas pagas"><circle cx="36" cy="36" r="31" fill="none" stroke="var(--w3)" stroke-width="6.5"/><circle cx="36" cy="36" r="31" fill="none" stroke="var(--wv)" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 36 36)"/><text x="36" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="var(--w1)">3/4</text><text x="36" y="50" text-anchor="middle" font-size="11" fill="var(--w2)">pagas</text></svg></div><div class="wx"><i style="flex:1592;background:var(--wp)"></i><i style="flex:190;background:var(--wo)"></i><i style="flex:3258;background:var(--wv)"></i></div><div class="wg"><i style="background:var(--wp)"></i><span>Já tem dono</span><b>1.592,05</b></div><div class="wg"><i style="background:var(--wo)"></i><span>Metas</span><b>190,00</b></div><div class="wg"><i style="background:var(--wv)"></i><span>Livre</span><b>3.257,95</b></div></div><figcaption>Livre no mês<span>Quanto sobra, quanto dá por dia e as contas pagas</span></figcaption></figure><figure class="w-proximos"><div class="widget"><b class="wh">Próximos pagamentos</b><div class="wl"><span class="ws" style="background:#0E7A4F">A</span><span><b>Ana</b><small>seg, 09/11</small></span><span class="wr"><b>270,00</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#820AD1">Nu</span><span><b>Nubank</b><small>ter, 10/11</small></span><span class="wr"><b>711,56</b><small class="p">pagar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">C</span><span><b>Carlos</b><small>ter, 10/11</small></span><span class="wr"><b>229,80</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">B</span><span><b>Bia</b><small>dom, 15/11</small></span><span class="wr"><b>560,20</b><small class="c">cobrar</small></span></div></div><figcaption>Próximos pagamentos<span>O que vence, com os atrasados na frente</span></figcaption></figure><figure class="w-deve"><div class="widget"><div><small>A receber em novembro</small><div class="v">R$ 1.060,00</div></div><div class="wl"><span class="ws" style="background:#0E7A4F">A</span><span><b>Ana</b><small>seg, 09/11</small></span><span class="wr"><b>270,00</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">C</span><span><b>Carlos</b><small>ter, 10/11</small></span><span class="wr"><b>229,80</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">B</span><span><b>Bia</b><small>dom, 15/11</small></span><span class="wr"><b>560,20</b><small class="c">cobrar</small></span></div><div class="wb um"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M6 20h12"/></svg>Recebi</span></div></div><figcaption>Quem te deve<span>O total do mês e quem está em atraso</span></figcaption></figure><figure class="w-completo"><div class="widget"><div class="wt"><div><small>Livre em novembro</small><div class="v">R$ 3.257,95</div><small>R$ 148,08 por dia até o dia 30</small></div><svg class="wa" width="76" height="76" viewBox="0 0 72 72" role="img" aria-label="3 de 4 contas pagas"><circle cx="36" cy="36" r="31" fill="none" stroke="var(--w3)" stroke-width="6.5"/><circle cx="36" cy="36" r="31" fill="none" stroke="var(--wv)" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 36 36)"/><text x="36" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="var(--w1)">3/4</text><text x="36" y="50" text-anchor="middle" font-size="11" fill="var(--w2)">pagas</text></svg></div><div class="wl"><span class="ws" style="background:#0E7A4F">A</span><span><b>Ana</b><small>seg, 09/11</small></span><span class="wr"><b>270,00</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#820AD1">Nu</span><span><b>Nubank</b><small>ter, 10/11</small></span><span class="wr"><b>711,56</b><small class="p">pagar</small></span></div><div class="wb"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M6 20h12"/></svg>Recebi</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20zM9 8h6M9 12h6"/></svg>Paguei</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dívida</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg>Ganho</span></div></div><figcaption>Completo<span>Livre no mês, próximos e atalhos</span></figcaption></figure><figure class="w-semana"><div class="widget"><div class="wt"><b class="wh">Sua semana</b><small>sai 711,56 · entra 1.060,00</small></div><div class="wds"><div class="wd h t"><b>seg 9</b><span class="pts"><i style="background:var(--wv)"></i></span><span class="nm">Ana</span><b>270,00</b></div><div class="wd t"><b>ter 10</b><span class="pts"><i style="background:var(--wp)"></i><i style="background:var(--wv)"></i></span><span class="nm">Nubank, Carlos</span><b>711,56</b></div><div class="wd"><b>qua 11</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd"><b>qui 12</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd"><b>sex 13</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd"><b>sáb 14</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd t"><b>dom 15</b><span class="pts"><i style="background:var(--wv)"></i></span><span class="nm">Bia</span><b>560,20</b></div></div></div><figcaption>Sua semana<span>7 dias com o que vence</span></figcaption></figure><div class="wpilha"><figure class="w-compacto"><div class="widget"><div class="wc"><svg class="wa" width="104" height="104" viewBox="0 0 72 72" role="img" aria-label="3 de 4 contas pagas"><circle cx="36" cy="36" r="31" fill="none" stroke="var(--w3)" stroke-width="6.5"/><circle cx="36" cy="36" r="31" fill="none" stroke="var(--wv)" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 36 36)"/><text x="36" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="var(--w1)">3/4</text><text x="36" y="50" text-anchor="middle" font-size="11" fill="var(--w2)">pagas</text></svg><div><div class="v">R$ 148,08</div><small>por dia até 30/11</small></div></div></div><figcaption>Compacto<span>Contas pagas e quanto dá por dia</span></figcaption></figure><figure class="w-atalhos"><div class="widget"><div class="wb cinco"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M6 20h12"/></svg>Recebi</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20zM9 8h6M9 12h6"/></svg>Paguei</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dívida</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg>Ganho</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agenda</span></div></div><figcaption>Atalhos<span>Recebi, Paguei, Dívida, Ganho e Agenda</span></figcaption></figure></div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- A FATURA QUE SE DIVIDE -->
+<section class="fd" id="fatura" data-novo aria-label="A fatura dividida por pessoa">
+  <div class="fd-fixa">
+    <span class="tag">E se alguém usa o seu cartão?</span>
+    <div class="fd-falas">
+      <div class="fd-fala on"><h2>A fatura chegou. Quanto disso é seu?</h2><p>Sete compras, três pessoas, um cartão só.</p></div>
+      <div class="fd-fala"><h2>Cada compra vai para o dono.</h2><p>Você marca de quem é na hora de anotar. O app soma a parte de cada um.</p></div>
+      <div class="fd-fala"><h2>Um resumo com gráfico, em imagem ou PDF.</h2><p>Quanto falta, o valor de cada mês e cada compra, pronto para enviar.</p></div>
+      <div class="fd-fala"><h2>E a cobrança sai pronta.</h2><p>Dos R$ 1.200,00 da fatura, <b>R$ 640,00 não eram seus</b>.</p></div>
+    </div>
+    <div class="fd-palco"><div class="fd-mesa"></div></div>
+    <p class="fd-nota">Valores de exemplo. O resumo e o Pix com valor pronto são do Pro; a cobrança simples é grátis.</p>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="dest surge">
+      <div class="txt">
         <span class="tag">Para quem empresta o cartão</span>
         <h2>Cobre em 2 toques, com o Pix já no valor certo.</h2>
         <ul>
@@ -588,30 +689,6 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
         <div class="resp">Pago! Valeu 👍</div>
       </div>
     </div>
-
-    <div class="dest inv surge">
-      <div class="txt">
-        <span class="tag">No dia certo</span>
-        <h2>O celular lembra por você.</h2>
-        <ul>
-          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Avisos de vencimento</b> das suas faturas e contas, antes e no dia, do jeito que você escolher. Pagou? Toque em “Paguei”.</span></li>
-          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Dia de cobrar:</b> “Hoje é dia de cobrar Ana”, com o botão “Cobrar agora”.</span></li>
-          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Widgets na tela inicial:</b> sete, em quatro cores: quanto fica livre, o que vence, quem te deve e atalhos.</span></li>
-          <li><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Bolha flutuante:</b> por cima de qualquer app, o livre do mês e os atalhos Recebi, Paguei, Ganho e Nova dívida num pop-up: registre sem abrir o app.</span></li>
-        </ul>
-      </div>
-      <div class="notif">
-        <div class="nt"><div class="app"><img src="img/icone.png" alt="">Domicash · agora</div><b>Hoje é dia de cobrar Ana</b><p>R$ 270,00 · toque em “Cobrar agora” para enviar a mensagem pronta</p><div class="bts"><span>Cobrar agora</span><span>Adiar 1h</span></div></div>
-        <div class="nt"><div class="app"><img src="img/icone.png" alt="">Domicash · 9:00</div><b>Nubank vence amanhã (dia 10/11)</b><p>Suas contas: R$ 711,56 · Cobrar: Ana R$ 270, Carlos R$ 229,80</p></div>
-      </div>
-    </div>
-
-    <div class="wbloco surge" id="widgets">
-      <div class="cab"><span class="tag">Widgets na tela inicial</span><h2>Sete widgets. Escolha os seus.</h2><p class="sub">Veja o mês sem abrir o app e anote com um toque. Escolha uma cor para ver como fica. Nomes e valores são de exemplo.</p>
-        <div class="wcores" role="group" aria-label="Cor dos widgets"><button type="button" data-cw="verde" aria-pressed="true"><i style="background:#2F5F3A"></i>Verde</button><button type="button" data-cw="escuro" aria-pressed="false"><i style="background:#22262A"></i>Escuro</button><button type="button" data-cw="claro" aria-pressed="false"><i style="background:#FFFFFF"></i>Claro</button><button type="button" data-cw="vidro" aria-pressed="false"><i style="background:rgba(255,255,255,.25)"></i>Transparente</button></div></div>
-      <div class="wpainel" data-c="verde"><div class="wgrade" tabindex="0" aria-label="Os sete widgets do Domicash"><figure class="w-livre"><div class="widget"><div class="wt"><div><small>Livre em novembro</small><div class="v">R$ 3.257,95</div><small>R$ 148,08 por dia até o dia 30</small></div><svg class="wa" width="76" height="76" viewBox="0 0 72 72" role="img" aria-label="3 de 4 contas pagas"><circle cx="36" cy="36" r="31" fill="none" stroke="var(--w3)" stroke-width="6.5"/><circle cx="36" cy="36" r="31" fill="none" stroke="var(--wv)" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 36 36)"/><text x="36" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="var(--w1)">3/4</text><text x="36" y="50" text-anchor="middle" font-size="11" fill="var(--w2)">pagas</text></svg></div><div class="wx"><i style="flex:1592;background:var(--wp)"></i><i style="flex:190;background:var(--wo)"></i><i style="flex:3258;background:var(--wv)"></i></div><div class="wg"><i style="background:var(--wp)"></i><span>Já tem dono</span><b>1.592,05</b></div><div class="wg"><i style="background:var(--wo)"></i><span>Metas</span><b>190,00</b></div><div class="wg"><i style="background:var(--wv)"></i><span>Livre</span><b>3.257,95</b></div></div><figcaption>Livre no mês<span>Quanto sobra, quanto dá por dia e as contas pagas</span></figcaption></figure><figure class="w-proximos"><div class="widget"><b class="wh">Próximos pagamentos</b><div class="wl"><span class="ws" style="background:#0E7A4F">A</span><span><b>Ana</b><small>seg, 09/11</small></span><span class="wr"><b>270,00</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#820AD1">Nu</span><span><b>Nubank</b><small>ter, 10/11</small></span><span class="wr"><b>711,56</b><small class="p">pagar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">C</span><span><b>Carlos</b><small>ter, 10/11</small></span><span class="wr"><b>229,80</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">B</span><span><b>Bia</b><small>dom, 15/11</small></span><span class="wr"><b>560,20</b><small class="c">cobrar</small></span></div></div><figcaption>Próximos pagamentos<span>O que vence, com os atrasados na frente</span></figcaption></figure><figure class="w-deve"><div class="widget"><div><small>A receber em novembro</small><div class="v">R$ 1.060,00</div></div><div class="wl"><span class="ws" style="background:#0E7A4F">A</span><span><b>Ana</b><small>seg, 09/11</small></span><span class="wr"><b>270,00</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">C</span><span><b>Carlos</b><small>ter, 10/11</small></span><span class="wr"><b>229,80</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#0E7A4F">B</span><span><b>Bia</b><small>dom, 15/11</small></span><span class="wr"><b>560,20</b><small class="c">cobrar</small></span></div><div class="wb um"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M6 20h12"/></svg>Recebi</span></div></div><figcaption>Quem te deve<span>O total do mês e quem está em atraso</span></figcaption></figure><figure class="w-completo"><div class="widget"><div class="wt"><div><small>Livre em novembro</small><div class="v">R$ 3.257,95</div><small>R$ 148,08 por dia até o dia 30</small></div><svg class="wa" width="76" height="76" viewBox="0 0 72 72" role="img" aria-label="3 de 4 contas pagas"><circle cx="36" cy="36" r="31" fill="none" stroke="var(--w3)" stroke-width="6.5"/><circle cx="36" cy="36" r="31" fill="none" stroke="var(--wv)" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 36 36)"/><text x="36" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="var(--w1)">3/4</text><text x="36" y="50" text-anchor="middle" font-size="11" fill="var(--w2)">pagas</text></svg></div><div class="wl"><span class="ws" style="background:#0E7A4F">A</span><span><b>Ana</b><small>seg, 09/11</small></span><span class="wr"><b>270,00</b><small class="c">cobrar</small></span></div><div class="wl"><span class="ws" style="background:#820AD1">Nu</span><span><b>Nubank</b><small>ter, 10/11</small></span><span class="wr"><b>711,56</b><small class="p">pagar</small></span></div><div class="wb"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M6 20h12"/></svg>Recebi</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20zM9 8h6M9 12h6"/></svg>Paguei</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dívida</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg>Ganho</span></div></div><figcaption>Completo<span>Livre no mês, próximos e atalhos</span></figcaption></figure><figure class="w-semana"><div class="widget"><div class="wt"><b class="wh">Sua semana</b><small>sai 711,56 · entra 1.060,00</small></div><div class="wds"><div class="wd h t"><b>seg 9</b><span class="pts"><i style="background:var(--wv)"></i></span><span class="nm">Ana</span><b>270,00</b></div><div class="wd t"><b>ter 10</b><span class="pts"><i style="background:var(--wp)"></i><i style="background:var(--wv)"></i></span><span class="nm">Nubank, Carlos</span><b>711,56</b></div><div class="wd"><b>qua 11</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd"><b>qui 12</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd"><b>sex 13</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd"><b>sáb 14</b><span class="pts"></span><span class="nm"></span><b></b></div><div class="wd t"><b>dom 15</b><span class="pts"><i style="background:var(--wv)"></i></span><span class="nm">Bia</span><b>560,20</b></div></div></div><figcaption>Sua semana<span>7 dias com o que vence</span></figcaption></figure><div class="wpilha"><figure class="w-compacto"><div class="widget"><div class="wc"><svg class="wa" width="104" height="104" viewBox="0 0 72 72" role="img" aria-label="3 de 4 contas pagas"><circle cx="36" cy="36" r="31" fill="none" stroke="var(--w3)" stroke-width="6.5"/><circle cx="36" cy="36" r="31" fill="none" stroke="var(--wv)" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 36 36)"/><text x="36" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="var(--w1)">3/4</text><text x="36" y="50" text-anchor="middle" font-size="11" fill="var(--w2)">pagas</text></svg><div><div class="v">R$ 148,08</div><small>por dia até 30/11</small></div></div></div><figcaption>Compacto<span>Contas pagas e quanto dá por dia</span></figcaption></figure><figure class="w-atalhos"><div class="widget"><div class="wb cinco"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M6 20h12"/></svg>Recebi</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20zM9 8h6M9 12h6"/></svg>Paguei</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dívida</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg>Ganho</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agenda</span></div></div><figcaption>Atalhos<span>Recebi, Paguei, Dívida, Ganho e Agenda</span></figcaption></figure></div></div></div>
-    </div>
-
   </div>
 </section>
 
@@ -708,6 +785,27 @@ Agradeço! 🙏<small>10:02 ✓✓</small></div>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Seus dados sempre saem com você:</b> backup, planilha e exclusão, sem custo.</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- PRO FAMÍLIA -->
+<section class="fam-sec" id="familia" data-novo style="padding-top:64px">
+  <div class="wrap">
+    <div class="cab surge"><span class="tag">Pro Família</span><h2>Cada um com o seu.<br><em>A casa com tudo junto.</em></h2><p class="sub">Cada pessoa anota no próprio celular. Vinculadas, uma vê o que a outra deixar, e a renda só é somada se as duas quiserem.</p></div>
+    <div class="fam" id="fam">
+      <div class="fam-p"><div class="fam-q"><i aria-hidden="true">M</i><div><b>Marina</b><small>no celular dela</small></div></div>
+        <p class="fam-rot">O mês da Marina</p>
+        <div><div class="fam-l"><span>Entra</span><b>R$ 4.800,00</b></div><div class="fam-l"><span>Sai</span><b>R$ 3.000,00</b></div><div class="fam-l"><span>Livre</span><b>R$ 1.800,00</b></div></div>
+        <button class="fam-s" id="famM" type="button" role="switch" aria-checked="false"><span>Marina junta a renda</span><i></i></button></div>
+      <div class="fam-elo" aria-hidden="true"><span class="fam-fio"></span><span class="fam-casa"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 10v9.500h13V10"/><path d="M12 16.800s-2.800-1.600-2.800-3.400a1.500 1.500 0 0 1 2.800-.7 1.500 1.500 0 0 1 2.800.7c0 1.800-2.800 3.400-2.800 3.400z"/></svg></span></div>
+      <div class="fam-p"><div class="fam-q"><i aria-hidden="true">R</i><div><b>Rafael</b><small>no celular dele</small></div></div>
+        <p class="fam-rot">O que ele mostra para a Marina</p>
+        <div class="fam-n" role="group" aria-label="O que o Rafael mostra"><button type="button" data-n="tudo" aria-pressed="true">Tudo</button><button type="button" data-n="categorias" aria-pressed="false">Categorias</button><button type="button" data-n="totais" aria-pressed="false">Totais</button><button type="button" data-n="nada" aria-pressed="false">Nada</button></div>
+        <div class="fam-v" id="famVe"></div>
+        <button class="fam-s" id="famR" type="button" role="switch" aria-checked="false"><span>Rafael junta a renda</span><i></i></button></div>
+    </div>
+    <div class="fam-t" id="famTot"><small></small><div class="v"></div><div class="fam-b" aria-hidden="true"><i></i><i></i></div><p aria-live="polite"></p></div>
+    <p class="fam-obs">Toque nos botões para experimentar. Nomes e valores de exemplo. Quem te deve e as cobranças nunca aparecem para a família. No Pro, você vincula 1 pessoa. No <a href="#planos">Pro Família</a>, até 4, cada uma com o Pro completo.</p>
   </div>
 </section>
 
@@ -857,7 +955,7 @@ $$('.rec').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBounding
 })();
 </script>
 <script>
-// o olho da abertura e a fatura que se divide
+// o olho da abertura , as cenas da rolagem e a família
 (()=>{
 const $=s=>document.getElementById(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches||/estatico/.test(location.search),lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t),faixa=(p,a,b)=>suave(lim((p-a)/(b-a)));
 
@@ -886,35 +984,72 @@ $('ojOlho').onclick=$('ojApp').onclick=troca;
 [[70,392,435,84],[132,482,166,44],[72,630,166,48],[468,630,164,48],[876,630,132,48],[176,1108,166,48],[862,1594,146,52],[858,1756,150,52],[862,1918,146,52],[642,1980,106,46]].forEach(([x,y,w,h])=>{const i=document.createElement('i');i.style.cssText=`left:${x/10.8}%;top:${y/23.4}%;width:${w/10.8}%;height:${h/23.4}%`;$('ojTela').prepend(i)});
 desenha(0,0,0);new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!rodando){ultimo=performance.now();rodando=requestAnimationFrame(quadro)}else if(!v&&rodando){cancelAnimationFrame(rodando);rodando=0}}).observe($('ojOlho'));
 
-/* a fatura que se divide: tudo segue a rolagem, para a frente e para trás */
-const P=[['Você','560,00','--roxo'],['Ana','210,00','--laranja'],['Carlos','430,00','--azul']],
- L=[['Mercado','312,40',0],['Tênis (2/5)','149,90',1],['Posto','160,10',0],['Geladeira (4/10)','299,00',2],['Cinema','60,10',1],['Farmácia','87,50',0],['Fone (3/5)','131,00',2]],
- mesa=$('fdMesa'),cria=(c,h)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;mesa.append(e);return e};
-const conta=cria('fd-conta','<header><div><b>Fatura Nubank</b><span>vence em 10/12</span></div></header><div class="tot"><span>Total</span><b>R$ 1.200,00</b></div>');
-const pes=P.map(([n,v,c],k)=>{const e=cria('fd-pessoa',`<header><span>${n}</span><b>R$ ${v}</b></header>`);e.style.setProperty('--c',`var(${c})`);e.alt=46+36*L.filter(l=>l[2]===k).length+12;e.style.height=e.alt+'px';return e});
-const zap=cria('fd-zap','<div class="b">Oi, Ana! Tudo bem?<br>Segue o valor de dez/26, com vencimento no dia 10/12:<br>• Tênis (2/5): R$ 149,90<br>• Cinema: R$ 60,10<br><b>Total: R$ 210,00</b><br>Pix Copia e Cola:<span class="cod">00020126360014br.gov.bcb.pix…5406210.00…6304</span></div><div class="r">Pago! Valeu 👍</div>');
-const cont=[0,0,0],lin=L.map(([n,v,k],i)=>{const e=cria('fd-linha',`<u></u><span>${n}</span><b>${v}</b>`);e.style.setProperty('--c',`var(${P[k][2]})`);return{e,k,i,s:cont[k]++}});
-const pago=cria('fd-pago','Pago'),falas=[...document.querySelectorAll('.fd-fala')];
-let W=960,H=410,larga=true,falaAtual=0;
+/* cenas que seguem a rolagem, para a frente e para trás */
 const poe=(e,x,y,g=0,s=1,o=1)=>{e.style.transform=`translate(${x}px,${y}px) rotate(${g}deg) scale(${s})`;e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible'};
-function cena(p){
-  if(calmo)p=p<.2?0:p<.55?.5:.95;
-  const a=faixa(p,.17,.25),c=faixa(p,.52,.66),z=faixa(p,.6,.72),g=faixa(p,.8,.85),bx=(W-300)/2;
-  poe(conta,bx,8,0,1-.06*faixa(p,.12,.2),1-faixa(p,.12,.2));
-  const casa=larga?[[20,96],[330,96],[640,96]]:[[0,0],[0,176],[0,316]],gira=larga?[-3,1.5,4]:[0,0,0],ana=larga?[150,110]:[0,0];
-  const pos=casa.map(([x,y],k)=>{const s=(1-a)*40;return k===1?[mix(x,ana[0],c),mix(y+s,ana[1],c),mix(gira[k],larga?-2:0,c),a]:[mix(x,x+(k?1:-1)*(larga?420:360),c),y+s,gira[k],a*(1-c)]});
-  pes.forEach((e,k)=>poe(e,pos[k][0],pos[k][1],pos[k][2],1,pos[k][3]));
-  lin.forEach(({e,k,i,s})=>{const t=faixa(p,.23+.024*i,.32+.024*i),[px,py,pg]=pos[k],r=pg*Math.PI/180,m=pes[k].alt/2,dy=52+36*s+18-m,cx=px+150-Math.sin(r)*dy,cy=py+m+Math.cos(r)*dy;
-    poe(e,mix(bx,cx-150,t),mix(76+36*i,cy-18,t)-Math.sin(t*Math.PI)*26,mix(0,pg,t)+Math.sin(t*Math.PI)*(k-1||.6)*5,1,k===1?1:1-c);e.classList.toggle('dono',t>.5);e.style.boxShadow=p>.12&&t<1?'0 0 0 1px var(--bd),0 8px 18px -8px rgba(0,0,0,.6)':''});
-  poe(zap,larga?510:0,(larga?20:142)+(1-z)*60,0,.94+.06*z,z);
-  const resp=zap.lastChild;resp.style.transform=`scale(${g})`;resp.style.opacity=g;
-  poe(pago,larga?262:112,larga?224:114,larga?-2:0,.6+.4*g,g);
-  const f=p<.2?0:p<.55?1:2;if(f!==falaAtual){falaAtual=f;falas.forEach((e,j)=>{e.classList.toggle('on',j===f);e.classList.toggle('foi',j<f)})}
-  $('fdNota').classList.toggle('on',f===2);
-}
-const rola=()=>{const r=$('fatura').getBoundingClientRect();cena(lim(-r.top/(r.height-innerHeight)))};
-function mede(){const r=$('fdPalco').getBoundingClientRect();larga=r.width>=760;W=larga?960:300;H=larga?410:440;mesa.style.transform=`scale(${Math.min(r.width/W,(r.height-6)/H,1.2)}) translateX(${-W/2}px)`;rola()}
-let ped=0;addEventListener('scroll',()=>{if(!ped)ped=requestAnimationFrame(()=>{ped=0;rola()})},{passive:true});addEventListener('resize',mede);mede();
+const din=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cenas=[];
+function palco(id,larguras,alturas,cap,faz){ // larguras e alturas do desenho: [tela larga, celular]
+  const sec=$(id),pal=sec.querySelector('.fd-palco'),mesa=sec.querySelector('.fd-mesa'),falas=[...sec.querySelectorAll('.fd-fala')],nota=sec.querySelector('.fd-nota');let larga=true,atual=0,cena;
+  const cria=(c,h,cor)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;if(cor)e.style.setProperty('--c',`var(${cor})`);mesa.append(e);return e};
+  const fala=(f,comNota)=>{if(f!==atual){atual=f;falas.forEach((e,j)=>{e.classList.toggle('on',j===f);e.classList.toggle('foi',j<f)})}nota.classList.toggle('on',comNota)};
+  cena=faz(cria,fala);
+  const rola=()=>{const r=sec.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;cena(lim(-r.top/(r.height-innerHeight)),larga)};
+  const mede=()=>{const r=pal.getBoundingClientRect();larga=r.width>=760;const W=larguras[+!larga],H=alturas[+!larga];mesa.style.transform=`scale(${Math.min(r.width/W,(r.height-6)/H,cap)}) translateX(${-W/2}px)`;const q=sec.getBoundingClientRect();cena(lim(-q.top/(q.height-innerHeight)),larga)};
+  cenas.push({rola,mede});mede()}
+
+/* o seu mês: as contas soltas entram em ordem e o livre aparece */
+palco('seumes',[700,300],[300,440],1.45,(cria,fala)=>{
+  const C=[['05','Salário',4800,'--verde'],['06','Aluguel',-1300,'--roxo'],['10','Cartão',-860,'--laranja'],['12','Internet',-99.9,'--roxo'],['15','Luz',-140.1,'--roxo'],['20','Financiamento (7/12)',-600,'--azul']],VOLTA=2*Math.PI*31;
+  const lista=cria('ms-lista','<div><b>Dezembro</b><span>dia a dia</span></div>');
+  const livre=cria('ms-livre',`<div class="l"><div><small>Livre em dezembro</small><div class="v"></div></div><svg viewBox="0 0 78 78" aria-hidden="true"><g fill="none" stroke-width="13" transform="rotate(-90 39 39)"><circle cx="39" cy="39" r="31" stroke="var(--card2)"/>${['--roxo','--laranja','--azul','--verde'].map(c=>`<circle class="f" cx="39" cy="39" r="31" stroke="var(${c})"/>`).join('')}</g></svg></div><small class="dia">uns R$ 58,06 por dia até o dia 31</small><div class="ms-leg"><span style="--c:var(--roxo)"><i></i>Casa</span><span style="--c:var(--laranja)"><i></i>Cartão</span><span style="--c:var(--azul)"><i></i>Parcela</span><span style="--c:var(--verde)"><i></i>Livre</span></div>`);
+  const lin=C.map(([d,n,v,c])=>cria('fd-linha dono'+(v>0?' entra':''),`<em>${d}</em><u></u><span>${n}</span><b>${v>0?'+':'−'} ${din(Math.abs(v))}</b>`,c)),valor=livre.querySelector('.v'),dia=livre.querySelector('.dia'),fat=[...livre.querySelectorAll('.f')];
+  const solta=[[[20,30,-7],[330,0,5],[180,96,-3],[400,150,8],[10,186,6],[290,244,-5]],[[-14,10,-7],[16,78,6],[-10,150,-4],[18,222,8],[-16,292,5],[8,362,-6]]];
+  return(p,larga)=>{
+    if(calmo)p=p<.2?0:1;
+    const a=faixa(p,.16,.25),lx=larga?20:0,ly=larga?14:168,t=lin.map((e,i)=>faixa(p,.23+.06*i,.33+.06*i)),v=C.map((c,i)=>c[2]*t[i]);
+    poe(lista,lx,ly+(1-a)*40,0,1,a);poe(livre,larga?380:0,larga?72:0,0,.94+.06*a,a);
+    lin.forEach((e,i)=>{const[x,y,g]=solta[+!larga][i],k=t[i];poe(e,mix(x,lx,k),mix(y,ly+50+36*i,k)-Math.sin(k*Math.PI)*22,mix(g,0,k),mix(.9,1,k));e.style.boxShadow=k<1?'0 0 0 1px var(--bd),0 10px 22px -10px rgba(0,0,0,.6)':''});
+    const soma=v.reduce((x,y)=>x+y,0),partes=[-(v[1]+v[3]+v[4]),-v[2],-v[5],soma];let ini=0;valor.textContent='R$ '+din(Math.max(0,soma));dia.style.opacity=p>.62?1:0;
+    fat.forEach((e,i)=>{const w=Math.max(0,partes[i])/4800*VOLTA;e.style.strokeDasharray=`${w} 999`;e.style.strokeDashoffset=-ini;ini+=w});
+    const f=p<.18?0:p<.64?1:2;fala(f,f===2)}});
+
+/* a fatura que se divide, o resumo com gráfico e a cobrança */
+palco('fatura',[960,300],[410,440],1.2,(cria,fala)=>{
+  const P=[['Você','560,00','--roxo'],['Ana','210,00','--laranja'],['Carlos','430,00','--azul']],
+   L=[['Mercado','312,40',0],['Tênis (2/5)','149,90',1],['Posto','160,10',0],['Geladeira (4/10)','299,00',2],['Cinema','60,10',1],['Farmácia','87,50',0],['Fone (3/5)','131,00',2]];
+  const conta=cria('fd-conta','<header><div><b>Fatura Nubank</b><span>vence em 10/12</span></div></header><div class="tot"><span>Total</span><b>R$ 1.200,00</b></div>');
+  const pes=P.map(([n,v,c],k)=>{const e=cria('fd-pessoa',`<header><span>${n}</span><b>R$ ${v}</b></header>`,c);e.alt=46+36*L.filter(l=>l[2]===k).length+12;e.style.height=e.alt+'px';return e});
+  const doc=cria('fd-doc',`<div class="h"><b>Resumo de Ana</b><span>Atualizado em 01/12/2026</span></div><div class="t">Total que falta pagar<b>R$ 659,70</b>Última parcela em mar/27</div><h4>Valor por mês <span>Nubank</span></h4><div class="a">2026</div>${[['dez',210],['jan',149.9],['fev',149.9],['mar',149.9]].map(([m,v],i)=>`${i===1?'<div class="a">2027</div>':''}<div class="m"><span>${m}</span><i><u style="width:${v/2.1}%"></u></i><b>${din(v)}</b></div>`).join('')}<h4 style="margin-top:7px">Detalhamento</h4><div class="d">Tênis<b>R$ 599,60</b></div><div class="d">Cinema<b>R$ 60,10</b></div>`);
+  const barras=[...doc.querySelectorAll('u')],tipos=cria('fd-tipos','<span>Imagem</span><span>PDF</span>');
+  const zap=cria('fd-zap','<div class="b">Oi, Ana! Tudo bem?<br>Segue o valor de dez/26, com vencimento no dia 10/12:<br>• Tênis (2/5): R$ 149,90<br>• Cinema: R$ 60,10<br><b>Total: R$ 210,00</b><br>Pix Copia e Cola:<span class="cod">00020126360014br.gov.bcb.pix…5406210.00…6304</span></div><div class="r">Pago! Valeu 👍</div>');
+  const cont=[0,0,0],lin=L.map(([n,v,k],i)=>({e:cria('fd-linha',`<u></u><span>${n}</span><b>${v}</b>`,P[k][2]),k,i,s:cont[k]++})),pago=cria('fd-pago','Pago');
+  return(p,larga)=>{
+    if(calmo)p=p<.15?0:p<.42?.39:p<.72?.7:1;
+    const a=faixa(p,.12,.19),c=faixa(p,.42,.53),d=faixa(p,.48,.59),z=faixa(p,.73,.83),g=faixa(p,.89,.94),bx=((larga?960:300)-300)/2;
+    poe(conta,bx,8,0,1-.06*faixa(p,.08,.15),1-faixa(p,.08,.15));
+    const casa=larga?[[20,96],[330,96],[640,96]]:[[0,0],[0,176],[0,316]],gira=larga?[-3,1.5,4]:[0,0,0],ana=larga?[10,110]:[0,0];
+    const pos=casa.map(([x,y],k)=>{const s=(1-a)*40;return k===1?[mix(x,ana[0],c),mix(y+s,ana[1],c),mix(gira[k],larga?-2:0,c),a]:[mix(x,x+(k?1:-1)*(larga?420:360),c),y+s,gira[k],a*(1-c)]});
+    pes.forEach((e,k)=>poe(e,pos[k][0],pos[k][1],pos[k][2],1,pos[k][3]));
+    lin.forEach(({e,k,i,s})=>{const t=faixa(p,.17+.019*i,.24+.019*i),[px,py,pg]=pos[k],r=pg*Math.PI/180,m=pes[k].alt/2,dy=52+36*s+18-m,cx=px+150-Math.sin(r)*dy,cy=py+m+Math.cos(r)*dy;
+      poe(e,mix(bx,cx-150,t),mix(76+36*i,cy-18,t)-Math.sin(t*Math.PI)*26,mix(0,pg,t)+Math.sin(t*Math.PI)*(k-1||.6)*5,1,k===1?1:1-c);e.classList.toggle('dono',t>.5);e.style.boxShadow=p>.08&&t<1?'0 0 0 1px var(--bd),0 8px 18px -8px rgba(0,0,0,.6)':''});
+    const sai=larga?0:z,dx=(larga?350:25)-sai*320,dy=larga?52:140;
+    poe(doc,dx,dy+(1-d)*60,larga?1:0,.9+.1*d,d*(1-sai));barras.forEach((u,i)=>u.style.transform=`scaleX(${faixa(p,.55+.025*i,.63+.025*i)})`);poe(tipos,dx+(larga?62:128),larga?368:125,0,1,faixa(p,.6,.66)*(1-sai));
+    poe(zap,larga?640:0,(larga?20:142)+(1-z)*60,0,.94+.06*z,z);const resp=zap.lastChild;resp.style.transform=`scale(${g})`;resp.style.opacity=g;
+    poe(pago,larga?122:112,larga?224:114,larga?-2:0,.6+.4*g,g);
+    const f=p<.14?0:p<.42?1:p<.72?2:3;fala(f,f>1)}});
+let ped=0;addEventListener('scroll',()=>{if(!ped)ped=requestAnimationFrame(()=>{ped=0;cenas.forEach(c=>c.rola())})},{passive:true});addEventListener('resize',()=>cenas.forEach(c=>c.mede()));
+
+/* a família: duas pessoas ligadas e a renda somada quando as duas confirmam */
+{const fam=$('fam'),tot=$('famTot'),bt=[$('famM'),$('famR')],on=[false,false],VER={tudo:[['06 · Condomínio',980],['08 · Mercado',890],['12 · Curso (2/6)',480]],categorias:[['Casa',980],['Mercado',890],['Educação',480]],totais:[['Entra',3600],['Sai',2350]]};
+ let mostra=0,alvo=0,anda=0,nivel='tudo',mexido=false;const pinta=()=>tot.querySelector('.v').textContent='R$ '+din(mostra);
+ function conta(){if(calmo||Math.abs(alvo-mostra)<1){mostra=alvo;anda=0;return pinta()}mostra+=(alvo-mostra)*.24;pinta();anda=requestAnimationFrame(conta)}
+ function ve(){$('famVe').innerHTML=nivel==='nada'?`<div class="nada">${on[1]?'O Rafael só entra na soma da renda. As contas dele não aparecem.':'O Rafael não mostra nada das contas dele.'}</div>`:VER[nivel].map(([n,v])=>`<div class="fam-l"><span>${n}</span><b>R$ ${din(v)}</b></div>`).join('')}
+ function atualiza(){const j=on[0]&&on[1];fam.classList.toggle('juntos',j);bt.forEach((b,i)=>{b.setAttribute('aria-checked',on[i]);b.closest('.fam-p').classList.toggle('soma',on[i])});
+  tot.querySelector('small').textContent=j?'Sobra da família no mês':'Livre da Marina no mês';tot.querySelector('p').textContent=j?'Marina R$ 1.800,00 + Rafael R$ 1.250,00':on[0]||on[1]?`Falta ${on[0]?'o Rafael':'a Marina'} confirmar para somar.`:'Para somar a renda, os dois precisam confirmar.';alvo=j?3050:1800;ve();if(!anda)conta()}
+ bt.forEach((b,i)=>b.onclick=()=>{mexido=true;fam.classList.add('ligado');on[i]=!on[i];atualiza()});
+ fam.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{nivel=b.dataset.n;fam.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b));ve()});
+ mostra=1800;atualiza();
+ const liga=i=>{if(!mexido){on[i]=true;atualiza()}};
+ if(calmo){fam.classList.add('ligado');liga(0);liga(1)}else{const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();fam.classList.add('ligado');setTimeout(liga,1000,0);setTimeout(liga,1900,1)},{rootMargin:'0px 0px -35% 0px'});o.observe(fam.querySelector('.fam-elo'));o.observe(tot)}}
 })();
 </script>
 </body>
