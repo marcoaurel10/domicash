@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://domicash.aurothon.com.br/sitemap.xml

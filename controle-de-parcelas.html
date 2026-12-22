@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controle de parcelas: veja quando cada uma acaba | Domicash</title>
+<meta name="description" content="Coloque suas compras parceladas e veja quanto paga em cada mês, quando cada parcela acaba e quanto volta a sobrar. Baixe para o Excel ou imprima, sem cadastro.">
+<link rel="canonical" href="https://domicash.aurothon.com.br/controle-de-parcelas.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Domicash">
+<meta property="og:url" content="https://domicash.aurothon.com.br/controle-de-parcelas.html">
+<meta property="og:title" content="Controle de parcelas: veja quando cada uma acaba">
+<meta property="og:description" content="Coloque suas compras parceladas e veja quanto paga em cada mês, quando cada parcela acaba e quanto volta a sobrar. Baixe para o Excel ou imprima, sem cadastro.">
+<meta property="og:image" content="https://domicash.aurothon.com.br/img/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Domicash: suas dívidas, quem te deve e quanto sobra no mês">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14231a"><link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Páginas de conteúdo do site (controle de parcelas, cartão emprestado). Mesmas cores da página inicial. */
+:root{color-scheme:light dark;--bg:#0c1210;--card:#16201b;--card2:#1c2822;--tx:#EEF1EC;--tx2:#A7B0A9;--bd:#2c3a32;--verde:#5CC480;--botao:#2D7D48;--ouro:#E2B04A;--bad:#F09595}
+@media (prefers-color-scheme:light){:root{--bg:#F5F6F1;--card:#fff;--card2:#F2F4EE;--tx:#16201b;--tx2:#55605A;--bd:#D5DBD0;--verde:#22703D;--botao:#2D7D48;--ouro:#855B0E;--bad:#B23B3B}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 "Plus Jakarta Sans",system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+a{color:var(--verde)}
+.topo{border-bottom:1px solid var(--bd)}.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--tx)}.marca img{width:34px;height:34px;border-radius:10px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;margin:36px 0 12px}h2{font-size:clamp(23px,4vw,29px);margin:52px 0 10px}h3{font-size:19px;margin:26px 0 4px}
+.sub{color:var(--tx2);font-size:18px;margin:0 0 26px}
+p,li{max-width:68ch}li{margin:7px 0}
+.caixa{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px}
+label{display:block;font-size:14px;font-weight:600;color:var(--tx2)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:4px;min-height:46px}
+textarea{line-height:1.5;resize:vertical}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:16px;font-weight:700;border-radius:12px;padding:10px 18px;min-height:46px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;text-decoration:none}
+.btn.cheio{background:var(--botao);border-color:var(--botao);color:#fff}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.nota{font-size:14px;color:var(--tx2);margin:12px 0 0}
+.app{display:grid;grid-template-columns:1fr 200px;gap:26px;align-items:center;margin:56px 0;overflow:hidden;padding:26px 26px 0}
+.app h2{margin:0 0 8px}.app img{width:100%;display:block;border-radius:20px 20px 0 0;max-height:300px;object-fit:cover;object-position:top}.app>div{padding-bottom:26px}
+@media (max-width:600px){.app{grid-template-columns:1fr;padding-bottom:0}.app>div{padding-bottom:0}}
+details{border-bottom:1px solid var(--bd);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:12px 0}details p{margin:0 0 14px}
+footer{border-top:1px solid var(--bd);margin-top:60px;padding:24px 0 40px;font-size:15px;color:var(--tx2)}footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+/* calculadora */
+.compra{display:grid;grid-template-columns:minmax(0,1fr) 130px 100px 46px;gap:10px;align-items:end;margin-bottom:12px}
+.compra .btn{padding:0;width:46px}
+.geral{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--bd)}
+@media (max-width:600px){.compra{grid-template-columns:1fr 1fr 46px;padding-bottom:14px;border-bottom:1px solid var(--bd)}.compra label:first-child{grid-column:1/-1}.geral{grid-template-columns:1fr}}
+.resumo{font-size:clamp(20px,4vw,25px);font-weight:800;line-height:1.35;margin:26px 0 14px;letter-spacing:-.01em}.resumo b{color:var(--verde)}
+.meses{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.meses th{text-align:left;font-size:14px;color:var(--tx2);font-weight:600;padding:6px 4px}.meses td{padding:9px 4px;border-top:1px solid var(--bd);vertical-align:top}.meses .v{text-align:right;white-space:nowrap}.meses small{display:block;color:var(--verde);font-size:14px;font-weight:600}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:600px){.dois{grid-template-columns:1fr}}
+@media print{.topo,.app,footer,.botoes,.artigo,.compra .btn{display:none}body{background:#fff;color:#000}.caixa{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap"><a class="marca" href="./"><img src="img/icone.png" alt="">Domicash</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.aurothon.domicash" target="_blank" rel="noopener">Baixar</a></div></header>
+<main class="wrap">
+<h1>Controle de parcelas: veja quando cada uma acaba</h1>
+<p class="sub">Coloque suas compras parceladas. A conta mostra quanto você paga em cada mês e quando o dinheiro volta a sobrar.</p>
+
+<section class="caixa" aria-label="Calculadora de parcelas">
+  <div id="compras"></div>
+  <button class="btn" id="mais" type="button">+ Adicionar compra</button>
+  <div class="geral">
+    <label>A próxima parcela vence<select id="inicio"><option value="0">neste mês</option><option value="1">no mês que vem</option></select></label>
+    <label>Seu salário (opcional)<input id="salario" inputmode="decimal" placeholder="Ex.: 3.000,00"></label>
+  </div>
+  <div id="saida" aria-live="polite"></div>
+  <div class="botoes"><button class="btn cheio" id="csv" type="button">Baixar para o Excel</button><button class="btn" id="imprimir" type="button">Imprimir ou salvar em PDF</button></div>
+  <p class="nota">As compras acima são um exemplo: troque pelas suas. Nada do que você digita sai do seu navegador, e a lista some ao fechar a página.</p>
+</section>
+
+<section class="caixa app"><div><h2>Quer que essa conta se atualize sozinha?</h2><p>No Domicash, você cadastra a compra uma vez. O app avisa antes de vencer e mostra, todo mês, quanto sobra. É grátis e sem anúncios.</p><div class="botoes"><a class="btn cheio" href="https://play.google.com/store/apps/details?id=com.aurothon.domicash" target="_blank" rel="noopener">Baixar no Google Play</a></div></div><img src="img/4-mes.jpg" alt="Visão do mês no Domicash" loading="lazy"></section>
+
+<div class="artigo">
+<h2>Como saber quantas parcelas faltam</h2>
+<p>Olhe a fatura do cartão. Se a compra aparece como <b>4/10</b>, você está pagando a quarta de dez. Faltam <b>7</b>, contando com a deste mês. Se a deste mês já foi paga, faltam 6.</p>
+<h2>Como controlar as parcelas do cartão</h2>
+<ol>
+<li><b>Anote a parcela, não só o total.</b> Uma compra de R$ 1.200 em 10 vezes pesa R$ 120 por mês, até o fim.</li>
+<li><b>Some tudo no mesmo mês.</b> Cada parcela parece pequena sozinha. O que aperta é a soma de todos os cartões.</li>
+<li><b>Marque o mês em que cada uma termina.</b> É quando o dinheiro volta a sobrar, sem você ganhar nada a mais.</li>
+<li><b>Antes de parcelar de novo,</b> veja se a parcela nova cabe no mês mais apertado, e não só no mês atual.</li>
+</ol>
+<h2>Perguntas comuns</h2>
+<details><summary>Antecipar parcelas do cartão dá desconto?</summary><p>Se o parcelamento tem juros, sim: pagar antes dá direito à redução proporcional dos juros (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" rel="noopener">Código de Defesa do Consumidor</a>, art. 52, § 2º). Em compra sem juros, o desconto depende de cada banco. Veja o valor no app do cartão antes de confirmar.</p></details>
+<details><summary>A planilha funciona no Excel e no Google Planilhas?</summary><p>Sim. O arquivo baixado é um CSV com uma linha por mês. No Excel, basta abrir. No Google Planilhas, use Arquivo › Importar.</p></details>
+<details><summary>E as contas que não têm fim, como internet e academia?</summary><p>Elas não entram nesta conta, porque não acabam. No app Domicash, você cadastra as parcelas e também as mensalidades, e vê o mês completo.</p></details>
+<details><summary>Parte das parcelas é de outra pessoa. O que faço?</summary><p>Separe o que é seu do que é dela e combine a data antes do vencimento da fatura. Veja o que fazer quando <a href="emprestei-meu-cartao.html">você emprestou o cartão e a pessoa não pagou</a>.</p></details>
+</div>
+</main>
+<footer><div class="wrap"><nav aria-label="Links"><a href="./">Domicash</a><a href="controle-de-parcelas.html">Controle de parcelas</a><a href="emprestei-meu-cartao.html">Emprestei meu cartão</a><a href="ajuda.html">Ajuda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></nav><p>© 2026 Aurothon Studio</p></div></footer>
+<script>
+const $=s=>document.querySelector(s),MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const brl=c=>'R$\u00a0'+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+// aceita "1.200,50", "1200,50", "1200.50" e "1.200"; devolve centavos
+const cent=t=>{t=t.replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');const n=Math.round(parseFloat(t)*100);return n>0?n:0};
+let conta=null;
+function linha(n='',v='',q=''){
+  const d=document.createElement('div');d.className='compra';
+  d.innerHTML='<label>Compra<input class="n" maxlength="40" placeholder="Ex.: Geladeira"></label><label>Parcela<input class="v" inputmode="decimal" placeholder="0,00"></label><label>Faltam<input class="q" inputmode="numeric" maxlength="3" placeholder="0"></label><button class="btn x" type="button" aria-label="Tirar esta compra">✕</button>';
+  d.querySelector('.n').value=n;d.querySelector('.v').value=v;d.querySelector('.q').value=q;
+  d.querySelector('.x').onclick=()=>{d.remove();if(!$('.compra'))linha();calc()};
+  $('#compras').append(d);return d}
+function calc(){
+  const ls=[...document.querySelectorAll('.compra')].map((d,i)=>({nome:d.querySelector('.n').value.trim()||'Compra '+(i+1),v:cent(d.querySelector('.v').value),q:Math.min(120,parseInt(d.querySelector('.q').value.replace(/\D/g,''))||0)})).filter(l=>l.v&&l.q);
+  const s=$('#saida');$('#csv').disabled=!ls.length;if(!ls.length){conta=null;s.innerHTML='<p class="resumo">Preencha o valor da parcela e quantas faltam.</p>';return}
+  const h=new Date(),m0=h.getFullYear()*12+h.getMonth()+ +$('#inicio').value,rot=k=>MES[(m0+k)%12]+'/'+Math.floor((m0+k)/12),sal=cent($('#salario').value),max=Math.max(...ls.map(l=>l.q));
+  conta=Array.from({length:max},(_,k)=>({mes:rot(k),total:ls.reduce((t,l)=>t+(k<l.q?l.v:0),0),acabam:ls.filter(l=>l.q===k+1)}));
+  const falta=ls.reduce((t,l)=>t+l.v*l.q,0);
+  s.replaceChildren();const p=document.createElement('p');p.className='resumo';p.innerHTML=`Sua última parcela é em <b>${conta[max-1].mes}</b>. Até lá, faltam ${brl(falta)}.`;
+  const t=document.createElement('table');t.className='meses';t.innerHTML='<thead><tr><th>Mês</th><th>O que acaba</th><th class="v">Parcelas</th>'+(sal?'<th class="v">Do salário</th>':'')+'</tr></thead>';
+  const b=t.createTBody();let ult=null;
+  conta.forEach((c,k)=>{ // até 12 meses, mostra todos; acima disso, só os meses em que algo muda
+    if(max>12&&k&&!c.acabam.length&&c.total===ult){return}ult=c.acabam.length?null:c.total;
+    const r=b.insertRow();r.insertCell().textContent=c.mes;const e=r.insertCell();
+    if(c.acabam.length){e.textContent=c.acabam.map(l=>l.nome).join(', ');const m=document.createElement('small');m.textContent='depois, sobram '+brl(c.acabam.reduce((x,l)=>x+l.v,0))+' por mês';e.append(m)}else e.textContent='—';
+    const v=r.insertCell();v.className='v';v.textContent=brl(c.total);if(sal){const w=r.insertCell();w.className='v';w.textContent=Math.round(c.total/sal*100)+'%'}});
+  s.append(p,t);
+  if(b.rows.length<max){const n=document.createElement('p');n.className='nota';n.textContent='Os meses que não aparecem repetem o valor do mês seguinte da lista. O arquivo do Excel traz todos.';s.append(n)}}
+linha('Celular','189,90','8');linha('Geladeira','249,90','3');linha('Tênis','95,00','2');
+$('#mais').onclick=()=>{linha().querySelector('.n').focus();calc()};
+document.querySelector('.caixa').addEventListener('input',calc);
+$('#imprimir').onclick=()=>print();
+$('#csv').onclick=()=>{if(!conta)return;
+  const q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',n=c=>(c/100).toFixed(2).replace('.',',');
+  const txt='\ufeff'+[['Mês','Total das parcelas','Acaba neste mês','Quanto volta a sobrar'].map(q).join(';'),...conta.map(c=>[q(c.mes),n(c.total),q(c.acabam.map(l=>l.nome).join(', ')),n(c.acabam.reduce((x,l)=>x+l.v,0))].join(';'))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download='minhas-parcelas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+calc();
+</script>
+</body>
+</html>
