@@ -352,6 +352,59 @@ body{overflow-x:clip}
 /* por que não conectar ao banco */
 .grade.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:640px){.grade.dois{grid-template-columns:minmax(0,1fr)}}
+
+/* abertura com o olho do ícone: mesmo fundo e mesmas cores do site */
+:root{--oj:#3FA463;--oj-fio:rgba(255,255,255,.1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--oj:#23502B;--oj-fio:rgba(20,40,30,.14)}}
+.heroi.com-olho{padding-top:84px}
+.heroi.com-olho .wrap{grid-template-columns:minmax(0,1fr);gap:34px;justify-items:center}
+.heroi.com-olho .wrap>div:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
+.heroi.com-olho h1{margin:6px 0 12px}
+.heroi.com-olho .sub{max-width:720px;margin:0 auto}
+.heroi.com-olho .acoes{justify-content:center;margin:20px 0 14px}.heroi.com-olho .selos{justify-content:center}
+.heroi::before{transition:opacity .4s}.oj-fechado .heroi::before{opacity:.3}
+.oj-olho{display:block;width:min(300px,64vw,30svh);min-width:190px;margin:6px 0 0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;border-radius:24px}
+.oj-olho svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .3s}.oj-olho:hover svg{transform:scale(1.03)}
+.oj-olho:focus-visible,.oj-app:focus-visible{outline:3px solid var(--ouro);outline-offset:4px}
+.oj-olho,.oj-app{-webkit-tap-highlight-color:transparent}/* sem o retângulo azul do Chrome ao tocar */
+.oj-dica{font-size:14px;color:var(--tx2);min-height:22px}
+.oj-tela{position:absolute;inset:5px;border-radius:17px;overflow:hidden}
+.oj-tela i{position:absolute;border-radius:6px;opacity:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transition:opacity .3s}.oj-fechado .oj-tela i{opacity:1}
+.oj-app{position:absolute;left:84%;top:5.6%;width:14.5%;height:6.6%;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
+
+/* a fatura que se divide */
+.fd{position:relative;height:360vh;padding:0}
+.fd-fixa{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:80px 20px 14px}
+.fd-fixa::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side at 50% 62%,color-mix(in srgb,var(--roxo2) 24%,transparent),transparent),radial-gradient(closest-side at 22% 45%,color-mix(in srgb,var(--verde) 14%,transparent),transparent)}
+.fd-falas{position:relative;flex:none;width:100%;height:clamp(118px,19svh,150px);margin-top:12px}
+.fd-fala{position:absolute;inset:0;text-align:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .4s}
+.fd-fala.on{opacity:1;visibility:visible;transform:none}.fd-fala.foi{transform:translateY(-16px)}
+.fd-fala h2{text-wrap:balance}.fd-fala p{color:var(--tx2);max-width:560px;margin:10px auto 0;font-size:clamp(15px,1.6vw,18px);text-wrap:balance}.fd-fala p b{color:var(--verde)}
+.fd-palco{position:relative;flex:1;min-height:0;width:100%}
+.fd-mesa{position:absolute;left:50%;top:0;transform-origin:0 0}
+.fd-mesa>*{position:absolute;left:0;top:0;will-change:transform,opacity}
+.fd-conta,.fd-pessoa{width:300px;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sombra)}
+.fd-conta{height:372px}
+.fd-conta header,.fd-pessoa header{position:static;inset:auto;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;display:flex;justify-content:space-between;align-items:center}
+.fd-conta header{padding:13px 16px 11px;border-bottom:1px dashed var(--bd)}
+.fd-conta header b{display:block;font-size:16px;line-height:1.25}.fd-conta header span{font-size:13px;color:var(--tx2)}
+.fd-conta .tot{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.fd-conta .tot b{font-size:21px;font-weight:800}
+.fd-pessoa{overflow:hidden}
+.fd-pessoa header{height:46px;padding:0 14px;font-weight:700;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--c) 15%,var(--card))}
+.fd-pessoa header span{display:flex;align-items:center;gap:9px}.fd-pessoa header span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
+.fd-pessoa header b{font-size:18px;font-weight:800}
+.fd-linha{width:298px;height:36px;margin-left:1px;display:flex;align-items:center;gap:9px;padding:0 15px;font-size:14.5px;font-weight:500;background:var(--card);border-radius:10px}
+.fd-linha u{width:8px;height:8px;border-radius:50%;background:var(--tx2);opacity:.6;flex:none;text-decoration:none}.fd-linha.dono u{background:var(--c);opacity:1}
+.fd-linha b{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.fd-zap{width:300px;background:#0b141a;border:1px solid #1f2c33;color:#e9edef;border-radius:20px;padding:12px;font-size:13.5px;line-height:1.42;box-shadow:var(--sombra)}
+.fd-zap .b{background:#005c4b;border-radius:14px 14px 4px 14px;padding:10px 12px;margin-left:18px}
+.fd-zap .cod{display:block;font:12px/1.35 ui-monospace,Consolas,monospace;background:rgba(0,0,0,.24);border-radius:8px;padding:6px 8px;margin-top:4px;overflow-wrap:anywhere}
+.fd-zap .r{display:inline-block;background:#202c33;border-radius:14px 14px 14px 4px;padding:8px 12px;margin-top:8px;transform-origin:0 100%}
+.fd-pago{background:var(--verde2);color:#fff;font-weight:700;font-size:13.5px;padding:4px 14px;border-radius:999px;border:3px solid var(--card)}
+.fd-nota{text-wrap:balance;font-size:13px;color:var(--tx2);text-align:center;margin:0;min-height:22px;opacity:0;transition:opacity .3s}.fd-nota.on{opacity:1}
+@media (max-height:640px){.fd-fixa{padding-top:70px}.fd-fixa>.tag{display:none}.fd-falas{margin-top:0;height:126px}.fd-fala h2{font-size:25px}.fd-fala p{font-size:14px;line-height:1.45;margin-top:6px}}
+@media (max-height:520px) and (min-width:560px){.fd-fixa{flex-direction:row;gap:20px;padding:66px 24px 8px}.fd-falas{width:44%;height:100%}.fd-fala{display:flex;flex-direction:column;justify-content:center;padding-bottom:36px}.fd-palco{height:100%}.fd-nota{text-wrap:balance;position:absolute;left:24px;bottom:12px;width:42%}}
+@media (prefers-reduced-motion:reduce){.fd *,.oj-olho svg,.oj-tela i{transition:none!important}}
 </style></head>
 <body>
 
@@ -368,11 +421,29 @@ body{overflow-x:clip}
 
 <main>
 <!-- HERÓI -->
-<section class="heroi">
+<section class="heroi com-olho">
   <div class="wrap">
     <div>
       <span class="tag">Dívidas, contas e cobranças</span>
-      <h1>Suas dívidas sob controle. <em>Seu mês sem surpresas.</em></h1>
+      <button class="oj-olho" id="ojOlho" type="button" aria-pressed="false" aria-label="Esconder os valores">
+        <svg viewBox="2 26 104 62" aria-hidden="true"><defs>
+          <radialGradient id="ojB" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f1f2f4"/><stop offset="1" stop-color="#c9ccd3"/></radialGradient>
+          <linearGradient id="ojP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a10" stop-opacity=".38"/><stop offset=".35" stop-color="#1b2a10" stop-opacity="0"/></linearGradient>
+          <radialGradient id="ojI"><stop offset=".55" stop-opacity="0"/><stop offset=".85" stop-opacity=".18"/><stop offset="1" stop-opacity=".45"/></radialGradient>
+          <radialGradient id="ojU" cx=".42" cy=".38" r=".65"><stop offset="0" stop-color="#2d2860"/><stop offset=".7" stop-color="#14112E"/><stop offset="1" stop-color="#05040f"/></radialGradient>
+          <linearGradient id="ojO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="ojK"><path id="ojCorte"/></clipPath></defs>
+          <path id="ojBranco" fill="url(#ojB)"/><path id="ojSombra" fill="url(#ojP)"/><path id="ojBorda" fill="none" stroke="var(--oj)" stroke-width="4" stroke-linejoin="round"/>
+          <g clip-path="url(#ojK)"><g id="ojIris">
+            <g transform="rotate(-90 54 56)" fill="none" stroke-width="11"><circle cx="54" cy="56" r="21" stroke="#7F77DD" stroke-dasharray="66 999"/><circle cx="54" cy="56" r="21" stroke="#EF9F27" stroke-dasharray="35.6 999" stroke-dashoffset="-66"/><circle cx="54" cy="56" r="21" stroke="#378ADD" stroke-dasharray="30.3 999" stroke-dashoffset="-101.6"/></g>
+            <circle cx="54" cy="56" r="26.5" fill="url(#ojI)"/><circle cx="54" cy="56" r="27" fill="none" stroke="#26215C" stroke-width="2.5"/>
+            <g id="ojPupila"><circle cx="54" cy="56" r="15.5" fill="url(#ojU)"/><text x="54" y="61" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff" font-family="Arial,sans-serif">R$</text></g>
+            <path d="M33 49 Q54 26 75 49 Q54 39 33 49 Z" fill="url(#ojO)"/></g>
+            <g id="ojBrilho"><circle cx="66" cy="43" r="4.5" fill="#fff"/><circle cx="71" cy="49" r="2" fill="#fff" opacity=".85"/></g></g>
+          <path id="ojPalpebra" fill="none" stroke="var(--oj)" stroke-width="4" stroke-linecap="round"/><path id="ojCilios" d="M28 70l-5 6M54 76v8M80 70l5 6" fill="none" stroke="var(--oj)" stroke-width="3.4" stroke-linecap="round"/>
+        </svg></button>
+      <span class="oj-dica" id="ojDica" aria-live="polite">Toque no olho para esconder os valores</span>
+      <h1>Abra o olho <em>no seu dinheiro.</em></h1>
       <p class="sub">Organize parcelas, faturas e mensalidades. Veja quanto do salário já está comprometido, quando cada dívida acaba e o que muda antes de comprar. E, se alguém usa o seu cartão, o Domicash cobra com o Pix pronto.</p>
       <div class="acoes">
         <a class="btn play" data-play href="https://play.google.com/store/apps/details?id=com.aurothon.domicash&amp;utm_source=site&amp;utm_campaign=inicio&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dinicio" target="_blank" rel="noopener"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M2 1.2 14.4 13 2 24.8c-.6-.3-1-1-1-1.8V3c0-.8.4-1.5 1-1.8Zm13.8 13.2 3 2.9-14 8 11-10.9Zm4.6-4.2 2.4 1.4c1.1.6 1.1 2.2 0 2.8l-2.6 1.5-3.2-3.1 3.4-2.6ZM4.8.7l14 8-3 2.9L4.8.7Z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
@@ -384,7 +455,7 @@ body{overflow-x:clip}
       </ul>
     </div>
     <div class="cena">
-      <div class="cel"><img src="img/1-inicio.jpg" alt="Tela inicial do Domicash com quanto fica livre no mês, atalhos e próximos pagamentos" width="540" height="1170"></div>
+      <div class="cel"><img src="img/1-inicio.jpg" alt="Tela inicial do Domicash com quanto fica livre no mês, atalhos e próximos pagamentos" width="540" height="1170"><div class="oj-tela" id="ojTela"><button class="oj-app" id="ojApp" type="button" aria-label="Esconder os valores no exemplo do app"></button></div></div>
       <div class="flts">
       <div class="flutua f1"><span class="ic" style="background:color-mix(in srgb,var(--verde) 18%,transparent);color:var(--verde)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Nubank vence amanhã</b>o celular avisa antes</span></div>
       <div class="flutua f2"><span class="ic" style="background:color-mix(in srgb,var(--roxo) 18%,transparent);color:var(--roxo)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span><b>Em dez/26 acaba 1 dívida</b>e você libera R$ 412,35/mês</span></div>
@@ -404,6 +475,20 @@ body{overflow-x:clip}
       <div class="dor surge"><q>A fatura chegou e metade não é minha.</q><p>Quem empresta o cartão ainda precisa separar o que é de cada um e lembrar de cobrar.</p></div>
     </div>
     <p class="ponte surge">O Domicash junta tudo isso: <b>suas dívidas, o seu mês e os próximos meses</b>, e ainda cobra quem usa o seu cartão.</p>
+  </div>
+</section>
+
+<!-- A FATURA QUE SE DIVIDE -->
+<section class="fd" id="fatura" data-novo aria-label="A fatura dividida por pessoa">
+  <div class="fd-fixa">
+    <span class="tag">Quem usou o seu cartão</span>
+    <div class="fd-falas">
+      <div class="fd-fala on"><h2>A fatura chegou. Quanto disso é seu?</h2><p>Sete compras, três pessoas, um cartão só.</p></div>
+      <div class="fd-fala"><h2>Cada compra vai para o dono.</h2><p>Você marca de quem é na hora de anotar. O app soma a parte de cada um.</p></div>
+      <div class="fd-fala"><h2>E a cobrança sai pronta.</h2><p>Dos R$ 1.200,00 da fatura, <b>R$ 640,00 não eram seus</b>.</p></div>
+    </div>
+    <div class="fd-palco" id="fdPalco"><div class="fd-mesa" id="fdMesa"></div></div>
+    <p class="fd-nota" id="fdNota">Valores de exemplo. Pix com valor pronto é do Pro; a cobrança simples é grátis.</p>
   </div>
 </section>
 
@@ -769,6 +854,67 @@ const ion=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 ion.observe($('.dz-nums'));
 // recursos acendem sob o mouse
 $$('.rec').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+})();
+</script>
+<script>
+// o olho da abertura e a fatura que se divide
+(()=>{
+const $=s=>document.getElementById(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches||/estatico/.test(location.search),lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,suave=t=>t*t*(3-2*t),faixa=(p,a,b)=>suave(lim((p-a)/(b-a)));
+
+/* o olho: o mesmo desenho do ícone, com pálpebra e olhar */
+let fechado=false,palp=0,alvoX=0,alvoY=0,ox=0,oy=0,piscaEm=2600,pisca=-1,ultimo=0,mexeu=-9e9,rodando=0;
+const olho=(c1,c2,a=8,b=100)=>`M${a} 56 Q54 ${c1} ${b} 56 Q54 ${c2} ${a} 56 Z`;
+function desenha(t,x,y){ // t: 0 aberto, 1 fechado
+  const s=mix(10,88,t),i=mix(102,88,t),d=olho(s,i),r=Math.sqrt(t);$('ojBranco').setAttribute('d',d);$('ojSombra').setAttribute('d',d);$('ojBorda').setAttribute('d',d);
+  $('ojCorte').setAttribute('d',olho(mix(-40,88,r),mix(152,88,r),mix(-30,8,t),mix(138,100,t)));
+  $('ojIris').setAttribute('transform',`translate(${x*11} ${y*5})`);$('ojPupila').setAttribute('transform',`translate(${x*2.6} ${y*2})`);$('ojBrilho').setAttribute('transform',`translate(${x*7} ${y*3})`);
+  $('ojPalpebra').setAttribute('d',`M8 56 Q54 ${s} 100 56`);$('ojPalpebra').style.opacity=lim(t*3);$('ojBorda').style.opacity=1-lim((t-.6)*3);$('ojCilios').style.opacity=lim((t-.75)*4);
+}
+function quadro(ts){
+  const dt=Math.min(ts-ultimo,50);ultimo=ts;
+  if(!calmo){piscaEm-=dt;if(piscaEm<0&&!fechado){pisca=0;piscaEm=2800+Math.random()*3200}}
+  let alvo=fechado?1:0;if(pisca>=0){pisca+=dt;alvo=pisca<95?1:0;if(pisca>260)pisca=-1}
+  if(ts-mexeu>3500&&!calmo)[alvoX,alvoY]=[[0,0],[-.7,.1],[.65,.2],[0,.9]][Math.floor(ts/1900)%4]; // sozinho, ele olha em volta
+  const v=calmo?1:1-Math.exp(-dt/(pisca>=0?28:70)),g=calmo?1:1-Math.exp(-dt/110);
+  palp+=(alvo-palp)*v;ox+=(alvoX-ox)*g;oy+=(alvoY-oy)*g;desenha(lim(palp),ox,oy);
+  rodando=rodando&&requestAnimationFrame(quadro)}
+function olhaPara(e){const r=$('ojOlho').getBoundingClientRect();alvoX=lim((e.clientX-r.left-r.width/2)/(innerWidth*.38),-1,1);alvoY=lim((e.clientY-r.top-r.height/2)/(innerHeight*.45),-1,1);mexeu=performance.now()}
+addEventListener('pointermove',olhaPara,{passive:true});addEventListener('pointerdown',olhaPara,{passive:true});
+function troca(){fechado=!fechado;pisca=-1;document.documentElement.classList.toggle('oj-fechado',fechado);$('ojOlho').setAttribute('aria-pressed',fechado);$('ojDica').textContent=fechado?'Valores escondidos. Toque para abrir':'Toque no olho para esconder os valores'}
+$('ojOlho').onclick=$('ojApp').onclick=troca;
+// lugares dos valores na tela do app (px da imagem de 1080 x 2340)
+[[70,392,435,84],[132,482,166,44],[72,630,166,48],[468,630,164,48],[876,630,132,48],[176,1108,166,48],[862,1594,146,52],[858,1756,150,52],[862,1918,146,52],[642,1980,106,46]].forEach(([x,y,w,h])=>{const i=document.createElement('i');i.style.cssText=`left:${x/10.8}%;top:${y/23.4}%;width:${w/10.8}%;height:${h/23.4}%`;$('ojTela').prepend(i)});
+desenha(0,0,0);new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!rodando){ultimo=performance.now();rodando=requestAnimationFrame(quadro)}else if(!v&&rodando){cancelAnimationFrame(rodando);rodando=0}}).observe($('ojOlho'));
+
+/* a fatura que se divide: tudo segue a rolagem, para a frente e para trás */
+const P=[['Você','560,00','--roxo'],['Ana','210,00','--laranja'],['Carlos','430,00','--azul']],
+ L=[['Mercado','312,40',0],['Tênis (2/5)','149,90',1],['Posto','160,10',0],['Geladeira (4/10)','299,00',2],['Cinema','60,10',1],['Farmácia','87,50',0],['Fone (3/5)','131,00',2]],
+ mesa=$('fdMesa'),cria=(c,h)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;mesa.append(e);return e};
+const conta=cria('fd-conta','<header><div><b>Fatura Nubank</b><span>vence em 10/12</span></div></header><div class="tot"><span>Total</span><b>R$ 1.200,00</b></div>');
+const pes=P.map(([n,v,c],k)=>{const e=cria('fd-pessoa',`<header><span>${n}</span><b>R$ ${v}</b></header>`);e.style.setProperty('--c',`var(${c})`);e.alt=46+36*L.filter(l=>l[2]===k).length+12;e.style.height=e.alt+'px';return e});
+const zap=cria('fd-zap','<div class="b">Oi, Ana! Tudo bem?<br>Segue o valor de dez/26, com vencimento no dia 10/12:<br>• Tênis (2/5): R$ 149,90<br>• Cinema: R$ 60,10<br><b>Total: R$ 210,00</b><br>Pix Copia e Cola:<span class="cod">00020126360014br.gov.bcb.pix…5406210.00…6304</span></div><div class="r">Pago! Valeu 👍</div>');
+const cont=[0,0,0],lin=L.map(([n,v,k],i)=>{const e=cria('fd-linha',`<u></u><span>${n}</span><b>${v}</b>`);e.style.setProperty('--c',`var(${P[k][2]})`);return{e,k,i,s:cont[k]++}});
+const pago=cria('fd-pago','Pago'),falas=[...document.querySelectorAll('.fd-fala')];
+let W=960,H=410,larga=true,falaAtual=0;
+const poe=(e,x,y,g=0,s=1,o=1)=>{e.style.transform=`translate(${x}px,${y}px) rotate(${g}deg) scale(${s})`;e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible'};
+function cena(p){
+  if(calmo)p=p<.2?0:p<.55?.5:.95;
+  const a=faixa(p,.17,.25),c=faixa(p,.52,.66),z=faixa(p,.6,.72),g=faixa(p,.8,.85),bx=(W-300)/2;
+  poe(conta,bx,8,0,1-.06*faixa(p,.12,.2),1-faixa(p,.12,.2));
+  const casa=larga?[[20,96],[330,96],[640,96]]:[[0,0],[0,176],[0,316]],gira=larga?[-3,1.5,4]:[0,0,0],ana=larga?[150,110]:[0,0];
+  const pos=casa.map(([x,y],k)=>{const s=(1-a)*40;return k===1?[mix(x,ana[0],c),mix(y+s,ana[1],c),mix(gira[k],larga?-2:0,c),a]:[mix(x,x+(k?1:-1)*(larga?420:360),c),y+s,gira[k],a*(1-c)]});
+  pes.forEach((e,k)=>poe(e,pos[k][0],pos[k][1],pos[k][2],1,pos[k][3]));
+  lin.forEach(({e,k,i,s})=>{const t=faixa(p,.23+.024*i,.32+.024*i),[px,py,pg]=pos[k],r=pg*Math.PI/180,m=pes[k].alt/2,dy=52+36*s+18-m,cx=px+150-Math.sin(r)*dy,cy=py+m+Math.cos(r)*dy;
+    poe(e,mix(bx,cx-150,t),mix(76+36*i,cy-18,t)-Math.sin(t*Math.PI)*26,mix(0,pg,t)+Math.sin(t*Math.PI)*(k-1||.6)*5,1,k===1?1:1-c);e.classList.toggle('dono',t>.5);e.style.boxShadow=p>.12&&t<1?'0 0 0 1px var(--bd),0 8px 18px -8px rgba(0,0,0,.6)':''});
+  poe(zap,larga?510:0,(larga?20:142)+(1-z)*60,0,.94+.06*z,z);
+  const resp=zap.lastChild;resp.style.transform=`scale(${g})`;resp.style.opacity=g;
+  poe(pago,larga?262:112,larga?224:114,larga?-2:0,.6+.4*g,g);
+  const f=p<.2?0:p<.55?1:2;if(f!==falaAtual){falaAtual=f;falas.forEach((e,j)=>{e.classList.toggle('on',j===f);e.classList.toggle('foi',j<f)})}
+  $('fdNota').classList.toggle('on',f===2);
+}
+const rola=()=>{const r=$('fatura').getBoundingClientRect();cena(lim(-r.top/(r.height-innerHeight)))};
+function mede(){const r=$('fdPalco').getBoundingClientRect();larga=r.width>=760;W=larga?960:300;H=larga?410:440;mesa.style.transform=`scale(${Math.min(r.width/W,(r.height-6)/H,1.2)}) translateX(${-W/2}px)`;rola()}
+let ped=0;addEventListener('scroll',()=>{if(!ped)ped=requestAnimationFrame(()=>{ped=0;rola()})},{passive:true});addEventListener('resize',mede);mede();
 })();
 </script>
 </body>
