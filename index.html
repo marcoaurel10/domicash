@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://domicash.aurothon.com.br/">
 <meta property="og:title" content="Domicash: suas dívidas e o seu mês sob controle">
 <meta property="og:description" content="Saiba quanto sobra do salário, quando cada dívida acaba e quem te deve. Grátis e sem anúncios.">
-<meta property="og:image" content="https://domicash.aurothon.com.br/img/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Domicash: suas dívidas, quem te deve e quanto sobra no mês">
+<meta property="og:image" content="https://domicash.aurothon.com.br/img/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Domicash: abra o olho no seu dinheiro. Controle de dívidas, parcelas e contas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14231a">
 <link rel="icon" href="img/icone.png">
@@ -981,7 +981,7 @@ addEventListener('pointermove',olhaPara,{passive:true});addEventListener('pointe
 function troca(){fechado=!fechado;pisca=-1;document.documentElement.classList.toggle('oj-fechado',fechado);$('ojOlho').setAttribute('aria-pressed',fechado);$('ojDica').textContent=fechado?'Valores escondidos. Toque para abrir':'Toque no olho para esconder os valores'}
 $('ojOlho').onclick=$('ojApp').onclick=troca;
 // lugares dos valores na tela do app (px da imagem de 1080 x 2340)
-[[70,392,435,84],[132,482,166,44],[72,630,166,48],[468,630,164,48],[876,630,132,48],[176,1108,166,48],[862,1594,146,52],[858,1756,150,52],[862,1918,146,52],[642,1980,106,46]].forEach(([x,y,w,h])=>{const i=document.createElement('i');i.style.cssText=`left:${x/10.8}%;top:${y/23.4}%;width:${w/10.8}%;height:${h/23.4}%`;$('ojTela').prepend(i)});
+[[70,402,435,84],[98,590,200,50],[70,764,172,48],[466,764,168,48],[874,764,134,48],[512,1204,192,54],[806,1668,148,54],[800,1832,154,54],[806,1994,148,54]].forEach(([x,y,w,h])=>{const i=document.createElement('i');i.style.cssText=`left:${x/10.8}%;top:${y/23.4}%;width:${w/10.8}%;height:${h/23.4}%`;$('ojTela').prepend(i)});
 desenha(0,0,0);new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!rodando){ultimo=performance.now();rodando=requestAnimationFrame(quadro)}else if(!v&&rodando){cancelAnimationFrame(rodando);rodando=0}}).observe($('ojOlho'));
 
 /* cenas que seguem a rolagem, para a frente e para trás */
